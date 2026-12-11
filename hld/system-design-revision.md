@@ -123,6 +123,11 @@ Kafka](https://www.hellointerview.com/learn/system-design/deep-dives/kafka)
     as finished.
   - If processing succeeds but the offset commit fails, the record can be processed again; consumers
     should handle duplicates.
+  - **Committed Offset** – Kafka stores the next offset to read in `__consumer_offsets`, per
+    consumer group, topic and partition. After processing offset 42, commit 43.
+  - **Replay** – Use `seek()` or `seekToBeginning()` to reread retained records. Seeking changes
+    the consumer's current position. Use a separate group or a manually assigned consumer with
+    no commits to preserve the live group's restart checkpoint.
 
 - **Queue vs. Stream** – A consumer group shares queue-like work; separate consumer groups can each
   read and replay the same retained topic as a stream.
@@ -156,15 +161,30 @@ Kafka](https://www.hellointerview.com/learn/system-design/deep-dives/kafka)
   other brokers; a follower can take over if the leader fails.
   - **Replication Factor** – Number of replicas for a partition; three total replicas (one leader
     and two followers) is a common setup.
+  - **ISR (In-Sync Replicas)** – The set of replicas currently in sync. It includes the leader
+    and the followers that are keeping up. If one follower falls out of sync in a three-replica
+    partition, the replication factor is still 3 and the ISR size drops to 2.
   - **`acks=all`** – Wait for all in-sync replicas to acknowledge a write before acknowledging it to
     the producer; this favors durability over latency.
+    - **`min.insync.replicas`** – The minimum ISR size needed for an `acks=all` write to succeed.
+      With a replication factor of 3 and a minimum ISR of 2, Kafka waits for all 3 while all are
+      in sync, waits for both when the ISR has 2 members, and returns a write error when only the
+      leader is in the ISR.
+    - [Apache Kafka topic configuration](https://kafka.apache.org/43/configuration/topic-configs/#min.insync.replicas)
 - **Consumer Failure** – Kafka can reassign partitions in a consumer group when a consumer fails;
   the replacement continues from the committed offset, with possible reprocessing since the last
   commit.
 - **Producer Retries** – Retry transient write failures and enable idempotent producer mode to
   prevent duplicate records from retries.
+  - **Scope** – Producer idempotence deduplicates the Kafka client's retries of one send. If the
+    application sends the same business event twice, a stable event ID lets consumers deduplicate it.
 - **Exactly-Once** – Idempotent producers and Kafka transactions can provide exactly-once semantics
   for supported Kafka workflows; external side effects need their own idempotency or coordination.
+  - **Consume, Transform, Produce** – Publish output records and commit input offsets in one Kafka
+    transaction. Downstream consumers with `isolation.level=read_committed` skip aborted output.
+  - **Abort and Retry** – Call `abortTransaction()` for an open transaction you want to abandon.
+    If reusing the same raw consumer, rewind its read position before retrying. A timeout from
+    `commitTransaction()` can leave the outcome unknown. Retry the commit or close the producer.
 - **Consumer Retries and DLQ** – Implement retry handling at the application level, often with a
   retry topic; move repeatedly failing records to a dead-letter topic for investigation.
 - **Throughput Optimizations** – Batch records to reduce request overhead and compress them to
@@ -269,6 +289,11 @@ Kafka](https://www.hellointerview.com/learn/system-design/deep-dives/kafka)
     also misses, so it's worst for very hot keys and expensive DB queries.
   - **Fix 1: Request Coalescing** – Only one request fetches from the DB and refills the cache while
     the others wait, then all of them are served from the freshly cached value.
+    - **Java** – Use `ConcurrentHashMap.putIfAbsent` to share a `CompletableFuture` per key.
+      The winning request rechecks the cache before loading. Complete the future with the value
+      or error, then remove it so later misses can retry. Calling `join()` blocks the waiters.
+    - **Scope** – An in-process map limits concurrent loads to one per key per app instance. With
+      10 instances, plan for up to 10 overlapping DB fetches for the same key.
   - **Fix 2: Cache Warming** – Refresh popular keys before they expire (reset the TTL or re-add the
     key proactively), so a hot key never goes empty.
 
