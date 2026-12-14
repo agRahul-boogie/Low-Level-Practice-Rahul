@@ -1,0 +1,50 @@
+package org.learn.dsa.arrays;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.PriorityQueue;
+
+/**
+ * Return the minimum number of rooms needed to schedule all meetings.
+ * Each meeting has start < end. A room becomes available at the meeting's end
+ * time, so it can host another meeting that starts at that same time.
+ * The input can be empty. Duplicate meetings count separately.
+ */
+public class MeetingRoomsII {
+    public static int minMeetingRooms(int[][] meetings) {
+        if(meetings.length ==0) {
+            return 0;
+        }
+        Arrays.sort(meetings, Comparator.comparingInt(value -> value[0]));
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        minHeap.add(meetings[0][1]);
+        int count=1;
+        for(int i=1; i<meetings.length; i++) {
+            if(meetings[i][0] >= minHeap.peek()) {
+                minHeap.poll();
+            }
+            minHeap.offer(meetings[i][1]);
+
+        }
+        return minHeap.size();
+    }
+
+    public static void main(String[] args) {
+        check(new int[][]{{15, 20}, {0, 30}, {5, 10}}, 2);
+        check(new int[][]{{0, 30}, {5, 25}, {10, 20}}, 3);
+        check(new int[][]{{5, 10}, {0, 5}, {10, 11}}, 1);
+        check(new int[][]{{1, 4}, {1, 4}, {4, 6}}, 2);
+        check(new int[][]{{1, 4}, {2, 3}, {10, 11}, {10, 12}, {10, 13}}, 3);
+        check(new int[][]{{4, 7}}, 1);
+        check(new int[][]{}, 0);
+        System.out.println("All checks passed.");
+    }
+
+    private static void check(int[][] meetings, int expected) {
+        String input = Arrays.deepToString(meetings);
+        int actual = minMeetingRooms(meetings);
+        if (actual != expected) {
+            throw new AssertionError(input + " expected " + expected + " rooms but got " + actual);
+        }
+    }
+}
