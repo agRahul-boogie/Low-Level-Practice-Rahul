@@ -42,7 +42,7 @@ public class RottingOranges {
         int time = 0;
         while(!queue.isEmpty()) {
             Node node = queue.poll();
-            time = Math.max(time, node.time);
+            time = node.time;
             for(int i=0; i<4; i++) {
                 int row = node.x + r[i];
                 int col = node.y + c[i];
