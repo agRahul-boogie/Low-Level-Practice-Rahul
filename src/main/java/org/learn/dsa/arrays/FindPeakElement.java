@@ -22,7 +22,7 @@ public class FindPeakElement {
                 break;
             }
             else if(mid ==nums.length-1) {
-                ans = nums[mid] > nums[mid-1] ? mid : mid+1;
+                ans = nums[mid] > nums[mid-1] ? mid : mid-1;
                 break;
             }
             else if(nums[mid-1] < nums[mid] && nums[mid] > nums[mid+1]){
