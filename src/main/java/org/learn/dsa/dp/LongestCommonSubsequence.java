@@ -26,13 +26,13 @@ public class LongestCommonSubsequence {
             return dp[i][j];
         }
         else {
-            int l=-1;
+            int l;
             if(first.charAt(i) == second.charAt(j)) {
                  l =1+ longestCommonSubsequence(first, second, i+1, j+1, dp);
             }
             else{
-                l = Math.max(l, Math.max(longestCommonSubsequence(first, second, i+1, j, dp),
-                        longestCommonSubsequence(first, second, i, j+1, dp)));
+                l = Math.max(longestCommonSubsequence(first, second, i+1, j, dp),
+                        longestCommonSubsequence(first, second, i, j+1, dp));
             }
             return dp[i][j] = l;
         }

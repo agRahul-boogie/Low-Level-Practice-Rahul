@@ -5,6 +5,9 @@ package org.learn.dsa.queues;
  * stack operations on the underlying collections.
  * The queue starts empty. Calls to pop and peek occur only when it is non-empty.
  * Aim for amortized O(1) time per operation.
+ *
+ * Example: after push(10) and push(20), peek() returns 10 and pop()
+ * removes and returns 10. The next peek() returns 20.
  */
 public class QueueUsingTwoStacks {
 

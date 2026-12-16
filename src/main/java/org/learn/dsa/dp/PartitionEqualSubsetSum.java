@@ -13,7 +13,7 @@ public class PartitionEqualSubsetSum {
     public static boolean canPartition(int[] nums) {
         int sum = Arrays.stream(nums).sum();
         if(sum%2 !=0) return false;
-        int[][]dp = new int[nums.length+1][sum+1];
+        int[][]dp = new int[nums.length][sum/2+1];
         Arrays.stream(dp).forEach(d ->Arrays.fill(d, -1));
 
         return canPartition(nums, 0, sum/2, dp);
@@ -34,7 +34,7 @@ public class PartitionEqualSubsetSum {
             if(target>nums[index]) {
                 result = canPartition(nums, index+1, target-nums[index],dp);
             }
-            result = result | canPartition(nums, index+1, target, dp);
+            result = result || canPartition(nums, index+1, target, dp);
             dp[index][target] = (result ? 1: 0);
             return result;
         }

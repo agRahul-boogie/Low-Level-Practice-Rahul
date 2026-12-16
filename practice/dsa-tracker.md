@@ -1,17 +1,44 @@
 # DSA practice tracker
 
-## Graphs
+## Next mixed set
 
-1. [ ] [Redundant Connection](../src/main/java/org/learn/dsa/graphs/RedundantConnection.java)
+1. [ ] [Validate Binary Search Tree](../src/main/java/org/learn/dsa/trees/ValidateBinarySearchTree.java)
+2. [ ] [Kth Largest Element](../src/main/java/org/learn/dsa/arrays/KthLargestElement.java)
+3. [ ] [Subsets II](../src/main/java/org/learn/dsa/backtracking/SubsetsII.java)
+4. [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
+5. [ ] [Reverse Linked List II](../src/main/java/org/learn/dsa/linkedlists/ReverseLinkedListII.java)
+6. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
+7. [ ] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java)
+8. [ ] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java)
+9. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
+10. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
 
-Dynamic programming follows Redundant Connection.
+## DP follow-ups
 
-## Other pending practice
+1. [ ] [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java)
+2. [ ] [Edit Distance](../src/main/java/org/learn/dsa/dp/EditDistance.java)
 
-- [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
+## Extra DP practice
+
+1. [ ] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java)
+2. [ ] [Minimum Path Sum](../src/main/java/org/learn/dsa/dp/MinimumPathSum.java)
+3. [ ] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java)
+4. [ ] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java)
+5. [ ] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java)
+6. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
+7. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
+8. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
+9. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
 
 ## Completed
 
+- [x] [Unique Paths with Obstacles](../src/main/java/org/learn/dsa/dp/UniquePathsWithObstacles.java) — Memoized grid traversal. Verified on all binary 4×4 grids and two 100×100 grids.
+- [x] [Unique Paths](../src/main/java/org/learn/dsa/dp/UniquePaths.java) — Top-down grid memoization. Verified against binomial counts for all 1,775 valid grid dimensions.
+- [x] [Partition Equal Subset Sum](../src/main/java/org/learn/dsa/dp/PartitionEqualSubsetSum.java) — Top-down memoization by index and remaining target. Verified against brute force and maximum-length cases.
+- [x] [Longest Common Subsequence](../src/main/java/org/learn/dsa/dp/LongestCommonSubsequence.java) — Top-down memoization on two suffix indices. Verified against brute force and maximum-length cases.
+- [x] [Coin Change](../src/main/java/org/learn/dsa/dp/CoinChange.java) — Top-down memo verified against BFS. Bottom-up tabulation documented for inputs that can exhaust the recursive stack.
+- [x] [House Robber](../src/main/java/org/learn/dsa/dp/HouseRobber.java) — Top-down memoization by house index. All starter checks pass.
+- [x] [Climbing Stairs](../src/main/java/org/learn/dsa/dp/ClimbingStairs.java) — Top-down memoization by current step. All starter checks pass.
 - [x] [Koko Eating Bananas](../src/main/java/org/learn/dsa/arrays/KokoEatingBananas.java) — Binary search for the minimum feasible speed with a long hour counter. Verified against brute force.
 - [x] [Find First and Last Position](../src/main/java/org/learn/dsa/arrays/FindFirstAndLastPosition.java) — Two binary searches with overflow-safe midpoints. Verified against linear search.
 - [x] [Find Peak Element](../src/main/java/org/learn/dsa/arrays/FindPeakElement.java) — Binary search by slope. Verified on 39,364 generated arrays.
@@ -31,4 +58,5 @@ Dynamic programming follows Redundant Connection.
 
 ## Backlog
 
+- [ ] [Redundant Connection](../src/main/java/org/learn/dsa/graphs/RedundantConnection.java) — Revisit Union-Find before implementing.
 - [ ] [Queue Using Two Stacks](../src/main/java/org/learn/dsa/queues/QueueUsingTwoStacks.java) — Reviewed the solution. Implementation deferred.
