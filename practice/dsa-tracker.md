@@ -6,8 +6,7 @@
 
 ## Binary search
 
-1. [ ] [Find First and Last Position](../src/main/java/org/learn/dsa/arrays/FindFirstAndLastPosition.java)
-2. [ ] [Koko Eating Bananas](../src/main/java/org/learn/dsa/arrays/KokoEatingBananas.java)
+1. [ ] [Koko Eating Bananas](../src/main/java/org/learn/dsa/arrays/KokoEatingBananas.java)
 
 Dynamic programming follows these two sets.
 
@@ -17,6 +16,7 @@ Dynamic programming follows these two sets.
 
 ## Completed
 
+- [x] [Find First and Last Position](../src/main/java/org/learn/dsa/arrays/FindFirstAndLastPosition.java) — Two binary searches with overflow-safe midpoints. Verified against linear search.
 - [x] [Find Peak Element](../src/main/java/org/learn/dsa/arrays/FindPeakElement.java) — Binary search by slope. Verified on 39,364 generated arrays.
 - [x] [Network Delay Time](../src/main/java/org/learn/dsa/graphs/NetworkDelayTime.java) — Dijkstra with a min-heap and stale-entry check. Verified against Bellman–Ford.
 - [x] [Rotting Oranges](../src/main/java/org/learn/dsa/graphs/RottingOranges.java) — Multi-source BFS with timestamps. Verified against simulation on all 3×3 grids.

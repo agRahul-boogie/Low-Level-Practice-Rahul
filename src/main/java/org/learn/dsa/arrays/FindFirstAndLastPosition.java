@@ -11,7 +11,41 @@ import java.util.Arrays;
  */
 public class FindFirstAndLastPosition {
     public static int[] searchRange(int[] nums, int target) {
-        throw new UnsupportedOperationException("Implement searchRange");
+        int high = nums.length-1;
+        int low = 0;
+        int left = -1;
+        int right = -1;
+        while(low<=high) {
+            int mid = low + (high - low) / 2;
+            if(nums[mid]==target) {
+                left = mid;
+                high = mid-1;
+            }
+            else if(target < nums[mid]){
+                high = mid-1;
+            }
+            else {
+                low = mid+1;
+            }
+
+        }
+         high = nums.length-1;
+         low = 0;
+        while(low<=high) {
+            int mid = low + (high - low) / 2;
+            if(nums[mid]==target) {
+                right = mid;
+                low = mid+1;
+            }
+            else if(target < nums[mid]){
+                high = mid-1;
+            }
+            else {
+                low = mid+1;
+            }
+
+        }
+        return new int[]{left, right};
     }
 
     public static void main(String[] args) {
