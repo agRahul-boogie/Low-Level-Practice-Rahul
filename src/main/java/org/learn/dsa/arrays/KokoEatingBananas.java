@@ -13,16 +13,40 @@ import java.util.Arrays;
  */
 public class KokoEatingBananas {
     public static int minEatingSpeed(int[] piles, int h) {
-        throw new UnsupportedOperationException("Implement minEatingSpeed");
+        if(piles.length > h) {
+            return -1;
+        }
+        int low =1;
+        int high = Arrays.stream(piles).max().orElse(0);
+        while(low<=high) {
+            int mid = high - (high-low)/2;
+            boolean canEat = canKokoFinish(piles, h, mid);
+            if(canEat) {
+                high = mid-1;
+            }
+            else {
+                low = mid+1;
+            }
+        }
+        return low;
+    }
+
+    public static boolean canKokoFinish(int[] piles, int h, int rate) {
+        long hours=0;
+        for(int i: piles) {
+            hours += i%rate ==0? i/rate:i/rate+1;
+            if(hours>h) return false;
+        }
+        return true;
     }
 
     public static void main(String[] args) {
+        check(new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, Integer.MAX_VALUE, 4);
         check(new int[]{3, 6, 7, 11}, 8, 4);
         check(new int[]{30, 11, 23, 4, 20}, 5, 30);
         check(new int[]{30, 11, 23, 4, 20}, 6, 23);
         check(new int[]{8}, 3, 3);
         check(new int[]{1, 2, 3}, 6, 1);
-        check(new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, Integer.MAX_VALUE, 4);
         System.out.println("All checks passed.");
     }
 

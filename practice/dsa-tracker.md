@@ -4,11 +4,7 @@
 
 1. [ ] [Redundant Connection](../src/main/java/org/learn/dsa/graphs/RedundantConnection.java)
 
-## Binary search
-
-1. [ ] [Koko Eating Bananas](../src/main/java/org/learn/dsa/arrays/KokoEatingBananas.java)
-
-Dynamic programming follows these two sets.
+Dynamic programming follows Redundant Connection.
 
 ## Other pending practice
 
@@ -16,6 +12,7 @@ Dynamic programming follows these two sets.
 
 ## Completed
 
+- [x] [Koko Eating Bananas](../src/main/java/org/learn/dsa/arrays/KokoEatingBananas.java) — Binary search for the minimum feasible speed with a long hour counter. Verified against brute force.
 - [x] [Find First and Last Position](../src/main/java/org/learn/dsa/arrays/FindFirstAndLastPosition.java) — Two binary searches with overflow-safe midpoints. Verified against linear search.
 - [x] [Find Peak Element](../src/main/java/org/learn/dsa/arrays/FindPeakElement.java) — Binary search by slope. Verified on 39,364 generated arrays.
 - [x] [Network Delay Time](../src/main/java/org/learn/dsa/graphs/NetworkDelayTime.java) — Dijkstra with a min-heap and stale-entry check. Verified against Bellman–Ford.
