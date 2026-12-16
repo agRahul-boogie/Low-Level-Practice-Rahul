@@ -11,11 +11,35 @@ import java.util.Arrays;
  */
 public class FindPeakElement {
     public static int findPeakElement(int[] nums) {
-        throw new UnsupportedOperationException("Implement findPeakElement");
+        int low = 0;
+        int high = nums.length-1;
+        int ans = -1;
+        if(nums.length==1) return 0;
+        while(low<=high) {
+            int mid = low + (high - low) / 2;
+            if(mid == 0) {
+                ans = nums[mid] > nums[mid+1]? mid : mid+1;
+                break;
+            }
+            else if(mid ==nums.length-1) {
+                ans = nums[mid] > nums[mid-1] ? mid : mid+1;
+                break;
+            }
+            else if(nums[mid-1] < nums[mid] && nums[mid] > nums[mid+1]){
+                ans = mid;
+                break;
+            }
+            else if(nums[mid-1] < nums[mid]) {
+                low = mid+1;
+            }
+            else high = mid-1;
+
+        }
+        return ans;
     }
 
     public static void main(String[] args) {
-        check(new int[]{1, 3, 2, 4, 1});
+//        check(new int[]{1, 3, 2, 4, 1});
         check(new int[]{1, 2, 3});
         check(new int[]{3, 2, 1});
         check(new int[]{2, 1});

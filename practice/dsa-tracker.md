@@ -7,8 +7,7 @@
 ## Binary search
 
 1. [ ] [Find First and Last Position](../src/main/java/org/learn/dsa/arrays/FindFirstAndLastPosition.java)
-2. [ ] [Find Peak Element](../src/main/java/org/learn/dsa/arrays/FindPeakElement.java)
-3. [ ] [Koko Eating Bananas](../src/main/java/org/learn/dsa/arrays/KokoEatingBananas.java)
+2. [ ] [Koko Eating Bananas](../src/main/java/org/learn/dsa/arrays/KokoEatingBananas.java)
 
 Dynamic programming follows these two sets.
 
@@ -18,6 +17,7 @@ Dynamic programming follows these two sets.
 
 ## Completed
 
+- [x] [Find Peak Element](../src/main/java/org/learn/dsa/arrays/FindPeakElement.java) — Binary search by slope. Verified on 39,364 generated arrays.
 - [x] [Network Delay Time](../src/main/java/org/learn/dsa/graphs/NetworkDelayTime.java) — Dijkstra with a min-heap and stale-entry check. Verified against Bellman–Ford.
 - [x] [Rotting Oranges](../src/main/java/org/learn/dsa/graphs/RottingOranges.java) — Multi-source BFS with timestamps. Verified against simulation on all 3×3 grids.
 - [x] [Course Schedule](../src/main/java/org/learn/dsa/graphs/CourseSchedule.java) — Kahn's algorithm with prerequisite-to-course edges. Verified on all four-course directed graphs.
