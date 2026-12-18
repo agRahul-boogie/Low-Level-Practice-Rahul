@@ -2,14 +2,13 @@
 
 ## Next mixed set
 
-1. [ ] [Subsets II](../src/main/java/org/learn/dsa/backtracking/SubsetsII.java)
-2. [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
-3. [ ] [Reverse Linked List II](../src/main/java/org/learn/dsa/linkedlists/ReverseLinkedListII.java)
-4. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
-5. [ ] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java)
-6. [ ] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java)
-7. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
-8. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
+1. [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
+2. [ ] [Reverse Linked List II](../src/main/java/org/learn/dsa/linkedlists/ReverseLinkedListII.java)
+3. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
+4. [ ] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java)
+5. [ ] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java)
+6. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
+7. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
 
 ## DP follow-ups
 
@@ -30,6 +29,7 @@
 
 ## Completed
 
+- [x] [Subsets II](../src/main/java/org/learn/dsa/backtracking/SubsetsII.java) — Sorted input, include/exclude backtracking and HashSet deduplication. Passed all starter checks and 3,283 additional cases.
 - [x] [Kth Largest Element](../src/main/java/org/learn/dsa/arrays/KthLargestElement.java) — Min-heap and recursive Quickselect. Quickselect passed 250,959 exhaustive cases but overflowed the stack on sorted and all-equal arrays of 100,000 elements with k = n.
 - [x] [QuickSort](../src/main/java/org/learn/dsa/arrays/QuickSort.java) — In-place partitioning with the last element as pivot. All starter checks pass.
 - [x] [Validate Binary Search Tree](../src/main/java/org/learn/dsa/trees/ValidateBinarySearchTree.java) — Recursive validation with exclusive long bounds. All starter checks pass.
