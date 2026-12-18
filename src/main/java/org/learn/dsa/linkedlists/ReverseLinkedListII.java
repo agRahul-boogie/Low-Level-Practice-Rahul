@@ -1,5 +1,7 @@
 package org.learn.dsa.linkedlists;
 
+import java.util.List;
+
 /**
  * Reverse the nodes from positions left through right in a singly linked list.
  * Positions are 1-based and satisfy 1 <= left <= right <= list length.
@@ -19,24 +21,61 @@ public class ReverseLinkedListII {
     }
 
     public static ListNode reverseBetween(ListNode head, int left, int right) {
-        ListNode prev = null;
-        ListNode leftNode;
-        ListNode rightNode;
-        ListNode temp = head;
-        int count=1;
-        while(temp!=null) {
-           if(count == left) {
-               leftNode = temp;
-           }
-           if(count == right){
-               rightNode = temp;
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
 
-           }
-           prev = temp;
-           temp = temp.next;
-           count++;
+        ListNode leftLeftNode = dummy;
+        for(int i=1; i<left; i++) {
+            leftLeftNode = leftLeftNode.next;
         }
 
+        ListNode prev = null;
+        ListNode leftNode = leftLeftNode.next;
+        ListNode curr = leftNode;
+        for(int i=left; i<=right; i++) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        leftLeftNode.next = prev;
+        leftNode.next = curr;
+        return dummy.next;
+
+    }
+
+    public static ListNode reverseBetween1(ListNode head, int left, int right) {
+        ListNode prev = null;
+        ListNode leftNode = null;
+        ListNode rightNode = null;
+        ListNode next = head;
+        int count = 1;
+        while (next != null) {
+            if (count == left) {
+                leftNode = next;
+                break;
+            }
+            prev = next;
+            next = next.next;
+            count++;
+        }
+        while (next != null) {
+            if (count == right) {
+                rightNode = next;
+                break;
+            }
+            next = next.next;
+            count++;
+
+        }
+        next = rightNode.next;
+        rightNode.next = null;
+        if (prev != null) {
+            prev.next = reverseLL(leftNode);
+        } else {
+            head = reverseLL(leftNode);
+        }
+        leftNode.next = next;
         return head;
     }
 
@@ -44,7 +83,7 @@ public class ReverseLinkedListII {
         if(head == null) return head;
         ListNode curr = head;
         ListNode prev = null;
-        ListNode next = head.next;
+        ListNode next;
         while(curr!=null) {
             next = curr.next;
             curr.next = prev;
@@ -53,6 +92,7 @@ public class ReverseLinkedListII {
         }
         return prev;
     }
+
 
 
 
