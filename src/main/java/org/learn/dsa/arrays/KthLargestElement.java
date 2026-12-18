@@ -1,13 +1,56 @@
 package org.learn.dsa.arrays;
 
+import java.util.PriorityQueue;
+
 /**
  * Return the kth largest value in an unsorted array. Equal values occupy
  * separate positions in the ranking. Assume 1 <= k <= nums.length.
  * Example: [3,2,1,5,6,4] with k = 2 returns 5.
  */
 public class KthLargestElement {
+    public static int findKthLargest1(int[] nums, int k) {
+        PriorityQueue<Integer> queue = new PriorityQueue<>();
+        for(int num: nums) {
+            queue.add(num);
+            if(queue.size()> k) {
+                queue.poll();
+            }
+        }
+        return queue.peek();
+    }
+
     public static int findKthLargest(int[] nums, int k) {
-        throw new UnsupportedOperationException("Implement findKthLargest");
+        int[] arr = nums.clone();
+        return findKthLargest(arr, nums.length-k, 0, nums.length-1 );
+
+    }
+    public static int findKthLargest(int[] nums, int target, int low, int high) {
+        int i = partition(nums, low, high);
+        if(i == target) return nums[target];
+        else if(i < target) return findKthLargest(nums, target, i+1, high);
+        else return findKthLargest(nums, target, low, i-1);
+    }
+
+    private static int partition(int[] nums, int low, int high) {
+        int i=low;
+        int j = high-1;
+        while(i<=j) {
+            if(nums[i] > nums[high]) {
+                swap(nums, i, j);
+                j--;
+            }
+            else i++;
+        }
+        swap(nums, i, high);
+        return i;
+    }
+
+
+
+    private static void swap(int[] nums, int i, int j) {
+        int temp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = temp;
     }
 
     public static void main(String[] args) {

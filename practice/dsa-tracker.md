@@ -2,16 +2,14 @@
 
 ## Next mixed set
 
-1. [ ] [Validate Binary Search Tree](../src/main/java/org/learn/dsa/trees/ValidateBinarySearchTree.java)
-2. [ ] [Kth Largest Element](../src/main/java/org/learn/dsa/arrays/KthLargestElement.java)
-3. [ ] [Subsets II](../src/main/java/org/learn/dsa/backtracking/SubsetsII.java)
-4. [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
-5. [ ] [Reverse Linked List II](../src/main/java/org/learn/dsa/linkedlists/ReverseLinkedListII.java)
-6. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
-7. [ ] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java)
-8. [ ] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java)
-9. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
-10. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
+1. [ ] [Subsets II](../src/main/java/org/learn/dsa/backtracking/SubsetsII.java)
+2. [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
+3. [ ] [Reverse Linked List II](../src/main/java/org/learn/dsa/linkedlists/ReverseLinkedListII.java)
+4. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
+5. [ ] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java)
+6. [ ] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java)
+7. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
+8. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
 
 ## DP follow-ups
 
@@ -32,6 +30,9 @@
 
 ## Completed
 
+- [x] [Kth Largest Element](../src/main/java/org/learn/dsa/arrays/KthLargestElement.java) — Min-heap and recursive Quickselect. Quickselect passed 250,959 exhaustive cases but overflowed the stack on sorted and all-equal arrays of 100,000 elements with k = n.
+- [x] [QuickSort](../src/main/java/org/learn/dsa/arrays/QuickSort.java) — In-place partitioning with the last element as pivot. All starter checks pass.
+- [x] [Validate Binary Search Tree](../src/main/java/org/learn/dsa/trees/ValidateBinarySearchTree.java) — Recursive validation with exclusive long bounds. All starter checks pass.
 - [x] [Unique Paths with Obstacles](../src/main/java/org/learn/dsa/dp/UniquePathsWithObstacles.java) — Memoized grid traversal. Verified on all binary 4×4 grids and two 100×100 grids.
 - [x] [Unique Paths](../src/main/java/org/learn/dsa/dp/UniquePaths.java) — Top-down grid memoization. Verified against binomial counts for all 1,775 valid grid dimensions.
 - [x] [Partition Equal Subset Sum](../src/main/java/org/learn/dsa/dp/PartitionEqualSubsetSum.java) — Top-down memoization by index and remaining target. Verified against brute force and maximum-length cases.

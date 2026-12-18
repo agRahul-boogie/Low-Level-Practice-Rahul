@@ -27,7 +27,16 @@ public class ValidateBinarySearchTree {
     }
 
     public static boolean isValidBST(TreeNode root) {
-        throw new UnsupportedOperationException("Implement isValidBST");
+        return isValidBST(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    private static boolean isValidBST(TreeNode root, long min, long max) {
+        if (root == null) return true;
+
+        if (root.value >= max || root.value <= min) return false;
+        return isValidBST(root.left, min, root.value) && isValidBST(root.right, root.value, max);
+
+
     }
 
     public static void main(String[] args) {
