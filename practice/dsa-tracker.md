@@ -2,11 +2,10 @@
 
 ## Next mixed set
 
-1. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
-2. [ ] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java)
-3. [ ] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java)
-4. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
-5. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
+1. [ ] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java)
+2. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
+3. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
+4. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
 
 ## DP follow-ups
 
@@ -27,6 +26,7 @@
 
 ## Completed
 
+- [x] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java) — Recursive LCA by node identity. The missing-target variant passed 16,513 additional checks.
 - [x] [Reverse Linked List II](../src/main/java/org/learn/dsa/linkedlists/ReverseLinkedListII.java) — One-pass reversal with a dummy node. Verified all valid ranges for lengths 1–100 and a full reversal of 100,000 nodes.
 - [x] [Subsets II](../src/main/java/org/learn/dsa/backtracking/SubsetsII.java) — Sorted input, include/exclude backtracking and HashSet deduplication. Passed all starter checks and 3,283 additional cases.
 - [x] [Kth Largest Element](../src/main/java/org/learn/dsa/arrays/KthLargestElement.java) — Min-heap and recursive Quickselect. Quickselect passed 250,959 exhaustive cases but overflowed the stack on sorted and all-equal arrays of 100,000 elements with k = n.

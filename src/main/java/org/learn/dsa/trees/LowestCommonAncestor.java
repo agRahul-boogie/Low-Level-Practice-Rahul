@@ -27,7 +27,44 @@ public class LowestCommonAncestor {
     }
 
     public static TreeNode lowestCommonAncestor(TreeNode root, TreeNode first, TreeNode second) {
-        throw new UnsupportedOperationException("Implement lowestCommonAncestor");
+
+        if(root == null) return null;
+        if(root == first) return first;
+        else if(root == second) return second;
+        else {
+            TreeNode l = lowestCommonAncestor(root.left, first, second);
+            TreeNode r = lowestCommonAncestor(root.right, first, second);
+            if(l == null) return r;
+            else if(r == null) return l;
+            else return root;
+        }
+    }
+
+    /** Returns null if either target is absent. */
+    public static TreeNode lowestCommonAncestorIfPresent(TreeNode root, TreeNode first, TreeNode second) {
+        Found found = new Found();
+        TreeNode candidate = findCandidate(root, first, second, found);
+        return found.first && found.second ? candidate : null;
+    }
+
+    private static class Found {
+        boolean first;
+        boolean second;
+    }
+
+    private static TreeNode findCandidate(TreeNode root, TreeNode first, TreeNode second, Found found) {
+        if (root == null) return null;
+
+        // A matching node may have the other target among its descendants.
+        TreeNode left = findCandidate(root.left, first, second, found);
+        TreeNode right = findCandidate(root.right, first, second, found);
+
+        if (root == first) found.first = true;
+        if (root == second) found.second = true;
+        if (root == first || root == second) return root;
+
+        if (left != null && right != null) return root;
+        return left != null ? left : right;
     }
 
     public static void main(String[] args) {
