@@ -2,10 +2,9 @@
 
 ## Next mixed set
 
-1. [ ] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java)
-2. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
-3. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
-4. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
+1. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
+2. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
+3. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
 
 ## DP follow-ups
 
@@ -26,6 +25,7 @@
 
 ## Completed
 
+- [x] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java) — Top-down DP with Boolean memoization. Passed all starter tests and 64,388 additional cases.
 - [x] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java) — Recursive LCA by node identity. The missing-target variant passed 16,513 additional checks.
 - [x] [Reverse Linked List II](../src/main/java/org/learn/dsa/linkedlists/ReverseLinkedListII.java) — One-pass reversal with a dummy node. Verified all valid ranges for lengths 1–100 and a full reversal of 100,000 nodes.
 - [x] [Subsets II](../src/main/java/org/learn/dsa/backtracking/SubsetsII.java) — Sorted input, include/exclude backtracking and HashSet deduplication. Passed all starter checks and 3,283 additional cases.
