@@ -1,12 +1,22 @@
 package org.learn.dsa.dp;
 
 /**
- * Return the fewest edits needed to turn first into second.
- * Each edit inserts, deletes, or replaces one character.
- * Each string contains up to 500 lowercase English letters and may be empty.
+ * Return the fewest edits needed to turn first into second. Each edit inserts, deletes, or
+ * replaces one character. Each string contains up to 500 lowercase English letters and may
+ * be empty.
  *
- * Example: "horse" to "ros" takes 3 edits. Replace h with r, then
- * delete the second r and finally delete e: horse -> rorse -> rose -> ros.
+ * <p><strong>Example</strong>
+ * <pre>
+ * "horse" to "ros"  →  3
+ * </pre>
+ * One shortest sequence is horse → rorse → rose → ros. Replace h with r, delete the second
+ * r, then delete e.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * "" to "cat"  →  3
+ * </pre>
+ * Each insertion adds one character. Equal strings already match and cost zero edits.
  */
 public class EditDistance {
     public static int minDistance(String first, String second) {

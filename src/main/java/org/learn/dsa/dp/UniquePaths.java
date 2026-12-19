@@ -3,11 +3,22 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Count the paths from the top-left cell to the bottom-right cell of a
- * rows-by-cols grid. Each move goes one cell right or one cell down.
- * Assume 1 <= rows, cols <= 100 and the answer fits in an int.
+ * Count the paths from the top-left cell to the bottom-right cell of a rows-by-cols grid.
+ * Each move goes one cell right or one cell down. Assume 1 ≤ rows, cols ≤ 100 and the answer
+ * fits in an int.
  *
- * Example: rows = 3, cols = 7 returns 28.
+ * <p><strong>Example</strong>
+ * <pre>
+ * rows = 3, cols = 7  →  28
+ * </pre>
+ * Every route uses two down moves and six right moves. Choosing the two positions for the
+ * down moves among eight gives 28 routes.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * rows = 1, cols = 1  →  1
+ * </pre>
+ * The start already equals the destination. Staying there counts as one path.
  */
 public class UniquePaths {
     public static int uniquePaths(int rows, int cols) {

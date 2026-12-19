@@ -5,11 +5,21 @@ import java.util.Arrays;
 import java.util.Deque;
 
 /**
- * Given an integer array and a window size k, return the maximum of every
- * contiguous window of exactly k elements, ordered from left to right.
- * Assume 1 <= k <= nums.length. Values can be negative or repeated.
+ * Given an integer array and a window size k, return the maximum of every contiguous window
+ * of exactly k elements, ordered from left to right. Assume 1 ≤ k ≤ nums.length. Values can
+ * be negative or repeated.
  *
- * Example: nums = [1, 3, -1, -3, 5], k = 3 returns [3, 3, 5].
+ * <p><strong>Example</strong>
+ * <pre>
+ * [1, 3, -1, -3, 5], k = 3  →  [3, 3, 5]
+ * </pre>
+ * The windows are [1, 3, -1], [3, -1, -3] and [-1, -3, 5]. The same 3 wins twice.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [-4, -2, -2], k = 3  →  [-2]
+ * </pre>
+ * A full-length window produces one maximum. With k = 1 every value is its own maximum.
  */
 public class SlidingWindowMaximum {
 

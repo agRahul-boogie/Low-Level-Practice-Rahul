@@ -1,11 +1,22 @@
 package org.learn.dsa.dp;
 
 /**
- * Decode digits using 1 = A through 26 = Z. Return the number of ways to
- * decode the entire string. A code cannot start with zero. The input contains
- * 1 to 45 digits.
+ * Decode digits using 1 = A through 26 = Z. Return the number of ways to decode the entire
+ * string. A code cannot start with zero. The input contains 1 to 45 digits.
  *
- * Example: "226" returns 3 for [2,2,6], [22,6], and [2,26].
+ * <p><strong>Example</strong>
+ * <pre>
+ * "226"  →  3
+ * </pre>
+ * The splits 2/2/6, 22/6 and 2/26 spell BBF, VF and BZ. Every digit must belong to exactly
+ * one code.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * "106"  →  1
+ * </pre>
+ * Only 10/6 works. A zero cannot stand alone and 06 is invalid. The entire input "06"
+ * therefore returns 0.
  */
 public class DecodeWays {
     public static int numDecodings(String digits) {

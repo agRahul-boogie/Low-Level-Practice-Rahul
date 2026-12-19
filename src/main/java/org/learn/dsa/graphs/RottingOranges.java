@@ -5,16 +5,28 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 /**
- * A rectangular grid contains 0 (empty), 1 (fresh orange), or 2 (rotten orange).
- * Each minute, every orange that was already rotten infects its orthogonally
- * adjacent fresh oranges. Return the minutes until no fresh oranges remain,
- * or -1 if some never rot. You may modify the grid.
+ * A rectangular grid contains 0 (empty), 1 (fresh orange), or 2 (rotten orange). Each
+ * minute, every orange that was already rotten infects its orthogonally adjacent fresh
+ * oranges. Return the minutes until no fresh oranges remain, or -1 if some never rot. You
+ * may modify the grid.
  *
- * Example: [[2, 1, 1], [1, 1, 0], [0, 1, 1]] returns 4.
- *
+ * <p><strong>Example</strong>
+ * <pre>
  * [[2, 1, 1],
- * [0, 1, 1],
- * [1, 0, 1]]
+ *  [1, 1, 0],
+ *  [0, 1, 1]]  →  4
+ * </pre>
+ * The neighbors directly below and to the right of the initial rotten orange turn together
+ * after one minute. The bottom-right orange turns last, at minute 4.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [[2, 1, 1],
+ *  [0, 1, 1],
+ *  [1, 0, 1]]  →  -1
+ * </pre>
+ * The bottom-left orange has no neighbor above, below, left or right that can infect it. If
+ * there are no fresh oranges initially, return 0.
  */
 
 

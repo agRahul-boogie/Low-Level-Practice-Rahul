@@ -3,9 +3,21 @@ package org.learn.dsa.arrays;
 import java.util.PriorityQueue;
 
 /**
- * Return the kth largest value in an unsorted array. Equal values occupy
- * separate positions in the ranking. Assume 1 <= k <= nums.length.
- * Example: [3,2,1,5,6,4] with k = 2 returns 5.
+ * Return the kth largest value in an unsorted array. Equal values occupy separate positions
+ * in the ranking. Assume 1 ≤ k ≤ nums.length.
+ *
+ * <p><strong>Example</strong>
+ * <pre>
+ * [3, 2, 1, 5, 6, 4], k = 2  →  5
+ * </pre>
+ * In descending order the first two values are 6 and 5. Return the value at rank k, counting
+ * from 1.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [5, 5, 4], k = 2  →  5
+ * </pre>
+ * Both copies of 5 occupy a rank. With k = 3 the answer is 4.
  */
 public class KthLargestElement {
     public static int findKthLargest1(int[] nums, int k) {

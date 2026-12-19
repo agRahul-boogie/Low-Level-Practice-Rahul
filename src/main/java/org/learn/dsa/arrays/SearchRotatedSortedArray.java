@@ -1,11 +1,22 @@
 package org.learn.dsa.arrays;
 
 /**
- * An array of distinct integers was sorted in ascending order and may have been
- * rotated. Return the index of target in the given array, or -1 if absent.
- * The array can be empty. Aim for O(log n) time.
+ * An array of distinct integers was sorted in ascending order and may have been rotated.
+ * Return the index of target in the given array, or -1 if absent. The array can be empty.
+ * Aim for O(log n) time.
  *
- * Example: nums = [4, 5, 6, 7, 0, 1, 2], target = 0 returns 4.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [4, 5, 6, 7, 0, 1, 2], target = 0  →  4
+ * </pre>
+ * The original sorted order wrapped around after 7. Use the zero-based position in the
+ * supplied array.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [2, 5, 8], target = 4  →  -1
+ * </pre>
+ * An unrotated array is valid too. No position contains 4.
  */
 public class SearchRotatedSortedArray {
     public static int search(int[] nums, int target) {

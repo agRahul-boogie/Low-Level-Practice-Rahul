@@ -1,11 +1,23 @@
 package org.learn.dsa.dp;
 
 /**
- * Return the longest length of a subsequence that reads the same forward
- * and backward. A subsequence preserves order and may skip characters.
- * The input contains up to 1,000 lowercase English letters and may be empty.
+ * Return the longest length of a subsequence that reads the same forward and backward. A
+ * subsequence preserves order and may skip characters. The input contains up to 1,000
+ * lowercase English letters and may be empty.
  *
- * Example: "bbbab" returns 4 for "bbbb".
+ * <p><strong>Example</strong>
+ * <pre>
+ * "bbbab"  →  4
+ * </pre>
+ * Skipping a leaves bbbb. The selected characters can have gaps as long as their order is
+ * preserved.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * "abc"  →  1
+ * </pre>
+ * Each character is a palindrome by itself. No longer choice reads the same in both
+ * directions. An empty string returns 0.
  */
 public class LongestPalindromicSubsequence {
     public static int longestPalindromeSubseq(String text) {

@@ -3,11 +3,22 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Decide whether nums can be split into two groups with equal sums.
- * Assign each array entry to exactly one group. Duplicate values are
- * separate entries. Assume 1 <= nums.length <= 200 and 1 <= nums[i] <= 100.
+ * Decide whether nums can be split into two groups with equal sums. Assign each array entry
+ * to exactly one group. Duplicate values are separate entries. Assume 1 ≤ nums.length ≤ 200
+ * and 1 ≤ nums[i] ≤ 100.
  *
- * Example: [1, 5, 11, 5] returns true because [11] and [1, 5, 5] both sum to 11.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [1, 5, 11, 5]  →  true
+ * </pre>
+ * The groups [11] and [1, 5, 5] each total 11. Group sizes may differ and entries need not
+ * be adjacent.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [1, 2, 5]  →  false
+ * </pre>
+ * The total is 8, but no group sums to 4. You cannot reuse the single 2.
  */
 public class PartitionEqualSubsetSum {
     public static boolean canPartition(int[] nums) {

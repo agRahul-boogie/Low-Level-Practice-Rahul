@@ -1,12 +1,23 @@
 package org.learn.dsa.dp;
 
 /**
- * Assign either + or - to every element. Count the assignments whose sum is
- * target. Assigning + or - to a zero counts as two distinct choices.
- * Assume 1 <= nums.length <= 20, nums[i] >= 0, and the array sum is at most 1,000.
- * The target is between -1,000 and 1,000 inclusive.
+ * Assign either + or - to every element. Count the assignments whose sum is target.
+ * Assigning + or - to a zero counts as two distinct choices. Assume 1 ≤ nums.length ≤ 20,
+ * nums[i] ≥ 0, and the array sum is at most 1,000. The target is between -1,000 and 1,000
+ * inclusive.
  *
- * Example: [1,1,1,1,1] with target 3 returns 5.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [1, 1, 1, 1, 1], target = 3  →  5
+ * </pre>
+ * Exactly one entry must receive a minus sign. Each of the five positions gives a distinct
+ * assignment.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [0, 1], target = 1  →  2
+ * </pre>
+ * Both +0 + 1 and -0 + 1 qualify. Every position receives a sign, including zeros.
  */
 public class TargetSum {
     public static int findTargetSumWays(int[] nums, int target) {

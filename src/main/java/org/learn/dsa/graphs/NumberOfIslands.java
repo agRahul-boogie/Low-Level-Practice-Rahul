@@ -3,11 +3,6 @@ package org.learn.dsa.graphs;
 import java.util.LinkedList;
 import java.util.Queue;
 
-/**
- * Count islands in a non-empty rectangular grid of '1' (land) and '0' (water).
- * An island is a group of land cells connected horizontally or vertically.
- * You may modify the grid in place.
- */
 class Node{
     int x,  y;
     public Node(int i, int j) {
@@ -15,6 +10,30 @@ class Node{
         y = j;
     }
 }
+
+/**
+ * Count islands in a non-empty rectangular grid of '1' (land) and '0' (water). An island is
+ * a group of land cells connected horizontally or vertically. You may modify the grid in
+ * place.
+ *
+ * <p><strong>Example</strong>
+ * <pre>
+ * 1 1 0 0
+ * 0 1 0 1
+ * 0 0 1 1
+ * Island count = 2
+ * </pre>
+ * The three cells at the upper left form one island. The three at the lower right form
+ * another. The two groups touch only diagonally.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * 1 0
+ * 0 1
+ * Island count = 2
+ * </pre>
+ * Each isolated land cell counts as one island. A grid containing only water returns 0.
+ */
 public class NumberOfIslands {
     public static int numIslands(char[][] grid) {
 

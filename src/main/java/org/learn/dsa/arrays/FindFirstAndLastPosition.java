@@ -3,11 +3,23 @@ package org.learn.dsa.arrays;
 import java.util.Arrays;
 
 /**
- * Given an integer array sorted in nondecreasing order, return the inclusive
- * indices of the first and last occurrences of target. Return [-1, -1] when
- * target is absent. The array may be empty. Aim for O(log n) time.
+ * Given an integer array sorted in nondecreasing order, return the inclusive indices of the
+ * first and last occurrences of target. Return [-1, -1] when target is absent. The array may
+ * be empty. Aim for O(log n) time.
  *
- * Example: nums = [5, 7, 7, 8, 8, 10], target = 8 returns [3, 4].
+ * <p><strong>Example</strong>
+ * <pre>
+ * [5, 7, 7, 8, 8, 10], target = 8  →  [3, 4]
+ * </pre>
+ * Both endpoints are zero-based and inclusive. Return the positions, even when the run
+ * contains many copies.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [2, 5, 9], target = 5  →  [1, 1]
+ * </pre>
+ * A single occurrence has the same first and last index. Searching for 6 instead returns
+ * [-1, -1].
  */
 public class FindFirstAndLastPosition {
     public static int[] searchRange(int[] nums, int target) {

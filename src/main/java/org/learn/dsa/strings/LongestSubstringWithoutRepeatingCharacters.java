@@ -4,11 +4,22 @@ import java.lang.reflect.Array;
 import java.util.Arrays;
 
 /**
- * Given a string s, return the length of its longest contiguous substring
- * with no repeated characters.
- * The input can include English letters, digits, symbols, and spaces.
+ * Given a string s, return the length of its longest contiguous substring with no repeated
+ * characters. The input can include English letters, digits, symbols, and spaces.
  *
- * Example: "abba" returns 2 because "ab" and "ba" are valid substrings.
+ * <p><strong>Example</strong>
+ * <pre>
+ * "abba"  →  2
+ * </pre>
+ * Both ab and ba qualify. Each longer contiguous choice repeats b. Return the length of the
+ * best choice.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * "pwwkew"  →  3
+ * </pre>
+ * The substring wke has three distinct characters. Choosing pwke would skip a character, so
+ * it is ineligible. Spaces count as characters too.
  */
 public class LongestSubstringWithoutRepeatingCharacters {
     public static int lengthOfLongestSubstring(String s) {

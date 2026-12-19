@@ -1,13 +1,28 @@
 package org.learn.dsa.trees;
 
 /**
- * Given two distinct nodes in a binary tree, return their lowest common
- * ancestor. Both input nodes are guaranteed to exist in the tree. A node can
- * be its own ancestor. Return an existing node by identity. Values may repeat.
+ * Given two distinct nodes in a binary tree, return their lowest common ancestor. Both input
+ * nodes are guaranteed to exist in the tree. A node can be its own ancestor. Return an
+ * existing node by identity. Values may repeat.
  *
- * Example: [3, 5, 1, 6, 2] in level order has root 3, with children 5 and 1.
- * The nodes 6 and 2 are children of 5, so their lowest common ancestor is 5.
- * For nodes 5 and 2, the answer is also 5.
+ * <p><strong>Example</strong>
+ * <pre>
+ *         3
+ *        / \
+ *       5   1
+ *      / \
+ *     6   2
+ * </pre>
+ * The answer is the deepest node that is an ancestor of both targets. Nodes 6 and 2 have
+ * common ancestors 3 and 5. Return node 5 because it is deeper. For 6 and 1, return the root
+ * 3.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * first = node 5, second = node 2  →  node 5
+ * </pre>
+ * A target can itself be the answer. Compare references when values repeat. In the separate
+ * lowestCommonAncestorIfPresent variant, return null if either reference is missing.
  */
 public class LowestCommonAncestor {
     public static class TreeNode {

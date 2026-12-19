@@ -3,15 +3,26 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Count paths from the top-left cell to the bottom-right cell, moving one
- * cell right or down at a time. A 0 is open and a 1 is blocked. A path
- * cannot use a blocked cell, including either endpoint.
- * The grid is rectangular and non-empty, with at most 100 rows and
- * 100 columns. Assume the final answer fits in an int.
+ * Count paths from the top-left cell to the bottom-right cell, moving one cell right or down
+ * at a time. A 0 is open and a 1 is blocked. A path cannot use a blocked cell, including
+ * either endpoint. The grid is rectangular and non-empty, with at most 100 rows and 100
+ * columns. Assume the final answer fits in an int.
  *
- * Example: [[0,0,0], [0,1,0], [0,0,0]] returns 2. With the center
- * blocked, the two valid routes are right-right-down-down and
- * down-down-right-right. If the destination is blocked, return 0.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [[0, 0, 0],
+ *  [0, 1, 0],
+ *  [0, 0, 0]]  →  2
+ * </pre>
+ * The blocked center leaves two routes. Go right twice then down twice, or down twice then
+ * right twice.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [[0, 1, 0]]  →  0
+ * </pre>
+ * Both endpoints are open, but the only route crosses a blocked cell. You cannot jump over
+ * it.
  */
 public class UniquePathsWithObstacles {
     public static int uniquePathsWithObstacles(int[][] grid) {

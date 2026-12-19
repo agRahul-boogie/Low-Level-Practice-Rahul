@@ -1,11 +1,21 @@
 package org.learn.dsa.dp;
 
 /**
- * Return the length of the longest strictly increasing subsequence.
- * A subsequence may skip elements but preserves their order.
- * Assume 0 <= nums.length <= 2,500.
+ * Return the length of the longest strictly increasing subsequence. A subsequence may skip
+ * elements but preserves their order. Assume 0 ≤ nums.length ≤ 2,500.
  *
- * Example: [10,9,2,5,3,7,101,18] returns 4. One answer is [2,3,7,18].
+ * <p><strong>Example</strong>
+ * <pre>
+ * [10, 9, 2, 5, 3, 7, 101, 18]  →  4
+ * </pre>
+ * Both [2, 3, 7, 18] and [2, 5, 7, 101] qualify. Return their length. The chosen indices
+ * must increase.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [4, 4, 4]  →  1
+ * </pre>
+ * Equal values cannot extend a strictly increasing sequence. An empty array returns 0.
  */
 public class LongestIncreasingSubsequence {
     public static int lengthOfLIS(int[] nums) {

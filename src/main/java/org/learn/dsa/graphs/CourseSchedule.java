@@ -3,18 +3,24 @@ package org.learn.dsa.graphs;
 import java.util.*;
 
 /**
- * Decide whether all courses numbered 0 through numCourses - 1 can be finished.
- * Each prerequisite [course, requiredCourse] means requiredCourse must be
- * completed before course. Course IDs are valid and prerequisite pairs are
- * distinct. A course may depend on itself.
+ * Decide whether all courses numbered 0 through numCourses - 1 can be finished. Each
+ * prerequisite [course, requiredCourse] means requiredCourse must be completed before
+ * course. Course IDs are valid and prerequisite pairs are distinct. A course may depend on
+ * itself.
  *
- * Example 1: numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]].
- * Courses 1 and 2 both require course 0. Course 3 requires both 1 and 2.
- * One valid order is [0, 1, 2, 3], so return true.
+ * <p><strong>Example</strong>
+ * <pre>
+ * numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]  →  true
+ * </pre>
+ * Course 0 unlocks both 1 and 2. Course 3 requires both. One valid order is [0, 1, 2, 3].
+ * Only the yes-or-no result is required.
  *
- * Example 2: numCourses = 2, prerequisites = [[1, 0], [0, 1]].
- * Course 1 requires course 0, and course 0 requires course 1.
- * Neither course can start, so return false.
+ * <p><strong>Another case</strong>
+ * <pre>
+ * numCourses = 2, prerequisites = [[1, 0], [0, 1]]  →  false
+ * </pre>
+ * Each course requires the other first. Neither can start. A course that requires itself
+ * also makes completion impossible.
  */
 
 

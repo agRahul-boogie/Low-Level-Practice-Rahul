@@ -3,11 +3,23 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Each entry in nums is the money in one house on a street. Return the maximum
- * total you can take without choosing two adjacent houses.
- * Assume 0 <= nums.length <= 100 and 0 <= nums[i] <= 1,000.
+ * Each entry in nums is the money in one house on a street. Return the maximum total you can
+ * take without choosing two adjacent houses. Assume 0 ≤ nums.length ≤ 100 and 0 ≤ nums[i] ≤
+ * 1,000.
  *
- * Example: [2, 7, 9, 3, 1] returns 12 by choosing houses at indices 0, 2, and 4.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [2, 7, 9, 3, 1]  →  12
+ * </pre>
+ * Houses at indices 0, 2 and 4 yield 2 + 9 + 1. The first and last houses are separate ends
+ * of a street.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [4, 5, 4]  →  8
+ * </pre>
+ * Taking the middle house prevents taking either neighbor. The two outer houses together are
+ * worth more.
  */
 public class HouseRobber {
     public static int rob(int[] nums)  {

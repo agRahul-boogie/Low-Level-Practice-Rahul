@@ -3,12 +3,23 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Return the length of the longest subsequence shared by two strings.
- * A subsequence can skip characters while preserving their original order.
- * The strings contain lowercase English letters and may be empty.
- * Assume each string has at most 1,000 characters.
+ * Return the length of the longest subsequence shared by two strings. A subsequence can skip
+ * characters while preserving their original order. The strings contain lowercase English
+ * letters and may be empty. Assume each string has at most 1,000 characters.
  *
- * Example: "abcde" and "ace" return 3.
+ * <p><strong>Example</strong>
+ * <pre>
+ * "abcde", "ace"  →  3
+ * </pre>
+ * Skipping b and d leaves ace in the same order in both strings. Return the number of
+ * matched characters.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * "abc", "cba"  →  1
+ * </pre>
+ * Every letter appears in both strings, but no pair appears in the same order. If either
+ * string is empty the answer is 0.
  */
 public class LongestCommonSubsequence {
     public static int longestCommonSubsequence(String first, String second) {

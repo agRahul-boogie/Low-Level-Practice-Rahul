@@ -4,12 +4,23 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Return whether text can be split into one or more dictionary words.
- * Words can be reused. The text has 1 to 300 lowercase English letters.
- * The dictionary contains 1 to 1,000 non-empty lowercase words, each at
- * most 20 characters long.
+ * Return whether text can be split into one or more dictionary words. Words can be reused.
+ * The text has 1 to 300 lowercase English letters. The dictionary contains 1 to 1,000
+ * non-empty lowercase words, each at most 20 characters long.
  *
- * Example: "applepenapple" with ["apple","pen"] returns true.
+ * <p><strong>Example</strong>
+ * <pre>
+ * "applepenapple", ["apple", "pen"]  →  true
+ * </pre>
+ * The split apple / pen / apple covers the whole text. A dictionary entry may appear more
+ * than once.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * "cars", ["car", "ca", "rs"]  →  true
+ * </pre>
+ * The split car / s fails because s is missing. The split ca / rs works. With only car and
+ * rs in the dictionary the result would be false.
  */
 public class WordBreak {
     public static boolean wordBreak(String text, List<String> dictionary) {

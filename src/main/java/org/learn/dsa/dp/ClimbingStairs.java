@@ -3,11 +3,21 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Starting at step 0, climb exactly n stairs by taking one or two steps
- * at a time. Return the number of distinct sequences of moves.
- * Assume 1 <= n <= 45.
+ * Starting at step 0, climb exactly n stairs by taking one or two steps at a time. Return
+ * the number of distinct sequences of moves. Assume 1 ≤ n ≤ 45.
  *
- * Example: n = 3 returns 3. The moves can be [1, 1, 1], [1, 2], or [2, 1].
+ * <p><strong>Example</strong>
+ * <pre>
+ * n = 3  →  3
+ * </pre>
+ * The sequences are [1, 1, 1], [1, 2] and [2, 1]. Taking the same moves in a different order
+ * counts separately.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * n = 1  →  1
+ * </pre>
+ * Only a single one-step move lands exactly on the destination. Overshooting is invalid.
  */
 public class ClimbingStairs {
     public static int climbStairs(int n) {

@@ -3,11 +3,22 @@ package org.learn.dsa.arrays;
 import java.util.Arrays;
 
 /**
- * Return the index of any element strictly greater than its neighbors.
- * The array is non-empty and adjacent values differ. At the endpoints,
- * compare only against the existing neighbor. Aim for O(log n) time.
+ * Return the index of any element strictly greater than its neighbors. The array is
+ * non-empty and adjacent values differ. At the endpoints, compare only against the existing
+ * neighbor. Aim for O(log n) time.
  *
- * Example: [1, 3, 2, 4, 1] can return either 1 or 3.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [1, 3, 2, 4, 1]  →  1 or 3
+ * </pre>
+ * Both 3 and 4 exceed their immediate neighbors. Either index qualifies, even though 4 is
+ * higher.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [9, 5, 2]  →  0
+ * </pre>
+ * The first element only needs to beat 5. In a single-element array the answer is also 0.
  */
 public class FindPeakElement {
     public static int findPeakElement(int[] nums) {

@@ -6,11 +6,23 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Given unsorted closed intervals [start, end] with start <= end, merge any
- * overlapping intervals and return the merged intervals sorted by start.
- * Intervals that share an endpoint overlap. The input can be empty.
+ * Given unsorted closed intervals [start, end] with start ≤ end, merge any overlapping
+ * intervals and return the merged intervals sorted by start. Intervals that share an
+ * endpoint overlap. The input can be empty.
  *
- * Example: [[8, 10], [2, 6], [1, 3]] returns [[1, 6], [8, 10]].
+ * <p><strong>Example</strong>
+ * <pre>
+ * [[8, 10], [2, 6], [1, 3]]  →  [[1, 6], [8, 10]]
+ * </pre>
+ * The first two intervals in start-time order cover every point from 1 to 6. The gap before
+ * 8 remains.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [[1, 3], [3, 5], [4, 7]]  →  [[1, 7]]
+ * </pre>
+ * The shared endpoint at 3 joins the first two intervals. The third extends the same
+ * continuous range to 7.
  */
 public class MergeIntervals {
     public static int[][] merge(int[][] intervals) {

@@ -1,13 +1,24 @@
 package org.learn.dsa.trees;
 
 /**
- * Return whether the binary tree is a valid BST. Every value in a node's
- * left subtree must be smaller, and every value in its right subtree larger.
- * Duplicate values are invalid. An empty tree is valid. Node values are ints.
+ * Return whether the binary tree is a valid BST. Every value in a node's left subtree must
+ * be smaller, and every value in its right subtree larger. Duplicate values are invalid. An
+ * empty tree is valid. Node values are ints.
  *
- * Example: [5, 1, 7, null, null, 4, 8] in level order returns false.
- * The value 4 is in the right subtree of 5, so it must be greater than 5
- * even though it is correctly placed to the left of 7.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [5, 1, 7, null, null, 4, 8] in level order  →  false
+ * </pre>
+ * The 4 is a left child of 7. That local relationship is valid, but 4 also lies in the right
+ * subtree of 5, where every value must exceed 5.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [2, 1, 3]  →  true
+ * [2, 1, 2]  →  false
+ * </pre>
+ * Replacing the right child with a second 2 breaks strict ordering. A single node with
+ * either extreme int value is valid.
  */
 public class ValidateBinarySearchTree {
     public static class TreeNode {

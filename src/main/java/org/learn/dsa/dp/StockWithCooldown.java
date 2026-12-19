@@ -1,13 +1,22 @@
 package org.learn.dsa.dp;
 
 /**
- * Return the maximum profit from buying and selling stock over the given
- * days. You may hold at most one share, and after selling you must wait one
- * full day before buying again. Assume 0 <= prices.length <= 5,000 and
- * 0 <= prices[i] <= 1,000.
+ * Return the maximum profit from buying and selling stock over the given days. You may hold
+ * at most one share, and after selling you must wait one full day before buying again.
+ * Assume 0 ≤ prices.length ≤ 5,000 and 0 ≤ prices[i] ≤ 1,000.
  *
- * Example: [1,2,3,0,2] returns 3. Buy at 1, sell at 2, wait during the
- * day priced at 3, then buy at 0 and sell at 2.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [1, 2, 3, 0, 2]  →  3
+ * </pre>
+ * Buy at 1, sell at 2, wait through the day priced at 3, then buy at 0 and sell at 2. The
+ * two profits are 1 and 2.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [5, 4, 2]  →  0
+ * </pre>
+ * Trading is optional. With falling prices the best outcome comes from making no trades.
  */
 public class StockWithCooldown {
     public static int maxProfit(int[] prices) {

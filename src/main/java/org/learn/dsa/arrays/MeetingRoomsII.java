@@ -5,10 +5,24 @@ import java.util.Comparator;
 import java.util.PriorityQueue;
 
 /**
- * Return the minimum number of rooms needed to schedule all meetings.
- * Each meeting has start < end. A room becomes available at the meeting's end
- * time, so it can host another meeting that starts at that same time.
- * The input can be empty. Duplicate meetings count separately.
+ * Return the minimum number of rooms needed to schedule all meetings. Each meeting has start
+ * &lt; end. A room becomes available at the meeting's end time, so it can host another
+ * meeting that starts at that same time. The input can be empty. Duplicate meetings count
+ * separately.
+ *
+ * <p><strong>Example</strong>
+ * <pre>
+ * [[0, 30], [5, 10], [15, 20]]  →  2
+ * </pre>
+ * The long meeting occupies one room throughout. The two shorter meetings can share a second
+ * room.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [[1, 3], [1, 3], [3, 4]]  →  2
+ * </pre>
+ * Both copies need rooms simultaneously. Either room can host the last meeting at time 3. An
+ * empty schedule needs no rooms.
  */
 public class MeetingRoomsII {
     public static int minMeetingRooms(int[][] meetings) {

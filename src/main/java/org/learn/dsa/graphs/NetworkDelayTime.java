@@ -3,13 +3,23 @@ package org.learn.dsa.graphs;
 import java.util.*;
 
 /**
- * A signal starts at source in a directed graph with n nodes labeled 1 through n.
- * Each edge [from, to, travelTime] has an integer travel time from 0 to 100.
- * Assume 1 <= n <= 100. Return the first time all nodes have received the
- * signal, or -1 if some node is unreachable.
+ * A signal starts at source in a directed graph with n nodes labeled 1 through n. Each edge
+ * [from, to, travelTime] has an integer travel time from 0 to 100. Assume 1 ≤ n ≤ 100.
+ * Return the first time all nodes have received the signal, or -1 if some node is
+ * unreachable.
  *
- * Example: edges = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, source = 2
- * returns 2 because the signal reaches node 4 at time 2.
+ * <p><strong>Example</strong>
+ * <pre>
+ * edges = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, source = 2  →  2
+ * </pre>
+ * The source has the signal at time 0. Nodes 1 and 3 receive it at time 1, then node 4 at
+ * time 2. Transmissions can happen in parallel.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * edges = [[1, 2, 3]], n = 2, source = 2  →  -1
+ * </pre>
+ * The edge only carries a signal from 1 to 2. Starting at 2 leaves node 1 unreachable.
  */
 
 public class NetworkDelayTime {

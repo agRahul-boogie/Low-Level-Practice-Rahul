@@ -3,12 +3,23 @@ package org.learn.dsa.arrays;
 import java.util.Arrays;
 
 /**
- * Return the minimum number of intervals to remove so the remaining intervals
- * do not overlap. Each interval has start < end. Intervals that only share an
- * endpoint do not overlap. The input can be empty and may contain duplicates.
+ * Return the minimum number of intervals to remove so the remaining intervals do not
+ * overlap. Each interval has start &lt; end. Intervals that only share an endpoint do not
+ * overlap. The input can be empty and may contain duplicates.
  *
- * Example: [[1, 10], [2, 3], [4, 5]] returns 1. Remove [1, 10] to keep
- * the two shorter intervals. [[1, 2], [2, 3]] returns 0.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [[1, 10], [2, 3], [4, 5]]  →  1
+ * </pre>
+ * Removing the long interval keeps both shorter ones. Removing either shorter one alone
+ * still leaves a conflict.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [[1, 2], [1, 2], [2, 3]]  →  1
+ * </pre>
+ * Only one copy of [1, 2] can remain. It can coexist with [2, 3] because they touch only at
+ * time 2.
  */
 public class NonOverlappingIntervals {
     public static int eraseOverlapIntervals(int[][] intervals) {

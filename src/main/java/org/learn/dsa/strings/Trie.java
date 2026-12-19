@@ -1,13 +1,30 @@
 package org.learn.dsa.strings;
 
 /**
- * Implement insert, search, and startsWith for non-empty lowercase English
- * strings. search requires an exact inserted word. startsWith checks whether
- * at least one inserted word begins with the given prefix. Duplicate inserts
- * are allowed.
+ * Implement insert, search, and startsWith for non-empty lowercase English strings. search
+ * requires an exact inserted word. startsWith checks whether at least one inserted word
+ * begins with the given prefix. Duplicate inserts are allowed.
  *
- * Example: after insert("apple"), search("app") returns false while
- * startsWith("app") returns true. After insert("app"), both return true.
+ * <p><strong>Example</strong>
+ * <pre>
+ * insert("apple")
+ * search("apple")    →  true
+ * search("app")      →  false
+ * startsWith("app")  →  true
+ * </pre>
+ * The stored word begins with app, but app has yet to be inserted as a complete word. A
+ * prefix may also equal the entire stored word.
+ *
+ * <p><strong>Continuing with the same trie</strong>
+ * <pre>
+ * insert("app")
+ * insert("app")
+ * search("app")      →  true
+ * search("apple")    →  true
+ * startsWith("apt")  →  false
+ * </pre>
+ * Continue with the same trie. Inserting a shorter word preserves the longer one. Repeated
+ * insertion leaves the lookup results unchanged.
  */
 public class Trie {
     public void insert(String word) {

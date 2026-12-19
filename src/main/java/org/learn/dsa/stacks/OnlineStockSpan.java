@@ -2,13 +2,6 @@ package org.learn.dsa.stacks;
 
 import java.util.Stack;
 
-/**
- * Stock prices arrive one at a time. Each call to next returns the number of
- * consecutive days ending today, including today, whose prices were at most
- * today's price. Prices are positive integers. Aim for O(n) total time over n calls.
- *
- * Example: [100, 80, 60, 70, 60, 75, 85] gives [1, 1, 1, 2, 1, 4, 6].
- */
 class Node {
     int value;
     int index;
@@ -18,6 +11,27 @@ class Node {
         this.value = value;
     }
 }
+
+/**
+ * Stock prices arrive one at a time. Each call to next returns the number of consecutive
+ * days ending today, including today, whose prices were at most today's price. Prices are
+ * positive integers. Aim for O(n) total time over n calls.
+ *
+ * <p><strong>Example</strong>
+ * <pre>
+ * Prices  [100, 80, 60, 70, 60, 75, 85]
+ * Spans   [  1,  1,  1,  2,  1,  4,  6]
+ * </pre>
+ * At 75 the consecutive qualifying prices are 60, 70, 60 and 75. The preceding 80 ends the
+ * span. Return each result as soon as its price arrives.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * Prices  [40, 40, 39]
+ * Spans   [ 1,  2,  1]
+ * </pre>
+ * An equal price extends the span. A lower price after a higher one starts again at 1.
+ */
 public class OnlineStockSpan {
 
     Stack<Node> st = new Stack<>();

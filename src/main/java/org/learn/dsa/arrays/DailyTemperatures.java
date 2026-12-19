@@ -6,11 +6,22 @@ import java.util.List;
 import java.util.PriorityQueue;
 
 /**
- * Given an array of daily temperatures, return an array of the same length.
- * For each day, return the number of days until the next strictly warmer day,
- * or 0 if no later day is warmer. The input can be empty.
+ * Given an array of daily temperatures, return an array of the same length. For each day,
+ * return the number of days until the next strictly warmer day, or 0 if no later day is
+ * warmer. The input can be empty.
  *
- * Example: [73, 74, 75, 71, 69, 72, 76, 73] returns [1, 1, 4, 2, 1, 1, 0, 0].
+ * <p><strong>Example</strong>
+ * <pre>
+ * [73, 74, 75, 71, 69, 72, 76, 73]  →  [1, 1, 4, 2, 1, 1, 0, 0]
+ * </pre>
+ * The day at 75 waits four days for 76. The cooler days in between still count toward the
+ * wait.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [70, 70, 71]  →  [2, 1, 0]
+ * </pre>
+ * An equal temperature does not end the wait. The last day always has a wait of zero.
  */
 public class DailyTemperatures {
     class Node {

@@ -3,9 +3,22 @@ package org.learn.dsa.arrays;
 import java.util.Arrays;
 
 /**
- * Sort nums in ascending order in place using Quicksort.
- * Preserve duplicates. Do not use library sorting or an extra array.
- * Example input [4, 1, 4, -2, 3] becomes [-2, 1, 3, 4, 4].
+ * Sort nums in ascending order in place using Quicksort. Preserve duplicates. Do not use
+ * library sorting or an extra array.
+ *
+ * <p><strong>Example</strong>
+ * <pre>
+ * [4, 1, 4, -2, 3]  →  [-2, 1, 3, 4, 4]
+ * </pre>
+ * The caller should see the sorted values in the original array, with both copies of 4
+ * preserved.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [7, 7, 7]  →  [7, 7, 7]
+ * </pre>
+ * Equal values already satisfy the ordering rule. Empty and single-element arrays must also
+ * remain unchanged.
  */
 public class QuickSort {
     public static void quickSort(int[] nums) {

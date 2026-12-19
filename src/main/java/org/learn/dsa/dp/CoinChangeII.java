@@ -1,13 +1,23 @@
 package org.learn.dsa.dp;
 
 /**
- * Count the combinations of coins that add up to amount. Denominations are
- * distinct positive integers and can be reused. Different orders of the same
- * coins count as one combination. Assume 0 <= amount <= 5,000, there are
- * 1 to 300 denominations, and the result fits in an int.
+ * Count the combinations of coins that add up to amount. Denominations are distinct positive
+ * integers and can be reused. Different orders of the same coins count as one combination.
+ * Assume 0 ≤ amount ≤ 5,000, there are 1 to 300 denominations, and the result fits in an
+ * int.
  *
- * Example: with amount = 5 and coins = [1, 2, 5], the four combinations
- * are [5], [2, 2, 1], [2, 1, 1, 1], and [1, 1, 1, 1, 1].
+ * <p><strong>Example</strong>
+ * <pre>
+ * coins = [1, 2, 5], amount = 5  →  4
+ * </pre>
+ * The combinations are [5], [2, 2, 1], [2, 1, 1, 1] and [1, 1, 1, 1, 1]. Reordering [2, 2,
+ * 1] adds no new combination.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * coins = [2], amount = 0  →  1
+ * </pre>
+ * Choosing no coins is one valid combination. For amount 3 there are zero combinations.
  */
 public class CoinChangeII {
     public static int change(int amount, int[] coins) {

@@ -1,10 +1,21 @@
 package org.learn.dsa.dp;
 
 /**
- * Return the largest sum of a non-empty contiguous subarray.
- * Assume 1 <= nums.length <= 100,000 and -10,000 <= nums[i] <= 10,000.
+ * Return the largest sum of a non-empty contiguous subarray. Assume 1 ≤ nums.length ≤
+ * 100,000 and -10,000 ≤ nums[i] ≤ 10,000.
  *
- * Example: [-2,1,-3,4,-1,2,1,-5,4] returns 6 from [4,-1,2,1].
+ * <p><strong>Example</strong>
+ * <pre>
+ * [-2, 1, -3, 4, -1, 2, 1, -5, 4]  →  6
+ * </pre>
+ * The segment [4, -1, 2, 1] has sum 6. Keeping the negative entry lets the segment include
+ * the positive values on both sides.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [-8, -3, -5]  →  -3
+ * </pre>
+ * The best choice is the single entry -3. Returning zero would require an empty segment.
  */
 public class MaximumSubarray {
     public static int maxSubArray(int[] nums) {

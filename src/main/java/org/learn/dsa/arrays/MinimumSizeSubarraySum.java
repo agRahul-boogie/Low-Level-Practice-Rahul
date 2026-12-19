@@ -1,12 +1,23 @@
 package org.learn.dsa.arrays;
 
 /**
- * Given a positive target and an array of positive integers, return the length of
- * the shortest contiguous subarray whose sum is at least target. Return 0 if no
- * such subarray exists. The input array can be empty.
+ * Given a positive target and an array of positive integers, return the length of the
+ * shortest contiguous subarray whose sum is at least target. Return 0 if no such subarray
+ * exists. The input array can be empty.
  *
- * Example: target = 7, nums = [2, 3, 1, 2, 4, 3] returns 2 because [4, 3]
- * is the shortest qualifying subarray.
+ * <p><strong>Example</strong>
+ * <pre>
+ * target = 7, nums = [2, 3, 1, 2, 4, 3]  →  2
+ * </pre>
+ * The last two entries sum to 7. No single entry reaches the target. Return the length of
+ * the qualifying range.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * target = 8, nums = [3, 1, 5]  →  3
+ * </pre>
+ * Selecting 3 and 5 alone would skip the middle element. The whole array qualifies because 9
+ * exceeds 8.
  */
 public class MinimumSizeSubarraySum {
     public static int minSubArrayLen(int target, int[] nums) {

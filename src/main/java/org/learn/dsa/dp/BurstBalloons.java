@@ -1,13 +1,23 @@
 package org.learn.dsa.dp;
 
 /**
- * Burst every balloon to maximize total coins. Bursting a balloon earns
- * its value times the values of its two remaining neighbors. A missing
- * neighbor has value 1. The remaining balloons close the gap.
- * Assume 0 <= nums.length <= 300 and 0 <= nums[i] <= 100.
+ * Burst every balloon to maximize total coins. Bursting a balloon earns its value times the
+ * values of its two remaining neighbors. A missing neighbor has value 1. The remaining
+ * balloons close the gap. Assume 0 ≤ nums.length ≤ 300 and 0 ≤ nums[i] ≤ 100.
  *
- * Example: [3,1,5,8] returns 167. Bursting 1, 5, 3, then 8 earns
- * 15, 120, 24, then 8 coins.
+ * <p><strong>Example</strong>
+ * <pre>
+ * [3, 1, 5, 8]  →  167
+ * </pre>
+ * Burst values 1, 5, 3 and 8 in that order. The rewards are 15, 120, 24 and 8. After 1
+ * disappears, 3 and 5 become neighbors, so bursting 5 earns 3 × 5 × 8.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * [7]  →  7
+ * </pre>
+ * Both neighbors are missing, so the reward is 1 × 7 × 1. With no balloons the total is
+ * zero.
  */
 public class BurstBalloons {
     public static int maxCoins(int[] nums) {

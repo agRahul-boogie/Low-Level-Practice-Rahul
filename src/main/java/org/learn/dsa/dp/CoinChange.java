@@ -3,11 +3,22 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Return the fewest coins needed to make exactly amount, or -1 if that is
- * impossible. You may use each positive denomination any number of times.
- * Assume 1 <= coins.length <= 12 and 0 <= amount <= 10,000.
+ * Return the fewest coins needed to make exactly amount, or -1 if that is impossible. You
+ * may use each positive denomination any number of times. Assume 1 ≤ coins.length ≤ 12 and 0
+ * ≤ amount ≤ 10,000.
  *
- * Example: coins = [1, 2, 5], amount = 11 returns 3 using [5, 5, 1].
+ * <p><strong>Example</strong>
+ * <pre>
+ * coins = [1, 2, 5], amount = 11  →  3
+ * </pre>
+ * Two 5s and one 1 reach 11. Even the two largest available coins total only 10.
+ *
+ * <p><strong>Another case</strong>
+ * <pre>
+ * coins = [2], amount = 3  →  -1
+ * </pre>
+ * Every possible total is even. For amount zero, the answer is 0 because no coins are
+ * needed.
  */
 public class CoinChange {
     public static int coinChange(int[] coins, int amount) {
