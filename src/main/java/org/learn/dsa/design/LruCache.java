@@ -1,5 +1,8 @@
 package org.learn.dsa.design;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Design a least-recently-used cache. The constructor takes a positive capacity, the maximum
  * number of distinct integer keys the cache can hold. Values are nonnegative integers.
@@ -36,16 +39,70 @@ package org.learn.dsa.design;
  * without evicting anything. The next new key evicts 3.
  */
 public class LruCache {
+    public static class Node {
+
+        int key;
+        int data;
+        Node next;
+        Node prev;
+
+        public Node(int key, int data) {
+            this.key = key;
+            this.data = data;
+        }
+
+    }
+    Map<Integer, Node> cache;
+    int capacity;
+    Node head;
+    Node tail;
+
     public LruCache(int capacity) {
-        throw new UnsupportedOperationException("Implement constructor");
+        this.capacity = capacity;
+        cache = new HashMap<>();
+        head = new Node(-1, -1);
+        tail = new Node(-1, -1);
+        head.next = tail;
+        tail.prev = head;
     }
 
     public int get(int key) {
-        throw new UnsupportedOperationException("Implement get");
+        Node node = cache.get(key);
+        if (node == null) return -1;
+
+        remove(node);
+        addFirst(node);
+        return node.data;
     }
 
     public void put(int key, int value) {
-        throw new UnsupportedOperationException("Implement put");
+        Node node = cache.get(key);
+        if (node != null) {
+            remove(node);
+            node.data = value;
+        } else {
+            if (cache.size() == capacity) {
+                Node lru = tail.prev;
+                remove(lru);
+                cache.remove(lru.key);
+            }
+            node = new Node(key, value);
+            cache.put(key, node);
+        }
+        addFirst(node);
+    }
+
+    private void remove(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    private void addFirst(Node node) {
+        Node first = head.next;
+        node.prev = head;
+        node.next = first;
+        first.prev = node;
+        head.next = node;
     }
 
     public static void main(String[] args) {
