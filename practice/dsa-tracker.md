@@ -1,0 +1,63 @@
+# DSA practice tracker
+
+## Next mixed set
+
+1. [ ] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java)
+2. [ ] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java)
+3. [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java)
+
+## DP follow-ups
+
+1. [ ] [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java)
+2. [ ] [Edit Distance](../src/main/java/org/learn/dsa/dp/EditDistance.java)
+
+## Extra DP practice
+
+1. [ ] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java)
+2. [ ] [Minimum Path Sum](../src/main/java/org/learn/dsa/dp/MinimumPathSum.java)
+3. [ ] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java)
+4. [ ] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java)
+5. [ ] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java)
+6. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
+7. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
+8. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
+9. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
+
+## Completed
+
+- [x] [Word Break](../src/main/java/org/learn/dsa/dp/WordBreak.java) — Top-down DP with Boolean memoization. Passed all starter tests and 64,388 additional cases.
+- [x] [Lowest Common Ancestor of a Binary Tree](../src/main/java/org/learn/dsa/trees/LowestCommonAncestor.java) — Recursive LCA by node identity. The missing-target variant passed 16,513 additional checks.
+- [x] [Reverse Linked List II](../src/main/java/org/learn/dsa/linkedlists/ReverseLinkedListII.java) — One-pass reversal with a dummy node. Verified all valid ranges for lengths 1–100 and a full reversal of 100,000 nodes.
+- [x] [Subsets II](../src/main/java/org/learn/dsa/backtracking/SubsetsII.java) — Sorted input, include/exclude backtracking and HashSet deduplication. Passed all starter checks and 3,283 additional cases.
+- [x] [Kth Largest Element](../src/main/java/org/learn/dsa/arrays/KthLargestElement.java) — Min-heap and recursive Quickselect. Quickselect passed 250,959 exhaustive cases but overflowed the stack on sorted and all-equal arrays of 100,000 elements with k = n.
+- [x] [QuickSort](../src/main/java/org/learn/dsa/arrays/QuickSort.java) — In-place partitioning with the last element as pivot. All starter checks pass.
+- [x] [Validate Binary Search Tree](../src/main/java/org/learn/dsa/trees/ValidateBinarySearchTree.java) — Recursive validation with exclusive long bounds. All starter checks pass.
+- [x] [Unique Paths with Obstacles](../src/main/java/org/learn/dsa/dp/UniquePathsWithObstacles.java) — Memoized grid traversal. Verified on all binary 4×4 grids and two 100×100 grids.
+- [x] [Unique Paths](../src/main/java/org/learn/dsa/dp/UniquePaths.java) — Top-down grid memoization. Verified against binomial counts for all 1,775 valid grid dimensions.
+- [x] [Partition Equal Subset Sum](../src/main/java/org/learn/dsa/dp/PartitionEqualSubsetSum.java) — Top-down memoization by index and remaining target. Verified against brute force and maximum-length cases.
+- [x] [Longest Common Subsequence](../src/main/java/org/learn/dsa/dp/LongestCommonSubsequence.java) — Top-down memoization on two suffix indices. Verified against brute force and maximum-length cases.
+- [x] [Coin Change](../src/main/java/org/learn/dsa/dp/CoinChange.java) — Top-down memo verified against BFS. Bottom-up tabulation documented for inputs that can exhaust the recursive stack.
+- [x] [House Robber](../src/main/java/org/learn/dsa/dp/HouseRobber.java) — Top-down memoization by house index. All starter checks pass.
+- [x] [Climbing Stairs](../src/main/java/org/learn/dsa/dp/ClimbingStairs.java) — Top-down memoization by current step. All starter checks pass.
+- [x] [Koko Eating Bananas](../src/main/java/org/learn/dsa/arrays/KokoEatingBananas.java) — Binary search for the minimum feasible speed with a long hour counter. Verified against brute force.
+- [x] [Find First and Last Position](../src/main/java/org/learn/dsa/arrays/FindFirstAndLastPosition.java) — Two binary searches with overflow-safe midpoints. Verified against linear search.
+- [x] [Find Peak Element](../src/main/java/org/learn/dsa/arrays/FindPeakElement.java) — Binary search by slope. Verified on 39,364 generated arrays.
+- [x] [Network Delay Time](../src/main/java/org/learn/dsa/graphs/NetworkDelayTime.java) — Dijkstra with a min-heap and stale-entry check. Verified against Bellman–Ford.
+- [x] [Rotting Oranges](../src/main/java/org/learn/dsa/graphs/RottingOranges.java) — Multi-source BFS with timestamps. Verified against simulation on all 3×3 grids.
+- [x] [Course Schedule](../src/main/java/org/learn/dsa/graphs/CourseSchedule.java) — Kahn's algorithm with prerequisite-to-course edges. Verified on all four-course directed graphs.
+- [x] [Meeting Rooms II](../src/main/java/org/learn/dsa/arrays/MeetingRoomsII.java) — Sort by start and track the last meeting end per allocated room in a min-heap. Verified against direct overlap counts.
+- [x] [Merge Intervals](../src/main/java/org/learn/dsa/arrays/MergeIntervals.java) — Sort by start and merge closed intervals, including shared endpoints. All starter checks pass.
+- [x] [Minimum Size Subarray Sum](../src/main/java/org/learn/dsa/arrays/MinimumSizeSubarraySum.java) — Sliding window with a `long` running sum. Overflow regression passes.
+- [x] [Min Stack](../src/main/java/org/learn/dsa/stacks/MinStack.java) — Encoded minima using `long` arithmetic. Overflow regression passes.
+- [x] [Binary Search](../src/main/java/org/learn/dsa/arrays/BinarySearch.java) — Inclusive bounds and overflow-safe midpoint. Verified against linear search.
+- [x] [Search in Rotated Sorted Array](../src/main/java/org/learn/dsa/arrays/SearchRotatedSortedArray.java) — Identify the sorted half and check its bounds. Verified against linear search.
+- [x] [Number of Islands](../src/main/java/org/learn/dsa/graphs/NumberOfIslands.java) — BFS with visited cells marked on enqueue. Verified on all binary 4x4 grids.
+- [x] [Online Stock Span](../src/main/java/org/learn/dsa/stacks/OnlineStockSpan.java) — Monotonic stack of prices and indices. Verified against brute force.
+- [x] [Valid Parentheses](../src/main/java/org/learn/dsa/stacks/ValidParentheses.java) — Stack of unmatched opening brackets. Verified on all bracket strings up to length six.
+- [x] [Sliding Window Maximum](../src/main/java/org/learn/dsa/arrays/SlidingWindowMaximum.java) — Monotonic deque of indices. Verified against brute force.
+
+## Backlog
+
+- [ ] [Redundant Connection](../src/main/java/org/learn/dsa/graphs/RedundantConnection.java) — Revisit Union-Find before implementing.
+- [ ] [Queue Using Two Stacks](../src/main/java/org/learn/dsa/queues/QueueUsingTwoStacks.java) — Reviewed the solution. Implementation deferred.
+- [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
