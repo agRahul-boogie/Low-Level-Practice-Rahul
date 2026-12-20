@@ -1,5 +1,7 @@
 package org.learn.dsa.dp;
 
+import java.util.Arrays;
+
 /**
  * Count the combinations of coins that add up to amount. Denominations are distinct positive
  * integers and can be reused. Different orders of the same coins count as one combination.
@@ -21,7 +23,29 @@ package org.learn.dsa.dp;
  */
 public class CoinChangeII {
     public static int change(int amount, int[] coins) {
-        throw new UnsupportedOperationException("Implement change");
+        int[][]dp = new int[coins.length][amount+1];
+        for(int[] row: dp) {
+            Arrays.fill(row, -1);
+        }
+        return coinChange(coins, 0, amount, dp);    }
+
+    public static int coinChange(int[] coins, int index, int amount,int[][]dp) {
+        int ans = 0;
+        if(index == coins.length-1) {
+           ans = amount%coins[index] ==0 ?1: 0;
+        }
+        else if(dp[index][amount] != -1 ) {
+            ans = dp[index][amount];
+        }
+        else {
+            int notTake = coinChange(coins, index+1, amount, dp);
+            int take = 0;
+            if(amount >= coins[index]) {
+                take = coinChange(coins, index, amount-coins[index], dp);
+            }
+            ans = take + notTake;
+        }
+        return dp[index][amount] = ans;
     }
 
     public static void main(String[] args) {
@@ -32,6 +56,8 @@ public class CoinChangeII {
         check(10, new int[]{10}, 1);
         System.out.println("All checks passed.");
     }
+
+
 
     private static void check(int amount, int[] coins, int expected) {
         int actual = change(amount, coins);

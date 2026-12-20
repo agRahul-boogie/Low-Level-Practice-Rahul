@@ -6,15 +6,15 @@
 
 ## Extra DP practice
 
-1. [ ] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java)
-2. [ ] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java)
-3. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
-4. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
-5. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
-6. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
+1. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
+2. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
+3. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
+4. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
 
 ## Completed
 
+- [x] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java) — Memoized unlimited coin choices. Verified on 10,455 additional cases.
+- [x] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java) — Memoized subset counting with zero handling. Verified against 108,207 brute-force cases.
 - [x] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java) — Memoized decoding with one- and two-digit choices. Passed six starter tests, 1,111,110 exhaustive cases and four maximum-length inputs.
 - [x] [Minimum Path Sum](../src/main/java/org/learn/dsa/dp/MinimumPathSum.java) — Memoized grid traversal. Passed five starter tests, 74,954 exhaustive binary grids and two 200×200 grids.
 - [x] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java) — Iterative DP in O(n) time and space. Passed 488,280 exhaustive cases and a 100,000-element stress test.
