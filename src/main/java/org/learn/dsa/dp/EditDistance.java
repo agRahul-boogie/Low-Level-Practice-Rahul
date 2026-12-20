@@ -1,5 +1,7 @@
 package org.learn.dsa.dp;
 
+import java.util.Arrays;
+
 /**
  * Return the fewest edits needed to turn first into second. Each edit inserts, deletes, or
  * replaces one character. Each string contains up to 500 lowercase English letters and may
@@ -20,7 +22,31 @@ package org.learn.dsa.dp;
  */
 public class EditDistance {
     public static int minDistance(String first, String second) {
-        throw new UnsupportedOperationException("Implement minDistance");
+
+        int[][] dp = new int[first.length()+1][second.length()+1];
+        Arrays.stream(dp).forEach(d ->Arrays.fill(d, -1));
+        return editDistance(first, second, 0, 0, dp);
+    }
+
+    public static int editDistance(String first, String second, int i, int j, int[][] dp) {
+        //
+        if(i>first.length()-1 || j>second.length()-1 ) {
+            return i>first.length()-1? second.length() - j:first.length() - i;
+        }
+        else if(dp[i][j] != -1) {
+            return dp[i][j];
+        }
+        else {
+            int l;
+            if(first.charAt(i) == second.charAt(j)) {
+                l =editDistance(first, second, i+1, j+1, dp);
+            }
+            else{
+                l = 1+ Math.min(editDistance(first, second, i+1, j, dp),
+                        Math.min(editDistance(first, second, i, j+1, dp),editDistance(first, second, i+1, j+1, dp)));
+            }
+            return dp[i][j] = l;
+        }
     }
 
     public static void main(String[] args) {

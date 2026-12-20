@@ -4,10 +4,6 @@
 
 - [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java) — Solve from scratch. Explain the no-selection case and the memo column offset. Then derive the O(n) space recurrence and practice the O(n log n) binary search solution. Test duplicates, negative values and an empty input.
 
-## DP follow-ups
-
-1. [ ] [Edit Distance](../src/main/java/org/learn/dsa/dp/EditDistance.java)
-
 ## Extra DP practice
 
 1. [ ] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java)
@@ -22,6 +18,7 @@
 
 ## Completed
 
+- [x] [Edit Distance](../src/main/java/org/learn/dsa/dp/EditDistance.java) — Memoized insert, delete and replace operations. Passed seven starter tests and 65,028 additional cases.
 - [x] [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java) — Include/exclude memoization. Passed six starter tests, 29,524 exhaustive cases and three length-2,500 inputs.
 - [x] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java) — Level-order BFS with a set of remaining words. Passed six starter tests and 14,336 exhaustive cases.
 - [x] [LRU Cache](../src/main/java/org/learn/dsa/design/LruCache.java) — HashMap and doubly linked list with sentinel nodes. Verified 100,000 randomized operations against LinkedHashMap.
