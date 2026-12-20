@@ -1,5 +1,7 @@
 package org.learn.dsa.dp;
 
+import java.util.Arrays;
+
 /**
  * Decode digits using 1 = A through 26 = Z. Return the number of ways to decode the entire
  * string. A code cannot start with zero. The input contains 1 to 45 digits.
@@ -20,7 +22,62 @@ package org.learn.dsa.dp;
  */
 public class DecodeWays {
     public static int numDecodings(String digits) {
-        throw new UnsupportedOperationException("Implement numDecodings");
+        int[] dp = new int[digits.length()];
+        Arrays.fill(dp , -1);
+
+        return numDecodings(digits, 0, dp);
+    }
+
+    public static int numDecodings(String digits, int index, int[]dp) {
+        int ans =0;
+        if(index==digits.length()) {
+            return 1;
+        }
+        else if(digits.charAt(index) =='0') {
+           ans =0;
+        }
+        else if(dp[index] != -1){
+            ans = dp[index];
+        }
+        else {
+            int y = Integer.parseInt(digits.substring(index, index+1));
+            if(index + 1<digits.length()) {
+                int x = Integer.parseInt(digits.substring(index, index + 2));
+                if(x>=10 && x<=26) ans = numDecodings(digits, index+2, dp);;
+            }
+            if(y!=0) ans = ans + numDecodings(digits, index+1, dp);
+        }
+        return dp[index] = ans;
+    }
+
+    public static int numDecodings1(String digits, int index, int[]dp) {
+        int ans =0;
+        if(index>=digits.length()) {
+            return 0;
+        }
+        else if(index == digits.length()-2) {
+            int x = Integer.parseInt(digits.substring(index, index+2));
+            int y = Integer.parseInt(digits.substring(index, index+1));
+
+            if(x>=10 && x<=26) ans = 1;
+            if(y!=0) ans = ans + numDecodings(digits, index+1, dp);
+
+        }
+        else if(index == digits.length()-1) {
+            int y = Integer.parseInt(digits.substring(index, index+1));
+            if(y!=0) ans = 1;
+        }
+        else if(dp[index] != -1){
+            ans = dp[index];
+        }
+        else {
+            int x = Integer.parseInt(digits.substring(index, index + 2));
+            int y = Integer.parseInt(digits.substring(index, index+1));
+
+            if(x>=10 && x<=26) ans = numDecodings(digits, index+2, dp);;
+            if(y!=0) ans = ans + numDecodings(digits, index+1, dp);
+        }
+        return dp[index] = ans;
     }
 
     public static void main(String[] args) {
