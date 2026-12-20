@@ -1,5 +1,8 @@
 package org.learn.dsa.dp;
 
+import java.util.Arrays;
+import java.util.stream.Stream;
+
 /**
  * Return the longest length of a subsequence that reads the same forward and backward. A
  * subsequence preserves order and may skip characters. The input contains up to 1,000
@@ -21,7 +24,57 @@ package org.learn.dsa.dp;
  */
 public class LongestPalindromicSubsequence {
     public static int longestPalindromeSubseq(String text) {
-        throw new UnsupportedOperationException("Implement longestPalindromeSubseq");
+        String first = text;
+        String second = new StringBuilder(first).reverse().toString();
+        int dp[][] = new int[first.length()+1][second.length()+1];
+        Arrays.stream(dp).forEach(d ->Arrays.fill(d, -1));
+        return longestCommonSubsequence(first, second, 0, 0, dp);
+    }
+
+    public static int longestCommonSubsequence(String first, String second, int i, int j, int[][] dp) {
+        //
+        if(i>first.length()-1 || j>second.length()-1 ) {
+            return 0;
+        }
+        else if(dp[i][j] != -1) {
+            return dp[i][j];
+        }
+        else {
+            int l;
+            if(first.charAt(i) == second.charAt(j)) {
+                l =1+ longestCommonSubsequence(first, second, i+1, j+1, dp);
+            }
+            else{
+                l = Math.max(longestCommonSubsequence(first, second, i+1, j, dp),
+                        longestCommonSubsequence(first, second, i, j+1, dp));
+            }
+            return dp[i][j] = l;
+        }
+    }
+
+    /** Memoize the best length in each inclusive range of the original string. */
+    public static int longestPalindromeSubseqTwoPointers(String text) {
+        int n = text.length();
+        int[][] dp = new int[n][n];
+        for (int[] row : dp) {
+            Arrays.fill(row, -1);
+        }
+        return solveRange(text, 0, n - 1, dp);
+    }
+
+    private static int solveRange(String text, int left, int right, int[][] dp) {
+        if (left > right) return 0;
+        if (left == right) return 1;
+        if (dp[left][right] != -1) return dp[left][right];
+
+        if (text.charAt(left) == text.charAt(right)) {
+            dp[left][right] = 2 + solveRange(text, left + 1, right - 1, dp);
+        } else {
+            int skipLeft = solveRange(text, left + 1, right, dp);
+            int skipRight = solveRange(text, left, right - 1, dp);
+            dp[left][right] = Math.max(skipLeft, skipRight);
+        }
+        return dp[left][right];
     }
 
     public static void main(String[] args) {
@@ -34,10 +87,11 @@ public class LongestPalindromicSubsequence {
     }
 
     private static void check(String text, int expected) {
-        int actual = longestPalindromeSubseq(text);
-        if (actual != expected) {
-            String input = java.util.Arrays.deepToString(new Object[]{text});
-            throw new AssertionError(input + " expected " + expected + " but got " + actual);
+        int lcs = longestPalindromeSubseq(text);
+        int twoPointers = longestPalindromeSubseqTwoPointers(text);
+        if (lcs != expected || twoPointers != expected) {
+            throw new AssertionError(text + " expected " + expected
+                    + " but got LCS=" + lcs + ", two pointers=" + twoPointers);
         }
     }
 }

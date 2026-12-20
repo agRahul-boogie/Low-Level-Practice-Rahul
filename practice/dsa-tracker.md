@@ -6,13 +6,13 @@
 
 ## Extra DP practice
 
-1. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
-2. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
-3. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
-4. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
+1. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
+2. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
+3. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
 
 ## Completed
 
+- [x] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java) — LCS with reversed text and memoized two-pointer recursion. Both passed five starter checks, 9,841 exhaustive strings and three length-1,000 cases.
 - [x] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java) — Memoized unlimited coin choices. Verified on 10,455 additional cases.
 - [x] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java) — Memoized subset counting with zero handling. Verified against 108,207 brute-force cases.
 - [x] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java) — Memoized decoding with one- and two-digit choices. Passed six starter tests, 1,111,110 exhaustive cases and four maximum-length inputs.
