@@ -6,18 +6,18 @@
 
 ## Extra DP practice
 
-1. [ ] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java)
-2. [ ] [Minimum Path Sum](../src/main/java/org/learn/dsa/dp/MinimumPathSum.java)
-3. [ ] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java)
-4. [ ] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java)
-5. [ ] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java)
-6. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
-7. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
-8. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
-9. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
+1. [ ] [Minimum Path Sum](../src/main/java/org/learn/dsa/dp/MinimumPathSum.java)
+2. [ ] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java)
+3. [ ] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java)
+4. [ ] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java)
+5. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
+6. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
+7. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
+8. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
 
 ## Completed
 
+- [x] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java) — Iterative DP in O(n) time and space. Passed 488,280 exhaustive cases and a 100,000-element stress test.
 - [x] [Edit Distance](../src/main/java/org/learn/dsa/dp/EditDistance.java) — Memoized insert, delete and replace operations. Passed seven starter tests and 65,028 additional cases.
 - [x] [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java) — Include/exclude memoization. Passed six starter tests, 29,524 exhaustive cases and three length-2,500 inputs.
 - [x] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java) — Level-order BFS with a set of remaining words. Passed six starter tests and 14,336 exhaustive cases.

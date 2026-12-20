@@ -1,5 +1,7 @@
 package org.learn.dsa.dp;
 
+import java.util.Arrays;
+
 /**
  * Return the largest sum of a non-empty contiguous subarray. Assume 1 ≤ nums.length ≤
  * 100,000 and -10,000 ≤ nums[i] ≤ 10,000.
@@ -18,8 +20,61 @@ package org.learn.dsa.dp;
  * The best choice is the single entry -3. Returning zero would require an empty segment.
  */
 public class MaximumSubarray {
+
+
     public static int maxSubArray(int[] nums) {
-        throw new UnsupportedOperationException("Implement maxSubArray");
+        int [] dp = new int[nums.length + 1];
+        Arrays.fill(dp, -1);
+        dp[0] = nums[0];
+        int[] max = new int[1];
+        max[0] = nums[0];
+
+        for(int index = 1; index < nums.length; index++) {
+            int ans;
+            if (nums[index] < 0) {
+                ans = Math.max(nums[index], nums[index] + dp[index - 1]);
+            } else {
+                ans = nums[index] + (Math.max(dp[index - 1], 0));
+            }
+            dp[index] = ans;
+            max[0] = Math.max(ans, max[0]);
+        }
+
+        return max[0];
+    }
+
+
+    public static int maxSubArray1(int[] nums) {
+        int [] dp = new int[nums.length + 1];
+        Arrays.fill(dp, -1);
+        int[] max = new int[1];
+        max[0] = Integer.MIN_VALUE;
+         maxSubArray(nums, 0, dp, max);
+         return max[0];
+    }
+
+
+    public static int maxSubArray(int[] nums, int index, int[]dp, int[] max) {
+        int ans;
+        if(index == nums.length-1) {
+            ans = nums[index];
+        }
+        else if(dp[index] != -1) {
+            ans = dp[index];
+        }
+        else {
+
+            if(nums[index] <0) {
+                ans = Math.max(nums[index],nums[index]+ maxSubArray(nums, index+1, dp, max));
+            }
+            else {
+                ans = nums[index]+ (Math.max(maxSubArray(nums, index + 1, dp, max), 0));
+            }
+
+
+        }
+        max[0] = Math.max(ans, max[0]);
+        return dp[index] = ans;
     }
 
     public static void main(String[] args) {
