@@ -1,5 +1,7 @@
 package org.learn.dsa.dp;
 
+import java.util.Arrays;
+
 /**
  * Return the minimum sum along a path from the top-left to the bottom-right of a non-empty
  * rectangular grid, including both endpoints. Move only right or down. The grid has at most
@@ -22,7 +24,26 @@ package org.learn.dsa.dp;
  */
 public class MinimumPathSum {
     public static int minPathSum(int[][] grid) {
-        throw new UnsupportedOperationException("Implement minPathSum");
+        int[][] dp = new int[grid.length][grid[0].length];
+        for(int[] row: dp) {
+            Arrays.fill(row, -1);
+        }
+        return minPathSum(grid, 0, 0, dp);
+    }
+
+    public static int minPathSum(int[][] grid, int i, int j, int[][]dp) {
+        if(i== grid.length || j== grid[0].length) {
+            return Integer.MAX_VALUE;
+        }
+        else if(i== grid.length-1 && j == grid[0].length-1) {
+            return dp[i][j] = grid[i][j];
+        }
+        else if(dp[i][j] != -1) {
+            return dp[i][j];
+        }
+        else {
+            return dp[i][j] = grid[i][j] + Math.min(minPathSum(grid, i+1, j, dp), minPathSum(grid, i, j+1, dp));
+        }
     }
 
     public static void main(String[] args) {

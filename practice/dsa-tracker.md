@@ -6,17 +6,17 @@
 
 ## Extra DP practice
 
-1. [ ] [Minimum Path Sum](../src/main/java/org/learn/dsa/dp/MinimumPathSum.java)
-2. [ ] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java)
-3. [ ] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java)
-4. [ ] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java)
-5. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
-6. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
-7. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
-8. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
+1. [ ] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java)
+2. [ ] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java)
+3. [ ] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java)
+4. [ ] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java)
+5. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
+6. [ ] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java)
+7. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
 
 ## Completed
 
+- [x] [Minimum Path Sum](../src/main/java/org/learn/dsa/dp/MinimumPathSum.java) — Memoized grid traversal. Passed five starter tests, 74,954 exhaustive binary grids and two 200×200 grids.
 - [x] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java) — Iterative DP in O(n) time and space. Passed 488,280 exhaustive cases and a 100,000-element stress test.
 - [x] [Edit Distance](../src/main/java/org/learn/dsa/dp/EditDistance.java) — Memoized insert, delete and replace operations. Passed seven starter tests and 65,028 additional cases.
 - [x] [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java) — Include/exclude memoization. Passed six starter tests, 29,524 exhaustive cases and three length-2,500 inputs.
