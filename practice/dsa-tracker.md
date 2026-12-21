@@ -6,11 +6,11 @@
 
 ## Extra DP practice
 
-1. [ ] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java)
-2. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
+1. [ ] [Burst Balloons](../src/main/java/org/learn/dsa/dp/BurstBalloons.java)
 
 ## Completed
 
+- [x] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java) — Memoized source indices with merged position i + j. Passed 116,281 exhaustive cases and three additional edge cases.
 - [x] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java) — Memoized day and holding state. Verified 3,280 exhaustive cases and a 5,000-day input.
 - [x] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java) — LCS with reversed text and memoized two-pointer recursion. Both passed five starter checks, 9,841 exhaustive strings and three length-1,000 cases.
 - [x] [Coin Change II](../src/main/java/org/learn/dsa/dp/CoinChangeII.java) — Memoized unlimited coin choices. Verified on 10,455 additional cases.

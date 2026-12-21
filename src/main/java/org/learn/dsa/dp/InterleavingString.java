@@ -1,5 +1,7 @@
 package org.learn.dsa.dp;
 
+import java.util.Arrays;
+
 /**
  * Decide whether merged can be formed by using every character from first and second exactly
  * once, preserving the order within each source. Both source strings have at most 100
@@ -21,7 +23,32 @@ package org.learn.dsa.dp;
  */
 public class InterleavingString {
     public static boolean isInterleave(String first, String second, String merged) {
-        throw new UnsupportedOperationException("Implement isInterleave");
+        if(merged.length() != first.length() + second.length()) return false;
+
+        Boolean[][] dp = new Boolean[first.length()+1][second.length()+1];
+
+        return isInterleave(first, second, merged, 0, 0, dp);
+    }
+
+    private static boolean isInterleave(String first, String second, String merged, int i, int j, Boolean[][]dp) {
+        //base case
+        if(i>= first.length() && j>= second.length()) {
+            return true;
+        }
+        // memoization
+        else if(dp[i][j] != null) {
+            return dp[i][j];
+        }
+        else {
+            boolean ans = false;
+            if(i<first.length() && first.charAt(i) == merged.charAt(i+j)) {
+                ans = isInterleave(first, second, merged, i+1, j, dp);
+            }
+            if(j<second.length() && second.charAt(j) == merged.charAt(i+j)) {
+                ans = ans || isInterleave(first, second, merged, i, j+1, dp);
+            }
+            return dp[i][j] = ans;
+        }
     }
 
     public static void main(String[] args) {
