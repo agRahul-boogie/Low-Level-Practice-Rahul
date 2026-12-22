@@ -10,6 +10,13 @@
 
 ## Completed
 
+- [x] [Two Sum](../src/main/java/org/learn/dsa/arrays/TwoSum.java)
+- [x] [3Sum](../src/main/java/org/learn/dsa/arrays/ThreeSum.java)
+- [x] [Product of Array Except Self](../src/main/java/org/learn/dsa/arrays/ProductExceptSelf.java)
+- [x] [Longest Consecutive Sequence](../src/main/java/org/learn/dsa/arrays/LongestConsecutiveSequence.java)
+- [x] [Container With Most Water](../src/main/java/org/learn/dsa/arrays/ContainerWithMostWater.java)
+- [x] [Delivery Windows](../src/main/java/org/learn/dsa/scenarios/DeliveryWindows.java) — **Scenario**
+- [x] [Max Consecutive Ones III](../src/main/java/org/learn/dsa/arrays/MaxConsecutiveOnesIII.java)
 - [x] [Interleaving String](../src/main/java/org/learn/dsa/dp/InterleavingString.java) — Memoized source indices with merged position i + j. Passed 116,281 exhaustive cases and three additional edge cases.
 - [x] [Stock With Cooldown](../src/main/java/org/learn/dsa/dp/StockWithCooldown.java) — Memoized day and holding state. Verified 3,280 exhaustive cases and a 5,000-day input.
 - [x] [Longest Palindromic Subsequence](../src/main/java/org/learn/dsa/dp/LongestPalindromicSubsequence.java) — LCS with reversed text and memoized two-pointer recursion. Both passed five starter checks, 9,841 exhaustive strings and three length-1,000 cases.
@@ -52,6 +59,9 @@
 - [x] [Online Stock Span](../src/main/java/org/learn/dsa/stacks/OnlineStockSpan.java) — Monotonic stack of prices and indices. Verified against brute force.
 - [x] [Valid Parentheses](../src/main/java/org/learn/dsa/stacks/ValidParentheses.java) — Stack of unmatched opening brackets. Verified on all bracket strings up to length six.
 - [x] [Sliding Window Maximum](../src/main/java/org/learn/dsa/arrays/SlidingWindowMaximum.java) — Monotonic deque of indices. Verified against brute force.
+- [x] [Longest Substring Without Repeating Characters](../src/main/java/org/learn/dsa/strings/LongestSubstringWithoutRepeatingCharacters.java) — Passed starter checks.
+- [x] [Daily Temperatures](../src/main/java/org/learn/dsa/arrays/DailyTemperatures.java) — Passed starter checks.
+- [x] [Subarray Sum Equals K](../src/main/java/org/learn/dsa/arrays/SubarraySumEqualsK.java) — Passed starter checks.
 
 ## Backlog
 
