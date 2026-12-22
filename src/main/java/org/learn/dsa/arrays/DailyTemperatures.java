@@ -6,18 +6,23 @@ import java.util.List;
 import java.util.PriorityQueue;
 
 /**
- * Given an array of daily temperatures, return an array of the same length. For each day,
- * return the number of days until the next strictly warmer day, or 0 if no later day is
- * warmer. The input can be empty.
+ * temperatures[i] is the reading on day i. Return an array of the same length giving the
+ * wait in days until the next warmer reading for each day.
  *
- * <p><strong>Example</strong>
+ * <p>For each day i, find the first later day j with a strictly higher temperature. The
+ * result at i is j - i. Equal readings do not qualify and you cannot wrap around to the
+ * start.
+ *
+ * <p>Use 0 wherever there is no warmer day ahead. Empty input produces an empty array.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [73, 74, 75, 71, 69, 72, 76, 73]  →  [1, 1, 4, 2, 1, 1, 0, 0]
  * </pre>
- * The day at 75 waits four days for 76. The cooler days in between still count toward the
- * wait.
+ * The day at 75 waits four days for 76. The cooler days in between still count toward
+ * the wait.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [70, 70, 71]  →  [2, 1, 0]
  * </pre>

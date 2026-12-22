@@ -3,18 +3,24 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Return the fewest edits needed to turn first into second. Each edit inserts, deletes, or
- * replaces one character. Each string contains up to 500 lowercase English letters and may
- * be empty.
+ * Transform the string first into the string second. Return the fewest single-character
+ * edits needed to make them identical.
  *
- * <p><strong>Example</strong>
+ * <p>One edit costs one unit. You may insert a character anywhere, delete one character,
+ * or replace one character with another. A swap counts only through the allowed edits.
+ * For example, changing ab to ba takes two replacements.
+ *
+ * <p>Each input contains 0 to 500 lowercase English letters. You may perform zero edits
+ * if the strings already match.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * "horse" to "ros"  →  3
  * </pre>
- * One shortest sequence is horse → rorse → rose → ros. Replace h with r, delete the second
- * r, then delete e.
+ * One shortest sequence is horse → rorse → rose → ros. Replace h with r, delete the
+ * second r, then delete e.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * "" to "cat"  →  3
  * </pre>

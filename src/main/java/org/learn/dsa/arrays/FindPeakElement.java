@@ -3,22 +3,27 @@ package org.learn.dsa.arrays;
 import java.util.Arrays;
 
 /**
- * Return the index of any element strictly greater than its neighbors. The array is
- * non-empty and adjacent values differ. At the endpoints, compare only against the existing
- * neighbor. Aim for O(log n) time.
+ * Find any local peak in nums and return its zero-based index. A peak is a value
+ * strictly higher than every neighbor immediately beside it.
  *
- * <p><strong>Example</strong>
+ * <p>Interior entries have two neighbors. The first and last have just one each. A lone
+ * entry qualifies automatically. More than one answer may be valid.
+ *
+ * <p>The input is nonempty and adjacent values differ. Aim for O(log n) time.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [1, 3, 2, 4, 1]  →  1 or 3
  * </pre>
- * Both 3 and 4 exceed their immediate neighbors. Either index qualifies, even though 4 is
- * higher.
+ * Both 3 and 4 exceed their immediate neighbors. Either index qualifies, even though 4
+ * is higher.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [9, 5, 2]  →  0
  * </pre>
- * The first element only needs to beat 5. In a single-element array the answer is also 0.
+ * The first element only needs to beat 5. In a single-element array the answer is also
+ * 0.
  */
 public class FindPeakElement {
     public static int findPeakElement(int[] nums) {

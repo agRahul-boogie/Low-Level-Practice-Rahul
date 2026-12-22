@@ -3,17 +3,23 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Decode digits using 1 = A through 26 = Z. Return the number of ways to decode the entire
- * string. A code cannot start with zero. The input contains 1 to 45 digits.
+ * A message was encoded by replacing A with 1, B with 2, and so on through Z with 26.
+ * The separators were removed. Count how many original messages could produce digits.
  *
- * <p><strong>Example</strong>
+ * <p>Split the entire string into consecutive codes from 1 through 26. Each digit must
+ * appear in exactly one code. Zero can occur in 10 or 20, but a code cannot begin with
+ * zero.
+ *
+ * <p>The string contains 1 to 45 digits. Return 0 if there is no valid split.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * "226"  →  3
  * </pre>
- * The splits 2/2/6, 22/6 and 2/26 spell BBF, VF and BZ. Every digit must belong to exactly
- * one code.
+ * The splits 2/2/6, 22/6 and 2/26 spell BBF, VF and BZ. Every digit must belong to
+ * exactly one code.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * "106"  →  1
  * </pre>

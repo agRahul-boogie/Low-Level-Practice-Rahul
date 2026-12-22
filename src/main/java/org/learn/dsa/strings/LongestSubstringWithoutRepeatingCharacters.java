@@ -4,22 +4,28 @@ import java.lang.reflect.Array;
 import java.util.Arrays;
 
 /**
- * Given a string s, return the length of its longest contiguous substring with no repeated
- * characters. The input can include English letters, digits, symbols, and spaces.
+ * Find the longest consecutive stretch of s in which each character occurs at most once.
+ * Return the number of characters in that stretch.
  *
- * <p><strong>Example</strong>
+ * <p>You may start and stop anywhere. You cannot skip characters inside the stretch.
+ * Repeated characters outside it do not affect whether it qualifies.
+ *
+ * <p>Letters, digits, symbols and spaces all count. Uppercase and lowercase letters are
+ * distinct. Empty input returns 0.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * "abba"  →  2
  * </pre>
- * Both ab and ba qualify. Each longer contiguous choice repeats b. Return the length of the
- * best choice.
+ * Both ab and ba qualify. Each longer contiguous choice repeats b. Return the length of
+ * the best choice.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * "pwwkew"  →  3
  * </pre>
- * The substring wke has three distinct characters. Choosing pwke would skip a character, so
- * it is ineligible. Spaces count as characters too.
+ * The substring wke has three distinct characters. Choosing pwke would skip a character,
+ * so it is ineligible. Spaces count as characters too.
  */
 public class LongestSubstringWithoutRepeatingCharacters {
     public static int lengthOfLongestSubstring(String s) {

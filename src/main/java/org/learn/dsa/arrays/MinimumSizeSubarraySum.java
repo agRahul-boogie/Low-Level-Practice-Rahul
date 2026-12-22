@@ -1,23 +1,28 @@
 package org.learn.dsa.arrays;
 
 /**
- * Given a positive target and an array of positive integers, return the length of the
- * shortest contiguous subarray whose sum is at least target. Return 0 if no such subarray
- * exists. The input array can be empty.
+ * Choose a consecutive block of entries in nums whose sum reaches or exceeds target.
+ * Return the fewest entries needed.
  *
- * <p><strong>Example</strong>
+ * <p>The block may start anywhere. It must contain every entry between its first and
+ * last positions. A single value at least as large as target gives an answer of 1.
+ *
+ * <p>Both target and all entries are positive integers. Return 0 if the input is empty
+ * or even the entire array falls short.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * target = 7, nums = [2, 3, 1, 2, 4, 3]  →  2
  * </pre>
- * The last two entries sum to 7. No single entry reaches the target. Return the length of
- * the qualifying range.
+ * The last two entries sum to 7. No single entry reaches the target. Return the length
+ * of the qualifying range.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * target = 8, nums = [3, 1, 5]  →  3
  * </pre>
- * Selecting 3 and 5 alone would skip the middle element. The whole array qualifies because 9
- * exceeds 8.
+ * Selecting 3 and 5 alone would skip the middle element. The whole array qualifies
+ * because 9 exceeds 8.
  */
 public class MinimumSizeSubarraySum {
     public static int minSubArrayLen(int target, int[] nums) {

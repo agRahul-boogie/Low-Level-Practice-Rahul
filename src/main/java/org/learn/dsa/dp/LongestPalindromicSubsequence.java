@@ -4,18 +4,23 @@ import java.util.Arrays;
 import java.util.stream.Stream;
 
 /**
- * Return the longest length of a subsequence that reads the same forward and backward. A
- * subsequence preserves order and may skip characters. The input contains up to 1,000
- * lowercase English letters and may be empty.
+ * Delete zero or more characters from text so that the remaining string reads the same
+ * forward and backward. Return the greatest number of characters you can keep.
  *
- * <p><strong>Example</strong>
+ * <p>The kept characters must appear in their original order, but they may have gaps.
+ * For example, deleting c from abca leaves aba, which reads the same in both directions.
+ *
+ * <p>The input contains 0 to 1,000 lowercase English letters. Return 0 for empty text. A
+ * single letter has length 1.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * "bbbab"  →  4
  * </pre>
- * Skipping a leaves bbbb. The selected characters can have gaps as long as their order is
- * preserved.
+ * Skipping a leaves bbbb. The selected characters can have gaps as long as their order
+ * is preserved.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * "abc"  →  1
  * </pre>

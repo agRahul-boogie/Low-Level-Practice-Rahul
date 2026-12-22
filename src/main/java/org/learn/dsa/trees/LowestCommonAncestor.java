@@ -1,11 +1,18 @@
 package org.learn.dsa.trees;
 
 /**
- * Given two distinct nodes in a binary tree, return their lowest common ancestor. Both input
- * nodes are guaranteed to exist in the tree. A node can be its own ancestor. Return an
- * existing node by identity. Values may repeat.
+ * Given a binary tree rooted at root and two distinct nodes first and second, return the
+ * deepest node that lies on both paths from the root to those nodes.
  *
- * <p><strong>Example</strong>
+ * <p>A node lies on its own path, so one target can be the answer. Values may repeat.
+ * Return the existing node object, comparing references to identify each target. There
+ * is no assumed ordering of values.
+ *
+ * <p>For lowestCommonAncestor both targets exist. The separate
+ * lowestCommonAncestorIfPresent method must also handle absent nodes by returning null
+ * if either is missing.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  *         3
  *        / \
@@ -14,15 +21,16 @@ package org.learn.dsa.trees;
  *     6   2
  * </pre>
  * The answer is the deepest node that is an ancestor of both targets. Nodes 6 and 2 have
- * common ancestors 3 and 5. Return node 5 because it is deeper. For 6 and 1, return the root
- * 3.
+ * common ancestors 3 and 5. Return node 5 because it is deeper. For 6 and 1, return the
+ * root 3.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * first = node 5, second = node 2  →  node 5
  * </pre>
- * A target can itself be the answer. Compare references when values repeat. In the separate
- * lowestCommonAncestorIfPresent variant, return null if either reference is missing.
+ * A target can itself be the answer. Compare references when values repeat. In the
+ * separate lowestCommonAncestorIfPresent variant, return null if either reference is
+ * missing.
  */
 public class LowestCommonAncestor {
     public static class TreeNode {

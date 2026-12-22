@@ -1,18 +1,23 @@
 package org.learn.dsa.arrays;
 
 /**
- * An array of distinct integers was sorted in ascending order and may have been rotated.
- * Return the index of target in the given array, or -1 if absent. The array can be empty.
- * Aim for O(log n) time.
+ * Find target in nums and return its zero-based index in the array as given. Return -1
+ * when the target is absent.
  *
- * <p><strong>Example</strong>
+ * <p>The original array contained distinct integers in increasing order. A rotation cuts
+ * it into two pieces and puts the second piece before the first, preserving the order
+ * within each piece. For example, [1, 2, 3, 4] can become [3, 4, 1, 2].
+ *
+ * <p>The array may also be unrotated or empty. Aim for O(log n) time.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [4, 5, 6, 7, 0, 1, 2], target = 0  →  4
  * </pre>
  * The original sorted order wrapped around after 7. Use the zero-based position in the
  * supplied array.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [2, 5, 8], target = 4  →  -1
  * </pre>

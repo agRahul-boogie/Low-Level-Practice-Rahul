@@ -3,18 +3,26 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Decide whether merged can be formed by using every character from first and second exactly
- * once, preserving the order within each source. Both source strings have at most 100
- * lowercase English letters; merged has at most 200. Any string may be empty.
+ * Imagine reading first and second from left to right with a separate cursor for each.
+ * Can you produce merged by repeatedly copying the next unread character from either
+ * string?
  *
- * <p><strong>Example</strong>
+ * <p>Each copy advances only the cursor you chose. You may switch strings as often as
+ * you like. Return true only if you produce merged exactly and use every character of
+ * both sources once.
+ *
+ * <p>If both sources offer the same letter, either occurrence may be used. All strings
+ * contain lowercase English letters and may be empty. Each source has at most 100
+ * letters and merged has at most 200.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * "ab", "cd", merged = "acbd"  →  true
  * </pre>
- * Reading positions 1 and 3 gives ab. Positions 2 and 4 give cd. You can switch sources at
- * any time.
+ * Reading positions 1 and 3 gives ab. Positions 2 and 4 give cd. You can switch sources
+ * at any time.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * "ab", "cd", merged = "adbc"  →  false
  * </pre>

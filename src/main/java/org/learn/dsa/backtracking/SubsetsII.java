@@ -4,21 +4,29 @@ package org.learn.dsa.backtracking;
 import java.util.*;
 
 /**
- * Return all distinct subsets of nums, which may contain duplicates. The empty subset is
- * included. Output order does not matter. The array can contain 0 to 10 elements.
+ * Return every distinct subset of nums. For each array entry, you may use that
+ * occurrence once or leave it out. You may choose entries from anywhere in the array.
  *
- * <p><strong>Example</strong>
+ * <p>Two subsets are the same when each value occurs equally often in both. For example,
+ * [1, 2] and [2, 1] are identical, while [2] and [2, 2] are different. You cannot use
+ * more copies than the input contains.
+ *
+ * <p>Include the empty subset and the whole input. Any output order is valid. The input
+ * has 0 to 10 entries.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [1, 2, 2]  →  [[], [1], [2], [1, 2], [2, 2], [1, 2, 2]]
  * </pre>
- * Either occurrence can supply a single 2. Using both produces a different subset, [2, 2].
+ * Either occurrence can supply a single 2. Using both produces a different subset, [2,
+ * 2].
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [2, 1, 2]  →  the same six subsets
  * </pre>
- * Reordering a subset does not change it. The empty input has exactly one subset, the empty
- * list.
+ * Reordering a subset does not change it. The empty input has exactly one subset, the
+ * empty list.
  */
 public class SubsetsII {
     public static List<List<Integer>> subsetsWithDup(int[] nums) {

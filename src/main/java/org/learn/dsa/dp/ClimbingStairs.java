@@ -3,17 +3,22 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Starting at step 0, climb exactly n stairs by taking one or two steps at a time. Return
- * the number of distinct sequences of moves. Assume 1 ≤ n ≤ 45.
+ * You start at ground level, step 0. Count how many different sequences of moves land
+ * exactly on step n.
  *
- * <p><strong>Example</strong>
+ * <p>Each move climbs either one or two steps. You may reuse either move. Two sequences
+ * differ if they choose different moves at any position. Landing above n does not count.
+ *
+ * <p>Return the number of sequences for 1 ≤ n ≤ 45.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * n = 3  →  3
  * </pre>
- * The sequences are [1, 1, 1], [1, 2] and [2, 1]. Taking the same moves in a different order
- * counts separately.
+ * The sequences are [1, 1, 1], [1, 2] and [2, 1]. Taking the same moves in a different
+ * order counts separately.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * n = 1  →  1
  * </pre>

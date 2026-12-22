@@ -3,17 +3,22 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Return the fewest coins needed to make exactly amount, or -1 if that is impossible. You
- * may use each positive denomination any number of times. Assume 1 ≤ coins.length ≤ 12 and 0
- * ≤ amount ≤ 10,000.
+ * You have unlimited coins of each denomination in coins. Return the minimum number of
+ * individual coins needed to pay exactly amount.
  *
- * <p><strong>Example</strong>
+ * <p>You can mix denominations and use the same one repeatedly. Paying more than the
+ * requested amount is invalid. A payment of zero requires zero coins.
+ *
+ * <p>Return -1 if exact payment is impossible. There are 1 to 12 positive denominations
+ * and amount is between 0 and 10,000.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * coins = [1, 2, 5], amount = 11  →  3
  * </pre>
  * Two 5s and one 1 reach 11. Even the two largest available coins total only 10.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * coins = [2], amount = 3  →  -1
  * </pre>

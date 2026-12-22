@@ -12,11 +12,17 @@ class Node{
 }
 
 /**
- * Count islands in a non-empty rectangular grid of '1' (land) and '0' (water). An island is
- * a group of land cells connected horizontally or vertically. You may modify the grid in
- * place.
+ * Each character in grid represents land ('1') or water ('0'). Return the number of
+ * separate islands.
  *
- * <p><strong>Example</strong>
+ * <p>Two land cells belong to the same island if a chain of land cells connects them by
+ * moving up, down, left or right. Touching at a corner alone does not connect them.
+ * Count an island once regardless of its size.
+ *
+ * <p>The grid is nonempty and rectangular. A single land cell surrounded by water is one
+ * island. You may modify the grid in place.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * 1 1 0 0
  * 0 1 0 1
@@ -26,7 +32,7 @@ class Node{
  * The three cells at the upper left form one island. The three at the lower right form
  * another. The two groups touch only diagonally.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * 1 0
  * 0 1

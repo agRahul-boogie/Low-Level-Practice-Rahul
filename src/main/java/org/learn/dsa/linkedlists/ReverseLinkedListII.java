@@ -3,25 +3,31 @@ package org.learn.dsa.linkedlists;
 import java.util.List;
 
 /**
- * Reverse the nodes from positions left through right in a singly linked list. Positions are
- * 1-based and satisfy 1 ≤ left ≤ right ≤ list length. Rewire the existing nodes and return
- * the possibly changed head.
+ * Given the head of a singly linked list, reverse the section from position left through
+ * position right, including both ends. Return the head of the resulting list.
  *
- * <p><strong>Example</strong>
+ * <p>The head is position 1. Reconnect the same node objects by changing their next
+ * links. Leave their values untouched. Nodes outside the section retain their original
+ * relative order.
+ *
+ * <p>Both positions are valid and 1 ≤ left ≤ right ≤ list length. Reversing from
+ * position 1 may change the head. Aim for one pass and constant extra space.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * 1 → 2 → 3 → 4 → 5, left = 2, right = 4
  * 1 → 4 → 3 → 2 → 5
  * </pre>
- * The nodes at positions 2 through 4 reverse order. The original first and last nodes stay
- * in place. Change the links while preserving node identities.
+ * The nodes at positions 2 through 4 reverse order. The original first and last nodes
+ * stay in place. Change the links while preserving node identities.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * 1 → 2 → 3, left = 1, right = 2
  * 2 → 1 → 3
  * </pre>
- * Return the original second node as the new head. When both positions are equal, the entire
- * list stays unchanged.
+ * Return the original second node as the new head. When both positions are equal, the
+ * entire list stays unchanged.
  */
 public class ReverseLinkedListII {
     public static class ListNode {

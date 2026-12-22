@@ -3,17 +3,22 @@ package org.learn.dsa.arrays;
 import java.util.PriorityQueue;
 
 /**
- * Return the kth largest value in an unsorted array. Equal values occupy separate positions
- * in the ranking. Assume 1 ≤ k ≤ nums.length.
+ * Imagine placing every value in nums in descending order and numbering the positions
+ * from 1. Return the value at position k.
  *
- * <p><strong>Example</strong>
+ * <p>Repeated values get separate positions. The largest value has rank 1 and the
+ * smallest has rank nums.length. The original index is irrelevant.
+ *
+ * <p>The input may be unsorted and contain negative numbers. Assume 1 ≤ k ≤ nums.length.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [3, 2, 1, 5, 6, 4], k = 2  →  5
  * </pre>
- * In descending order the first two values are 6 and 5. Return the value at rank k, counting
- * from 1.
+ * In descending order the first two values are 6 and 5. Return the value at rank k,
+ * counting from 1.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [5, 5, 4], k = 2  →  5
  * </pre>

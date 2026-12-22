@@ -3,18 +3,26 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Return the maximum profit from buying and selling stock over the given days. You may hold
- * at most one share, and after selling you must wait one full day before buying again.
- * Assume 0 ≤ prices.length ≤ 5,000 and 0 ≤ prices[i] ≤ 1,000.
+ * prices[i] is the price of one share on day i. Start with no shares. Return the
+ * greatest total profit from completed trades across all days.
  *
- * <p><strong>Example</strong>
+ * <p>You may buy one share, sell a share you hold, or wait. You may complete multiple
+ * trades but hold at most one share at a time. Each trade earns its sale price minus its
+ * purchase price.
+ *
+ * <p>After selling on day i, you must wait on day i + 1. The earliest next purchase is
+ * day i + 2. Doing nothing earns zero.
+ *
+ * <p>There are 0 to 5,000 days with prices from 0 to 1,000. No transaction fees apply.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [1, 2, 3, 0, 2]  →  3
  * </pre>
- * Buy at 1, sell at 2, wait through the day priced at 3, then buy at 0 and sell at 2. The
- * two profits are 1 and 2.
+ * Buy at 1, sell at 2, wait through the day priced at 3, then buy at 0 and sell at 2.
+ * The two profits are 1 and 2.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [5, 4, 2]  →  0
  * </pre>

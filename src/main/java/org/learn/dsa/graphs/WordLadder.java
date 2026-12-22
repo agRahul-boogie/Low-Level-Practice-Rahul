@@ -4,22 +4,26 @@ import java.sql.Array;
 import java.util.*;
 
 /**
- * Return the length of the shortest sequence from beginWord to endWord, counting both
- * endpoints. Adjacent words differ in exactly one letter. Every word after the first must
- * belong to the supplied dictionary. Return 0 if no sequence exists. The distinct endpoints
- * and all dictionary words have the same positive length and contain lowercase English
+ * Transform beginWord into endWord by replacing exactly one letter at a time. Return the
+ * number of words in the shortest valid sequence, including both endpoints.
+ *
+ * <p>Each replacement must produce a word in dictionary. This includes endWord. Only
+ * beginWord may be outside the dictionary. You cannot insert, delete or rearrange
  * letters.
  *
- * <p><strong>Example</strong>
+ * <p>Return 0 if there is no valid sequence. The endpoints are distinct. All words have
+ * the same positive length and use lowercase English letters.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * beginWord = "hit", endWord = "cog"
  * dictionary = ["hot", "dot", "dog", "lot", "log", "cog"]
  * Shortest length = 5
  * </pre>
- * One shortest sequence is hit → hot → dot → dog → cog. Four changes produce five words. The
- * starting word may be absent from the dictionary.
+ * One shortest sequence is hit → hot → dot → dog → cog. Four changes produce five words.
+ * The starting word may be absent from the dictionary.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * beginWord = "hit", endWord = "cog"
  * dictionary = ["hot", "dot", "dog"]

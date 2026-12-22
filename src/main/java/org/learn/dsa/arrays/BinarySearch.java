@@ -3,17 +3,21 @@ package org.learn.dsa.arrays;
 import java.util.Arrays;
 
 /**
- * Given an array of distinct integers sorted in ascending order, return the index of target
- * or -1 if it is absent. The array may be empty. Aim for O(log n) time and O(1) auxiliary
- * space.
+ * Find target in nums, an array of distinct integers sorted from smallest to largest.
+ * Return its zero-based index.
  *
- * <p><strong>Example</strong>
+ * <p>If target would fit between two existing entries, it is still absent. Return -1 for
+ * every absent target, including when nums is empty.
+ *
+ * <p>Aim for O(log n) time and O(1) extra space.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [-4, 0, 3, 9], target = 3  →  2
  * </pre>
  * Indices start at zero. The value 3 occupies the third position.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [-4, 0, 3, 9], target = 2  →  -1
  * </pre>

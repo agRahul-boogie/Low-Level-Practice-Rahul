@@ -3,19 +3,24 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Assign either + or - to every element. Count the assignments whose sum is target.
- * Assigning + or - to a zero counts as two distinct choices. Assume 1 ≤ nums.length ≤ 20,
- * nums[i] ≥ 0, and the array sum is at most 1,000. The target is between -1,000 and 1,000
- * inclusive.
+ * Place either a plus sign or a minus sign before every entry of nums. Return the number
+ * of sign assignments whose resulting sum equals target.
  *
- * <p><strong>Example</strong>
+ * <p>Every position is used exactly once. Two assignments differ if the sign at any
+ * position differs, even when the entry is zero. Identical values at different positions
+ * are separate choices.
+ *
+ * <p>There are 1 to 20 nonnegative entries whose total is at most 1,000. The target
+ * ranges from -1,000 to 1,000. Return 0 if no assignment works.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [1, 1, 1, 1, 1], target = 3  →  5
  * </pre>
- * Exactly one entry must receive a minus sign. Each of the five positions gives a distinct
- * assignment.
+ * Exactly one entry must receive a minus sign. Each of the five positions gives a
+ * distinct assignment.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [0, 1], target = 1  →  2
  * </pre>

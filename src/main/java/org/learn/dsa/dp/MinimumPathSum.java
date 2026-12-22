@@ -3,20 +3,25 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Return the minimum sum along a path from the top-left to the bottom-right of a non-empty
- * rectangular grid, including both endpoints. Move only right or down. The grid has at most
- * 200 rows and columns and values from 0 to 200.
+ * Each cell of grid has a cost. Start in the upper-left cell and reach the lower-right
+ * cell with the smallest possible total cost. Return that sum.
  *
- * <p><strong>Example</strong>
+ * <p>Each move goes exactly one cell right or one cell down. No diagonal moves or jumps
+ * are allowed. Pay for every cell on the route, including both endpoints.
+ *
+ * <p>The grid is nonempty and rectangular with at most 200 rows and 200 columns. Each
+ * cost is between 0 and 200.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [[1, 3, 1],
  *  [1, 5, 1],
  *  [4, 2, 1]]  →  7
  * </pre>
- * Moving right twice and down twice visits 1, 3, 1, 1 and 1. Return their sum, including the
- * starting cell.
+ * Moving right twice and down twice visits 1, 3, 1, 1 and 1. Return their sum, including
+ * the starting cell.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [[6]]  →  6
  * </pre>

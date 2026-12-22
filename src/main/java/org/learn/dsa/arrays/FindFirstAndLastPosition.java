@@ -3,18 +3,22 @@ package org.learn.dsa.arrays;
 import java.util.Arrays;
 
 /**
- * Given an integer array sorted in nondecreasing order, return the inclusive indices of the
- * first and last occurrences of target. Return [-1, -1] when target is absent. The array may
- * be empty. Aim for O(log n) time.
+ * Find the full range occupied by target in nums, an integer array sorted in
+ * nondecreasing order. Repeated values are allowed.
  *
- * <p><strong>Example</strong>
+ * <p>Return [first, last] using zero-based inclusive indices. For example, a run
+ * spanning indices 2 through 4 should give [2, 4], even if it contains three entries.
+ *
+ * <p>Return [-1, -1] if target is absent or nums is empty. Aim for O(log n) time.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [5, 7, 7, 8, 8, 10], target = 8  →  [3, 4]
  * </pre>
  * Both endpoints are zero-based and inclusive. Return the positions, even when the run
  * contains many copies.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [2, 5, 9], target = 5  →  [1, 1]
  * </pre>

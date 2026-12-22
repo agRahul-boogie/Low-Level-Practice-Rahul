@@ -3,11 +3,17 @@ package org.learn.dsa.stacks;
 import java.util.Stack;
 
 /**
- * Implement a stack with push, pop, top, and getMin in O(1) time per operation. The stack
- * starts empty. Calls to pop, top, and getMin always occur on a non-empty stack. Values can
- * be negative or repeated.
+ * Build an initially empty stack of integers that can report its smallest current value
+ * at any time. All calls operate on the same stack.
  *
- * <p><strong>Example</strong>
+ * <p>push(value) places one item on top. pop() removes the top item and returns nothing.
+ * top() reads the newest remaining item. getMin() returns the smallest value anywhere in
+ * the stack. Neither query removes an item.
+ *
+ * <p>Every operation must take O(1) time. Negative and repeated values are allowed. Only
+ * push is called on an empty stack.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * push(5)
  * push(-2)
@@ -18,7 +24,7 @@ import java.util.Stack;
  * push adds a value on top. top reads the most recent remaining value. getMin reads the
  * smallest value anywhere in the stack. Both queries leave the stack unchanged.
  *
- * <p><strong>Continuing with the same stack</strong>
+ * <p><b>Continuing the example</b>
  * <pre>
  * push(-2)
  * pop()
@@ -27,8 +33,8 @@ import java.util.Stack;
  * pop()
  * getMin()  →  5
  * </pre>
- * Continue from the first example. Each pop removes just the top entry. Removing one copy of
- * the minimum leaves the earlier copy until it too is popped.
+ * Each pop removes just the top entry. Removing one copy of the minimum leaves the
+ * earlier copy until it too is popped.
  */
 public class MinStack {
     Stack<Long> st = new Stack<>();

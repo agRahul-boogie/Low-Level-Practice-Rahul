@@ -1,11 +1,20 @@
 package org.learn.dsa.queues;
 
 /**
- * Implement a first-in, first-out queue using two stacks. You may only use stack operations
- * on the underlying collections. The queue starts empty. Calls to pop and peek occur only
- * when it is non-empty. Aim for amortized O(1) time per operation.
+ * Build an initially empty queue of integers using two stacks. The oldest remaining
+ * integer must leave first, even if other values have arrived since the last removal.
  *
- * <p><strong>Example</strong>
+ * <p>push(value) adds one item to the back. pop() removes and returns the front item.
+ * peek() returns the same value that pop() would return but leaves it in place. empty()
+ * returns true exactly when no items remain.
+ *
+ * <p>On each underlying stack you may push, inspect or remove the top item, and check
+ * its size or whether it is empty. Direct access to the bottom or middle is forbidden.
+ *
+ * <p>Calls to pop and peek always have an item available. Aim for O(1) amortized time
+ * per operation, meaning O(n) total time for n calls.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * push(10)
  * push(20)
@@ -13,18 +22,18 @@ package org.learn.dsa.queues;
  * pop()   →  10
  * peek()  →  20
  * </pre>
- * push adds to the back. peek reads the front without removing it. pop removes and returns
- * the oldest remaining value.
+ * push adds to the back. peek reads the front without removing it. pop removes and
+ * returns the oldest remaining value.
  *
- * <p><strong>Continuing with the same queue</strong>
+ * <p><b>Continuing the example</b>
  * <pre>
  * push(30)
  * pop()    →  20
  * pop()    →  30
  * empty()  →  true
  * </pre>
- * Continue with 20 still in the queue. A new arrival must wait behind it. empty returns true
- * only after the last value leaves.
+ * Continue with 20 still in the queue. A new arrival must wait behind it. empty returns
+ * true only after the last value leaves.
  */
 public class QueueUsingTwoStacks {
 

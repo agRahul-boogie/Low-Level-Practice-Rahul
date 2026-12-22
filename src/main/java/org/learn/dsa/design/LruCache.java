@@ -4,19 +4,20 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Design a least-recently-used cache. The constructor takes a positive capacity, the maximum
- * number of distinct integer keys the cache can hold. Values are nonnegative integers.
+ * Implement a cache that stores at most capacity distinct integer keys and their
+ * nonnegative integer values. A new cache is empty. Track which key was used most
+ * recently across all calls.
  *
- * <ul>
- *   <li>{@code get(key)} returns the stored value and marks the key as most recently used.
- *       A missing key returns -1 without changing the cache.</li>
- *   <li>{@code put(key, value)} inserts or updates a key and marks it as most recently used.
- *       An update keeps the same size. A new key in a full cache evicts the least recently used key.</li>
- * </ul>
+ * <p>get(key) returns its value and makes that key the most recently used. If the key is
+ * missing, return -1 and leave the order unchanged.
  *
- * <p>Aim for O(1) average time per operation and O(capacity) space.
+ * <p>put(key, value) saves a value and makes this key the most recent. Updating a stored
+ * key keeps the size unchanged. Before adding a new key to a full cache, remove
+ * whichever key went the longest without a successful read or write.
  *
- * <p><strong>Example</strong>
+ * <p>Capacity is positive. Aim for O(1) average time per call and O(capacity) space.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * capacity = 2
  * put(1, 10)     [1]
@@ -25,18 +26,19 @@ import java.util.Map;
  * put(3, 30)     [3, 1]
  * get(2)  → -1  [3, 1]
  * </pre>
- * The brackets show keys from most to least recently used. Reading key 1 protects it from
- * eviction. Inserting key 3 evicts key 2. A failed lookup leaves the order unchanged.
+ * The brackets show keys from most to least recently used. Reading key 1 protects it
+ * from eviction. Inserting key 3 evicts key 2. A failed lookup leaves the order
+ * unchanged.
  *
- * <p><strong>Continuing with the same cache</strong>
+ * <p><b>Continuing the example</b>
  * <pre>
  * put(1, 99)     [1, 3]
  * put(4, 40)     [4, 1]
  * get(1)  → 99  [1, 4]
  * get(3)  → -1  [1, 4]
  * </pre>
- * Continue with the same cache. Updating key 1 replaces its value and refreshes its position
- * without evicting anything. The next new key evicts 3.
+ * Updating key 1 replaces its value and refreshes its position without evicting
+ * anything. The next new key evicts 3.
  */
 public class LruCache {
     public static class Node {

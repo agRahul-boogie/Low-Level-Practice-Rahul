@@ -3,19 +3,24 @@ package org.learn.dsa.graphs;
 import java.util.*;
 
 /**
- * Decide whether all courses numbered 0 through numCourses - 1 can be finished. Each
- * prerequisite [course, requiredCourse] means requiredCourse must be completed before
- * course. Course IDs are valid and prerequisite pairs are distinct. A course may depend on
- * itself.
+ * You want to finish all numCourses courses, numbered from 0 through numCourses - 1.
+ * Return true if you can arrange them in an order that satisfies every prerequisite.
  *
- * <p><strong>Example</strong>
+ * <p>A row [a, b] in prerequisites means you must finish b before taking a. If several
+ * rows name the same course a, all its requirements apply. Courses without requirements
+ * can be taken in any order.
+ *
+ * <p>Course IDs are valid and pairs are distinct. A course may require itself. A single
+ * impossible requirement prevents completing the whole schedule.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]  →  true
  * </pre>
- * Course 0 unlocks both 1 and 2. Course 3 requires both. One valid order is [0, 1, 2, 3].
- * Only the yes-or-no result is required.
+ * Course 0 unlocks both 1 and 2. Course 3 requires both. One valid order is [0, 1, 2,
+ * 3]. Only the yes-or-no result is required.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * numCourses = 2, prerequisites = [[1, 0], [0, 1]]  →  false
  * </pre>

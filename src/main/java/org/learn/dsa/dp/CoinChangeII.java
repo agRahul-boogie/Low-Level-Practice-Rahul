@@ -3,19 +3,25 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Count the combinations of coins that add up to amount. Denominations are distinct positive
- * integers and can be reused. Different orders of the same coins count as one combination.
- * Assume 0 ≤ amount ≤ 5,000, there are 1 to 300 denominations, and the result fits in an
- * int.
+ * Count how many distinct combinations of the denominations in coins total exactly
+ * amount. You have an unlimited supply of each coin.
  *
- * <p><strong>Example</strong>
+ * <p>A combination is determined by the number of coins of each denomination. For
+ * example, 1 + 2 and 2 + 1 represent the same payment. Count all valid payments
+ * regardless of how many coins they use.
+ *
+ * <p>An impossible amount has 0 combinations. Zero has 1 combination. There are 1 to 300
+ * distinct positive denominations, amount ranges from 0 to 5,000 and the answer fits in
+ * an int.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * coins = [1, 2, 5], amount = 5  →  4
  * </pre>
- * The combinations are [5], [2, 2, 1], [2, 1, 1, 1] and [1, 1, 1, 1, 1]. Reordering [2, 2,
- * 1] adds no new combination.
+ * The combinations are [5], [2, 2, 1], [2, 1, 1, 1] and [1, 1, 1, 1, 1]. Reordering [2,
+ * 2, 1] adds no new combination.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * coins = [2], amount = 0  →  1
  * </pre>

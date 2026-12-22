@@ -3,18 +3,23 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Count the paths from the top-left cell to the bottom-right cell of a rows-by-cols grid.
- * Each move goes one cell right or one cell down. Assume 1 ≤ rows, cols ≤ 100 and the answer
- * fits in an int.
+ * A robot starts in the top-left cell of a rectangular grid of size rows × cols. Return
+ * the number of distinct routes to the bottom-right cell.
  *
- * <p><strong>Example</strong>
+ * <p>Each move goes one cell right or one cell down, staying inside the grid. All cells
+ * are open. Two routes differ if any move differs. For a 2 × 2 grid the routes are right
+ * then down, or down then right.
+ *
+ * <p>Each dimension ranges from 1 to 100. The answer fits in an int.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * rows = 3, cols = 7  →  28
  * </pre>
- * Every route uses two down moves and six right moves. Choosing the two positions for the
- * down moves among eight gives 28 routes.
+ * Every route uses two down moves and six right moves. Choosing the two positions for
+ * the down moves among eight gives 28 routes.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * rows = 1, cols = 1  →  1
  * </pre>

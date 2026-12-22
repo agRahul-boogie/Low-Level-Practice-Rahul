@@ -3,24 +3,31 @@ package org.learn.dsa.arrays;
 import java.util.Arrays;
 
 /**
- * Each pile contains a positive number of bananas. At a fixed integer speed k, Koko spends
- * each hour on one nonempty pile and eats up to k bananas from it. Any unused capacity that
- * hour is lost. Return the minimum k that finishes all the piles within h hours. The array
- * is non-empty and h ≥ piles.length. Pile sizes and h are positive int values.
+ * Koko has h hours to eat every banana in piles. Each entry is the number of bananas in
+ * one pile. Return the smallest positive integer speed k that lets her finish by the
+ * deadline.
  *
- * <p><strong>Example</strong>
+ * <p>Koko picks one speed for the whole task. Each hour she chooses one unfinished pile
+ * and eats up to k bananas from it. If she finishes early, she must wait until the next
+ * hour to start another pile.
+ *
+ * <p>For example, 7 bananas at speed 3 require three hours, with 3, 3 and 1 eaten. The
+ * nonempty array contains positive int values. The positive int h is at least the number
+ * of piles.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * piles = [3, 6, 7, 11], h = 8  →  4
  * </pre>
- * At speed 4 the piles take 1, 2, 2 and 3 hours. At speed 3 they take 1, 2, 3 and 4 hours,
- * exceeding the deadline.
+ * At speed 4 the piles take 1, 2, 2 and 3 hours. At speed 3 they take 1, 2, 3 and 4
+ * hours, exceeding the deadline.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * piles = [1, 9], h = 2  →  9
  * </pre>
- * The first pile takes a whole hour even at high speed. Koko must finish the second pile in
- * the remaining hour.
+ * The first pile takes a whole hour even at high speed. Koko must finish the second pile
+ * in the remaining hour.
  */
 public class KokoEatingBananas {
     public static int minEatingSpeed(int[] piles, int h) {

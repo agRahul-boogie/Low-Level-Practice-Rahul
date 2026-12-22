@@ -6,18 +6,25 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Given unsorted closed intervals [start, end] with start ≤ end, merge any overlapping
- * intervals and return the merged intervals sorted by start. Intervals that share an
- * endpoint overlap. The input can be empty.
+ * Combine the ranges in intervals into a sorted list of disjoint ranges covering exactly
+ * the same points. Return each resulting range as [start, end] in increasing order of
+ * start.
  *
- * <p><strong>Example</strong>
+ * <p>Each endpoint is included. Ranges sharing even one endpoint merge. A range
+ * contained entirely in another adds no coverage. Overlap through a chain of ranges also
+ * counts.
+ *
+ * <p>The input may be unsorted or empty. Each pair satisfies start ≤ end, so a range may
+ * consist of a single point. Empty input produces no ranges.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [[8, 10], [2, 6], [1, 3]]  →  [[1, 6], [8, 10]]
  * </pre>
- * The first two intervals in start-time order cover every point from 1 to 6. The gap before
- * 8 remains.
+ * The first two intervals in start-time order cover every point from 1 to 6. The gap
+ * before 8 remains.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [[1, 3], [3, 5], [4, 7]]  →  [[1, 7]]
  * </pre>

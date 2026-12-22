@@ -13,19 +13,24 @@ class Node {
 }
 
 /**
- * Stock prices arrive one at a time. Each call to next returns the number of consecutive
- * days ending today, including today, whose prices were at most today's price. Prices are
- * positive integers. Aim for O(n) total time over n calls.
+ * Prices arrive in chronological order. For each call to next(price), return the number
+ * of consecutive days ending today on which the price was at most today's price.
  *
- * <p><strong>Example</strong>
+ * <p>Include today in every answer. An earlier day with a higher price ends the span,
+ * even if older prices were lower. Equal prices count. The first call always returns 1.
+ *
+ * <p>Each call supplies one positive integer price. Keep the history needed across
+ * calls. Aim for O(n) total time over n calls.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * Prices  [100, 80, 60, 70, 60, 75, 85]
  * Spans   [  1,  1,  1,  2,  1,  4,  6]
  * </pre>
- * At 75 the consecutive qualifying prices are 60, 70, 60 and 75. The preceding 80 ends the
- * span. Return each result as soon as its price arrives.
+ * At 75 the consecutive qualifying prices are 60, 70, 60 and 75. The preceding 80 ends
+ * the span. Return each result as soon as its price arrives.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * Prices  [40, 40, 39]
  * Spans   [ 1,  2,  1]

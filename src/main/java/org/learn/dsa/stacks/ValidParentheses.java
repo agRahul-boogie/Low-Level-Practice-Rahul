@@ -3,23 +3,28 @@ package org.learn.dsa.stacks;
 import java.util.Stack;
 
 /**
- * Given a string containing only parentheses, square brackets, and curly braces, return
- * whether every opening bracket is closed by a matching bracket in the correct nesting
- * order. The empty string is valid.
+ * Decide whether brackets is correctly balanced. The only allowed characters are the
+ * opening and closing forms of round, square and curly brackets.
  *
- * <p><strong>Example</strong>
+ * <p>Every closing bracket must match the most recent opening bracket that is still
+ * open. No closer may appear without its opener. All openers must be closed by the end.
+ *
+ * <p>Return true for a balanced string, including the empty string. Return false for
+ * mismatched, missing or incorrectly nested brackets.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * "{[]}"  →  true
  * </pre>
- * The inner square brackets close before the outer braces. Consecutive complete pairs such
- * as ()[] are also valid.
+ * The inner square brackets close before the outer braces. Consecutive complete pairs
+ * such as ()[] are also valid.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * "([)]"  →  false
  * </pre>
- * The closing parenthesis arrives while the square bracket is still open. Matching counts
- * alone do not guarantee correct nesting.
+ * The closing parenthesis arrives while the square bracket is still open. Matching
+ * counts alone do not guarantee correct nesting.
  */
 public class ValidParentheses {
 

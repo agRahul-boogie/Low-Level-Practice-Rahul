@@ -5,17 +5,23 @@ import java.util.Arrays;
 import java.util.Deque;
 
 /**
- * Given an integer array and a window size k, return the maximum of every contiguous window
- * of exactly k elements, ordered from left to right. Assume 1 ≤ k ≤ nums.length. Values can
- * be negative or repeated.
+ * A window covers k consecutive entries of nums. Start over the first k entries and
+ * slide one position to the right at a time. Return the largest value seen in each
+ * complete window.
  *
- * <p><strong>Example</strong>
+ * <p>Keep the results in window order. For n entries there are n - k + 1 results. A
+ * value may appear in several overlapping windows. Stop when the window reaches the last
+ * entry.
+ *
+ * <p>Values can be negative or repeated. Assume 1 ≤ k ≤ nums.length.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [1, 3, -1, -3, 5], k = 3  →  [3, 3, 5]
  * </pre>
  * The windows are [1, 3, -1], [3, -1, -3] and [-1, -3, 5]. The same 3 wins twice.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [-4, -2, -2], k = 3  →  [-2]
  * </pre>

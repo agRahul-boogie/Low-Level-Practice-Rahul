@@ -5,22 +5,28 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Given an integer array nums and an integer k, count the nonempty contiguous subarrays
- * whose sum equals k. Count subarrays by their start and end indices.  The array may contain
- * negative numbers and zeros. It can be empty, has at most 20,000 elements, and each element
- * is between -1,000 and 1,000.
+ * Count the nonempty consecutive blocks of nums whose entries add up to exactly k.
+ * Return the number of such blocks.
  *
- * <p><strong>Example</strong>
+ * <p>A block is identified by its start and end indices. Blocks may overlap, and two
+ * blocks containing identical values count separately if their indices differ. For k =
+ * 0, the empty block is still excluded.
+ *
+ * <p>The input can be empty and contains at most 20,000 integers between -1,000 and
+ * 1,000. Both zeros and negative values are allowed.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [1, 1, 1], k = 2  →  2
  * </pre>
  * The pairs at indices 0 through 1 and 1 through 2 both count, even though they overlap.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [1, -1, 0], k = 0  →  3
  * </pre>
- * The qualifying ranges are [1, -1], [0] and the entire array. An empty range never counts.
+ * The qualifying ranges are [1, -1], [0] and the entire array. An empty range never
+ * counts.
  */
 public class SubarraySumEqualsK {
     public static int subarraySum(int[] nums, int k) {

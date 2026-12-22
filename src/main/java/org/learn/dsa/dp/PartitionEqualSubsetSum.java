@@ -3,18 +3,24 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Decide whether nums can be split into two groups with equal sums. Assign each array entry
- * to exactly one group. Duplicate values are separate entries. Assume 1 ≤ nums.length ≤ 200
- * and 1 ≤ nums[i] ≤ 100.
+ * Can you divide all entries of nums into two groups with the same total? Return true if
+ * at least one such division exists.
  *
- * <p><strong>Example</strong>
+ * <p>Every entry belongs to exactly one group. Entries may be separated by gaps and
+ * group sizes can differ. Two copies of a value can go in the same group or in different
+ * groups.
+ *
+ * <p>There are 1 to 200 entries with values from 1 to 100. If no division works, return
+ * false.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [1, 5, 11, 5]  →  true
  * </pre>
- * The groups [11] and [1, 5, 5] each total 11. Group sizes may differ and entries need not
- * be adjacent.
+ * The groups [11] and [1, 5, 5] each total 11. Group sizes may differ and entries need
+ * not be adjacent.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [1, 2, 5]  →  false
  * </pre>

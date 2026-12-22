@@ -3,17 +3,23 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Return the largest sum of a non-empty contiguous subarray. Assume 1 ≤ nums.length ≤
- * 100,000 and -10,000 ≤ nums[i] ≤ 10,000.
+ * Choose a nonempty stretch of consecutive values in nums. Return the largest sum you
+ * can obtain by choosing its starting and ending positions.
  *
- * <p><strong>Example</strong>
+ * <p>You must include every value between those positions, including any losses. A
+ * single entry or the entire array can be the best choice. An all-negative input must
+ * produce a negative answer.
+ *
+ * <p>The array contains 1 to 100,000 values ranging from -10,000 to 10,000.
+ *
+ * <p><b>Worked example</b>
  * <pre>
  * [-2, 1, -3, 4, -1, 2, 1, -5, 4]  →  6
  * </pre>
- * The segment [4, -1, 2, 1] has sum 6. Keeping the negative entry lets the segment include
- * the positive values on both sides.
+ * The segment [4, -1, 2, 1] has sum 6. Keeping the negative entry lets the segment
+ * include the positive values on both sides.
  *
- * <p><strong>Another case</strong>
+ * <p><b>Another case</b>
  * <pre>
  * [-8, -3, -5]  →  -3
  * </pre>
