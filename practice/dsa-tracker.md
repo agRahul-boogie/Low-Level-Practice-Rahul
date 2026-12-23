@@ -11,6 +11,9 @@
 
 ## Completed
 
+- [x] [Diameter of Binary Tree](../src/main/java/org/learn/dsa/trees/DiameterOfBinaryTree.java)
+- [x] [Binary Tree Level Order Traversal](../src/main/java/org/learn/dsa/trees/BinaryTreeLevelOrder.java)
+- [x] [Payment Reconciliation](../src/main/java/org/learn/dsa/scenarios/PaymentReconciliation.java) — **Scenario**
 - [x] [Longest Repeating Character Replacement](../src/main/java/org/learn/dsa/strings/CharacterReplacement.java)
 - [x] [Top K Frequent Elements](../src/main/java/org/learn/dsa/heaps/TopKFrequentElements.java)
 - [x] [Linked List Cycle II](../src/main/java/org/learn/dsa/linkedlists/LinkedListCycleII.java)
