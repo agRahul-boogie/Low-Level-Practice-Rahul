@@ -11,6 +11,10 @@
 
 ## Completed
 
+- [x] [Jump Game](../src/main/java/org/learn/dsa/greedy/JumpGame.java)
+- [x] [Jump Game II](../src/main/java/org/learn/dsa/greedy/JumpGameII.java)
+- [x] [Insert Interval](../src/main/java/org/learn/dsa/greedy/InsertInterval.java)
+- [x] [Queue Using Two Stacks](../src/main/java/org/learn/dsa/queues/QueueUsingTwoStacks.java)
 - [x] [Diameter of Binary Tree](../src/main/java/org/learn/dsa/trees/DiameterOfBinaryTree.java)
 - [x] [Binary Tree Level Order Traversal](../src/main/java/org/learn/dsa/trees/BinaryTreeLevelOrder.java)
 - [x] [Payment Reconciliation](../src/main/java/org/learn/dsa/scenarios/PaymentReconciliation.java) — **Scenario**
@@ -73,6 +77,5 @@
 ## Backlog
 
 - [ ] [Redundant Connection](../src/main/java/org/learn/dsa/graphs/RedundantConnection.java) — Revisit Union-Find before implementing.
-- [ ] [Queue Using Two Stacks](../src/main/java/org/learn/dsa/queues/QueueUsingTwoStacks.java) — Reviewed the solution. Implementation deferred.
 - [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
 - [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java) — Save for last.

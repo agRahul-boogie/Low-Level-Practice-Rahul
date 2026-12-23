@@ -1,5 +1,7 @@
 package org.learn.dsa.queues;
 
+import java.util.Stack;
+
 /**
  * Build an initially empty queue of integers using two stacks. The oldest remaining
  * integer must leave first, even if other values have arrived since the last removal.
@@ -36,21 +38,34 @@ package org.learn.dsa.queues;
  * true only after the last value leaves.
  */
 public class QueueUsingTwoStacks {
+    Stack<Integer> s1 = new Stack<>();
+    Stack<Integer> s2 = new Stack<>();
+
 
     public void push(int value) {
-        throw new UnsupportedOperationException("Implement push");
+        s1.push(value);
     }
 
     public int pop() {
-        throw new UnsupportedOperationException("Implement pop");
+        reArrange();
+        return s2.pop();
     }
 
     public int peek() {
-        throw new UnsupportedOperationException("Implement peek");
+        reArrange();
+        return s2.peek();
+    }
+
+    private void reArrange() {
+        if(s2.empty()) {
+            while(!s1.empty()) {
+                s2.push(s1.pop());
+            }
+        }
     }
 
     public boolean empty() {
-        throw new UnsupportedOperationException("Implement empty");
+        return s2.isEmpty() && s1.empty();
     }
 
     public static void main(String[] args) {
