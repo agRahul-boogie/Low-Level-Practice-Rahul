@@ -3,6 +3,7 @@
 ## Before every interview
 
 - [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java) — Solve from scratch. Explain the no-selection case and the memo column offset. Then derive the O(n) space recurrence and practice the O(n log n) binary search solution. Test duplicates, negative values and an empty input.
+- [Linked List Cycle II](../src/main/java/org/learn/dsa/linkedlists/LinkedListCycleII.java) — Derive Floyd’s cycle-entry proof. Explain why the distance traveled by slow at the meeting is a multiple of the cycle length and why resetting one pointer works. Test a self-loop, an entry at the head and an acyclic list.
 
 ## Extra DP practice
 
@@ -10,6 +11,9 @@
 
 ## Completed
 
+- [x] [Longest Repeating Character Replacement](../src/main/java/org/learn/dsa/strings/CharacterReplacement.java)
+- [x] [Top K Frequent Elements](../src/main/java/org/learn/dsa/heaps/TopKFrequentElements.java)
+- [x] [Linked List Cycle II](../src/main/java/org/learn/dsa/linkedlists/LinkedListCycleII.java)
 - [x] [Two Sum](../src/main/java/org/learn/dsa/arrays/TwoSum.java)
 - [x] [3Sum](../src/main/java/org/learn/dsa/arrays/ThreeSum.java)
 - [x] [Product of Array Except Self](../src/main/java/org/learn/dsa/arrays/ProductExceptSelf.java)
