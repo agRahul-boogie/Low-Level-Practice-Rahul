@@ -13,6 +13,9 @@
 
 ## Completed
 
+- [x] [Find Minimum in Rotated Sorted Array](../src/main/java/org/learn/dsa/arrays/FindMinimumRotatedArray.java)
+- [x] [Search in Rotated Sorted Array II](../src/main/java/org/learn/dsa/arrays/SearchRotatedSortedArrayII.java)
+- [x] [Capacity to Ship Packages Within D Days](../src/main/java/org/learn/dsa/arrays/ShipPackagesWithinDays.java)
 - [x] [Find All Anagrams in a String](../src/main/java/org/learn/dsa/strings/FindAllAnagrams.java)
 - [x] [Minimum Window Substring](../src/main/java/org/learn/dsa/strings/MinimumWindowSubstring.java)
 - [x] [Trapping Rain Water](../src/main/java/org/learn/dsa/arrays/TrappingRainWater.java)
