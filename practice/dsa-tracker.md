@@ -4,6 +4,8 @@
 
 - [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java) — Solve from scratch. Explain the no-selection case and the memo column offset. Then derive the O(n) space recurrence and practice the O(n log n) binary search solution. Test duplicates, negative values and an empty input.
 - [Linked List Cycle II](../src/main/java/org/learn/dsa/linkedlists/LinkedListCycleII.java) — Derive Floyd’s cycle-entry proof. Explain why the distance traveled by slow at the meeting is a multiple of the cycle length and why resetting one pointer works. Test a self-loop, an entry at the head and an acyclic list.
+- [Minimum Window Substring](../src/main/java/org/learn/dsa/strings/MinimumWindowSubstring.java) — Derive the missing count for duplicate letters. Explain why we check before adding and after removing. Trace "AAABBC" with "ABC" and explain when to stop shrinking.
+- **Two pointers** — Revisit Container With Most Water and Trapping Rain Water before interviews. Explain which pointer moves, why the opposite wall is tall enough and when to process the meeting point. Trace [3, 0, 5, 0, 6, 0, 4] for 12 units.
 
 ## Extra DP practice
 
@@ -11,6 +13,9 @@
 
 ## Completed
 
+- [x] [Find All Anagrams in a String](../src/main/java/org/learn/dsa/strings/FindAllAnagrams.java)
+- [x] [Minimum Window Substring](../src/main/java/org/learn/dsa/strings/MinimumWindowSubstring.java)
+- [x] [Trapping Rain Water](../src/main/java/org/learn/dsa/arrays/TrappingRainWater.java)
 - [x] [Jump Game](../src/main/java/org/learn/dsa/greedy/JumpGame.java)
 - [x] [Jump Game II](../src/main/java/org/learn/dsa/greedy/JumpGameII.java)
 - [x] [Insert Interval](../src/main/java/org/learn/dsa/greedy/InsertInterval.java)
