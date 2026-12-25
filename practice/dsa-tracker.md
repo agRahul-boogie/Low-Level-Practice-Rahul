@@ -14,6 +14,11 @@
 
 ## Completed
 
+- [x] [Next Permutation](../src/main/java/org/learn/dsa/arrays/NextPermutation.java)
+- [x] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
+- [x] [Partition Labels](../src/main/java/org/learn/dsa/greedy/PartitionLabels.java)
+- [x] [Gas Station](../src/main/java/org/learn/dsa/greedy/GasStation.java)
+- [x] [Candy](../src/main/java/org/learn/dsa/greedy/Candy.java)
 - [x] [Time Based Key-Value Store](../src/main/java/org/learn/dsa/design/TimeMap.java)
 - [x] [Snapshot Array](../src/main/java/org/learn/dsa/design/SnapshotArray.java)
 - [x] [Median Of Two Sorted Arrays](../src/main/java/org/learn/dsa/arrays/MedianOfTwoSortedArrays.java)
@@ -89,5 +94,4 @@
 ## Backlog
 
 - [ ] [Redundant Connection](../src/main/java/org/learn/dsa/graphs/RedundantConnection.java) — Revisit Union-Find before implementing.
-- [ ] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
 - [ ] [Implement Trie](../src/main/java/org/learn/dsa/strings/Trie.java) — Save for last.

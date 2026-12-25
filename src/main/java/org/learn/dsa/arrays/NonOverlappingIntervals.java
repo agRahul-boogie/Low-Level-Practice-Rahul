@@ -1,6 +1,7 @@
 package org.learn.dsa.arrays;
 
 import java.util.Arrays;
+import java.util.Comparator;
 
 /**
  * You are given a list of appointments. Each pair [start, end] in intervals is one
@@ -32,8 +33,17 @@ import java.util.Arrays;
  */
 public class NonOverlappingIntervals {
     public static int eraseOverlapIntervals(int[][] intervals) {
-
-        throw new UnsupportedOperationException("Implement eraseOverlapIntervals");
+        if(intervals.length ==0) return 0;
+        Arrays.sort(intervals, Comparator.comparingInt(a->a[1]));
+        int[] lastInterval = intervals[0];
+        int count=1;
+        for(int i=1; i<intervals.length; i++) {
+            if(intervals[i][0] >= lastInterval[1]) {
+                count++;
+                lastInterval = intervals[i];
+            }
+        }
+        return intervals.length-count;
     }
 
     public static void main(String[] args) {
