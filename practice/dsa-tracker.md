@@ -14,6 +14,10 @@
 
 ## Completed
 
+- [x] [Reorder List](../src/main/java/org/learn/dsa/linkedlists/ReorderList.java)
+- [x] [Copy List with Random Pointer](../src/main/java/org/learn/dsa/linkedlists/CopyRandomList.java)
+- [x] [Merge K Sorted Lists](../src/main/java/org/learn/dsa/linkedlists/MergeKSortedLists.java)
+- [x] [Reverse Nodes in K-Group](../src/main/java/org/learn/dsa/linkedlists/ReverseNodesInKGroup.java)
 - [x] [Next Permutation](../src/main/java/org/learn/dsa/arrays/NextPermutation.java)
 - [x] [Non-overlapping Intervals](../src/main/java/org/learn/dsa/arrays/NonOverlappingIntervals.java)
 - [x] [Partition Labels](../src/main/java/org/learn/dsa/greedy/PartitionLabels.java)
