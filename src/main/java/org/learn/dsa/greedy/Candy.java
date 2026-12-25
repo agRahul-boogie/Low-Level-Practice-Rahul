@@ -3,28 +3,28 @@ package org.learn.dsa.greedy;
 import java.util.Arrays;
 
 /**
- * Candy
+ * <b>Candy</b>
+ * <p>Children stand in a fixed line. ratings[i] is the rating of child i. Give every child at
+ * least one whole candy. For each adjacent pair, the child with the higher rating must receive
+ * strictly more candies. A child in the middle must satisfy both neighbors at once.
  *
- * Children stand in a line with ratings given from left to right. Return the fewest
- * candies you must distribute.
- *
- * <p>Every child gets at least one candy. A child with a higher rating than an immediate
- * neighbor must receive strictly more candies than that neighbor. Equal ratings impose no
- * constraint. There are at most 20,000 children.
- *
- * <p><b>Worked example</b>
+ * <p>Return the smallest possible total. A rating gives an ordering within each adjacent pair. It
+ * does not specify a candy count. Equal ratings impose no restriction.
  * <pre>
- * ratings = [1, 0, 2]
- * Return  5
+ * Ratings        1  3  4  3  2  1
+ * Try            1  2  3  3  2  1    Invalid
+ * Minimum        1  2  4  3  2  1    Return 13
  * </pre>
- * For ratings [1,0,2], the distribution [2,1,2] works. The middle child needs one and each
- * neighbor needs at least two.
+ * <p>The last three children need at least 3, 2 and 1 candies. The child rated 4 must beat the
+ * adjacent child receiving 3, so that child needs at least 4. Giving both 3 would violate the
+ * rule.
  *
- * <p><b>Another case</b>
- * <pre>
- * ratings = [1, 2, 2]
- * Return  4
- * </pre>
+ * <p>For [1, 2, 2], give [1, 2, 1] and return 4. The two equally rated children may receive
+ * different amounts. For [1, 0, 2], give [2, 1, 2] and return 5. The two outer children never
+ * compete directly.
+ *
+ * <p>There are at most 20,000 children. Aim for O(n) time. As a follow-up, compute the total in
+ * O(1) extra space.
  */
 public class Candy {
     /**

@@ -6,27 +6,25 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Partition Labels
+ * <b>Partition Labels</b>
+ * <p>Place cuts between letters of a lowercase string to make as many nonempty pieces as
+ * possible. Every occurrence of a particular letter must belong to a single piece. Keep the
+ * original order and use every character exactly once.
  *
- * Cut text into as many consecutive nonempty pieces as possible while keeping all
- * occurrences of each letter in one piece. Return the piece lengths from left to right.
- *
- * <p>The pieces must reconstruct the entire lowercase string. A letter may repeat in its
- * piece but cannot occur in another piece. Empty input returns no pieces.
- *
- * <p><b>Worked example</b>
+ * <p>Return the lengths of the pieces from left to right. A letter may repeat within its piece.
  * <pre>
  * text = "abaccd"
- * Return  [3, 2, 1]
- * </pre>
- * The cuts aba / cc / d work. Both a characters force the b between them to stay in the
- * first piece. The two c characters cannot be separated.
  *
- * <p><b>Another case</b>
- * <pre>
- * text = "ababcbacadefegdehijhklij"
- * Return  [9, 7, 8]
+ * a | ba | cc | d     Invalid. The two a characters are in different pieces.
+ * aba | ccd           Valid, but the last piece can be split again.
+ * aba | cc | d        Best. No piece can be split further.
+ * Return              [3, 2, 1]
  * </pre>
+ * <p>Both a characters force the b between them into the same piece. The two c characters must
+ * also stay together. The final d occurs nowhere else.
+ *
+ * <p>For "ababcbacadefegdehijhklij", the pieces are "ababcbaca", "defegde" and "hijhklij". Return
+ * [9, 7, 8]. For "aaaa" return [4]. For an empty string return an empty list. Aim for O(n) time.
  */
 public class PartitionLabels {
     public static List<Integer> partitionLabels(String text) {

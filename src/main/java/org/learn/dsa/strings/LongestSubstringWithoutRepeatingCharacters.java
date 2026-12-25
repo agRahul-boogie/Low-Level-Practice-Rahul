@@ -37,7 +37,6 @@ public class LongestSubstringWithoutRepeatingCharacters {
         int j=0;
         int max = 0;
         int[] arr = new int[256];
-//        Arrays.fill(arr, -1);
         while(j < s.length()) {
             if(arr[s.charAt(j)] == 0) {
                 arr[s.charAt(j)] = 1;
@@ -51,7 +50,6 @@ public class LongestSubstringWithoutRepeatingCharacters {
 
         }
         return max;
-//        throw new UnsupportedOperationException("Implement lengthOfLongestSubstring");
     }
 
     public static void main(String[] args) {

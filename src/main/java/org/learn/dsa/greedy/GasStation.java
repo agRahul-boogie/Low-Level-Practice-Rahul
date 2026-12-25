@@ -4,31 +4,34 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Gas Station
+ * <b>Gas Station</b>
+ * <p>A car starts with an empty tank at a station of your choice. Drive clockwise for exactly one
+ * lap. At station i, collect gas[i] units first, then spend cost[i] units to reach the next
+ * station. After the last station, the next stop is station 0.
  *
- * Stations form a clockwise circle. Start at one station with an empty tank of unlimited
- * capacity. Return the zero-based starting station from which you can complete a full lap.
- *
- * <p>At station i, collect gas[i] units and spend cost[i] units to reach the next station.
- * The last station leads back to the first. Fuel can never be negative. Arrays are
- * nonempty, equal in length and nonnegative. A valid start is unique if it exists.
- * Otherwise return -1.
- *
- * <p><b>Worked example</b>
+ * <p>Fuel carries over between stops. The tank has no upper limit, but it can never drop below
+ * zero. Arriving with exactly zero is allowed. Return the zero-based starting index, or -1 if
+ * every start fails. A valid start is unique when one exists.
  * <pre>
- * gas = [1, 2, 3, 4, 5]
+ * gas  = [1, 2, 3, 4, 5]
  * cost = [3, 4, 5, 1, 2]
- * Return  3
- * </pre>
- * Start at 3. After each trip the fuel left is 3, 6, 4, 2 and 0. Starting at station 0
- * would run out immediately.
  *
- * <p><b>Another case</b>
- * <pre>
- * gas = [2, 3, 4]
- * cost = [3, 4, 3]
- * Return  -1
+ * Start at 3     Arrive with    Collect    Spend    Arrive at next with
+ * 3                   0            4         1              3
+ * 4                   3            5         2              6
+ * 0                   6            1         3              4
+ * 1                   4            2         4              2
+ * 2                   2            3         5              0
+ * Return 3
  * </pre>
+ * <p>You reach station 3 again after five trips. Starting at station 0 would fail immediately
+ * because 1 unit cannot pay for a trip costing 3.
+ *
+ * <p>For gas = [2, 3, 4] and cost = [3, 4, 3], return -1. The whole lap costs 10 units and all
+ * stations together supply only 9.
+ *
+ * <p>The arrays are nonempty, equally long and contain nonnegative integers. Aim for O(n) time
+ * and O(1) extra space.
  */
 public class GasStation {
     /**

@@ -40,7 +40,6 @@ public class SubarraySumEqualsK {
             runningSum +=num;
             ans += map.getOrDefault(runningSum-k , 0);
             map.put(runningSum, map.getOrDefault(runningSum,0)+1);
-
         }
         return ans;
     }

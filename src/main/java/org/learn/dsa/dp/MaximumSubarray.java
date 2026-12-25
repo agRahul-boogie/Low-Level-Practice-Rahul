@@ -3,27 +3,26 @@ package org.learn.dsa.dp;
 import java.util.Arrays;
 
 /**
- * Choose a nonempty stretch of consecutive values in nums. Return the largest sum you
- * can obtain by choosing its starting and ending positions.
+ * <b>Maximum Subarray</b>
+ * <p>Imagine each entry is one day's profit or loss. Choose one uninterrupted period of at least
+ * one day and return its largest possible total. You choose both endpoints and must include every
+ * entry between them.
  *
- * <p>You must include every value between those positions, including any losses. A
- * single entry or the entire array can be the best choice. An all-negative input must
- * produce a negative answer.
- *
- * <p>The array contains 1 to 100,000 values ranging from -10,000 to 10,000.
- *
- * <p><b>Worked example</b>
+ * <p>A single day or the entire array can be optimal. Preserve the original array.
  * <pre>
- * [-2, 1, -3, 4, -1, 2, 1, -5, 4]  →  6
+ * Index      0   1   2   3   4   5   6   7   8
+ * nums      -2   1  -3   4  -1   2   1  -5   4
+ * Chosen                 4  -1   2   1
+ * Return     6
  * </pre>
- * The segment [4, -1, 2, 1] has sum 6. Keeping the negative entry lets the segment
- * include the positive values on both sides.
+ * <p>Indices 3 through 6 give 4 - 1 + 2 + 1 = 6. Choosing just 4, 2 and 1 would give 7 but would
+ * skip the loss between them. Extending through the last two days lowers the total to 5.
  *
- * <p><b>Another case</b>
- * <pre>
- * [-8, -3, -5]  →  -3
- * </pre>
- * The best choice is the single entry -3. Returning zero would require an empty segment.
+ * <p>For [-8, -3, -5], return -3. Choosing zero days is forbidden. For [5, 4, -1, 7, 8], the
+ * entire array gives 23.
+ *
+ * <p>There are 1 to 100,000 entries between -10,000 and 10,000. Aim for O(n) time and O(1) extra
+ * space.
  */
 public class MaximumSubarray {
 

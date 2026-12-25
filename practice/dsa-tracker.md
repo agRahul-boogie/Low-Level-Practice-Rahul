@@ -14,6 +14,9 @@
 
 ## Completed
 
+- [x] [Kth Smallest in BST](../src/main/java/org/learn/dsa/trees/KthSmallestInBST.java)
+- [x] [Binary Tree Right Side View](../src/main/java/org/learn/dsa/trees/BinaryTreeRightSideView.java)
+- [x] [Construct Binary Tree from Preorder and Inorder](../src/main/java/org/learn/dsa/trees/BuildTreeFromTraversals.java)
 - [x] [Reorder List](../src/main/java/org/learn/dsa/linkedlists/ReorderList.java)
 - [x] [Copy List with Random Pointer](../src/main/java/org/learn/dsa/linkedlists/CopyRandomList.java)
 - [x] [Merge K Sorted Lists](../src/main/java/org/learn/dsa/linkedlists/MergeKSortedLists.java)

@@ -4,32 +4,28 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 /**
- * You are given a list of appointments. Each pair [start, end] in intervals is one
- * appointment. Cancel as few appointments as possible so a single person can attend all
- * the remaining ones. Return the number canceled.
+ * <b>Non-overlapping Intervals</b>
+ * <p>You have accepted several appointments and can attend only one at a time. Each row [start,
+ * end] describes one appointment with a fixed time. Cancel the fewest appointments needed to
+ * attend all the remaining ones. Return the number canceled.
  *
- * <p>Times are fixed. You may delete whole appointments only. Two appointments conflict
- * if they share a positive amount of time. An appointment ending at 3 can be followed by
- * one starting at 3.
- *
- * <p>The input can be unsorted or empty. Each start precedes its end. Identical
- * appointments count separately, so at most one copy can remain.
- *
- * <p>An empty schedule or one with no conflicts requires 0 cancellations.
- *
- * <p><b>Worked example</b>
+ * <p>You may remove a whole appointment. You cannot shorten, move or merge appointments. Two
+ * appointments conflict only when they share a positive amount of time. Each start precedes its
+ * end.
  * <pre>
- * [[1, 10], [2, 3], [4, 5]]  →  1
+ * Input     [[1, 10], [2, 3], [4, 5]]
+ * Cancel    [1, 10]
+ * Keep      [2, 3] and [4, 5]
+ * Return    1
  * </pre>
- * Removing the long interval keeps both shorter ones. Removing either shorter one alone
- * still leaves a conflict.
+ * <p>The long appointment conflicts with both short ones. Canceling just one short appointment
+ * still leaves a conflict. Canceling the long one removes both conflicts at once.
  *
- * <p><b>Another case</b>
- * <pre>
- * [[1, 2], [1, 2], [2, 3]]  →  1
- * </pre>
- * Only one copy of [1, 2] can remain. It can coexist with [2, 3] because they touch only
- * at time 2.
+ * <p>For [[1, 2], [1, 2], [2, 3]], return 1. The two copies conflict, but the remaining
+ * appointment ending at 2 can be followed immediately by the one starting at 2.
+ *
+ * <p>The input can be unsorted. Return 0 for an empty schedule or one without conflicts. Aim for
+ * O(n log n) time.
  */
 public class NonOverlappingIntervals {
     public static int eraseOverlapIntervals(int[][] intervals) {

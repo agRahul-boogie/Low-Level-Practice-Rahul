@@ -4,27 +4,26 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Next Permutation
+ * <b>Next Permutation</b>
+ * <p>Imagine listing every distinct arrangement of the input values in dictionary order. Replace
+ * nums with the arrangement immediately after its current one. If the input is last, wrap around
+ * to the first arrangement. The method returns void and the caller inspects the same array.
  *
- * Rearrange nums in place into the next distinct ordering in lexicographic order. This is
- * the order obtained by comparing values at the first position where two arrays differ.
- *
- * <p>Use each entry exactly once. If the current ordering is the largest, wrap around to
- * the smallest. Use constant extra space. The checks show the array after the call.
- *
- * <p><b>Worked example</b>
+ * <p>Compare two arrays from left to right. At the first position where they differ, the array
+ * with the larger integer comes later. Each integer is a single item, even if it has several
+ * digits.
  * <pre>
- * nums = [1, 3, 2]
- * After the call  [2, 1, 3]
- * </pre>
- * The permutations begin [1,2,3], [1,3,2], [2,1,3]. The next arrangement after the second
- * is therefore the third.
+ * All arrangements of [1, 2, 3] in order
+ * [1, 2, 3] → [1, 3, 2] → [2, 1, 3] → [2, 3, 1] → [3, 1, 2] → [3, 2, 1]
  *
- * <p><b>Another case</b>
- * <pre>
- * nums = [3, 2, 1]
- * After the call  [1, 2, 3]
+ * Input     [1, 3, 2]
+ * After     [2, 1, 3]
  * </pre>
+ * <p>[2, 3, 1] is greater too, but choosing it would skip [2, 1, 3]. For [3, 2, 1], wrap around
+ * to [1, 2, 3].
+ *
+ * <p>Keep duplicate values. For [1, 5, 1], the next distinct arrangement is [5, 1, 1]. An array
+ * of equal values stays unchanged. Aim for O(n) time and O(1) extra space.
  */
 public class NextPermutation {
     public static void nextPermutation(int[] nums) {
