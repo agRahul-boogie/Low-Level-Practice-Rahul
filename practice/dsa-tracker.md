@@ -52,7 +52,7 @@
 - [x] [Target Sum](../src/main/java/org/learn/dsa/dp/TargetSum.java) — Memoized subset counting with zero handling. Verified against 108,207 brute-force cases.
 - [x] [Decode Ways](../src/main/java/org/learn/dsa/dp/DecodeWays.java) — Memoized decoding with one- and two-digit choices. Passed six starter tests, 1,111,110 exhaustive cases and four maximum-length inputs.
 - [x] [Minimum Path Sum](../src/main/java/org/learn/dsa/dp/MinimumPathSum.java) — Memoized grid traversal. Passed five starter tests, 74,954 exhaustive binary grids and two 200×200 grids.
-- [x] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java) — Iterative DP in O(n) time and space. Passed 488,280 exhaustive cases and a 100,000-element stress test.
+- [x] [Maximum Subarray](../src/main/java/org/learn/dsa/dp/MaximumSubarray.java) — Kadane’s algorithm in O(n) time and O(1) extra space. Update the best sum before resetting a negative prefix. Tabulation and memoization retained.
 - [x] [Edit Distance](../src/main/java/org/learn/dsa/dp/EditDistance.java) — Memoized insert, delete and replace operations. Passed seven starter tests and 65,028 additional cases.
 - [x] [Longest Increasing Subsequence](../src/main/java/org/learn/dsa/dp/LongestIncreasingSubsequence.java) — Include/exclude memoization. Passed six starter tests, 29,524 exhaustive cases and three length-2,500 inputs.
 - [x] [Word Ladder](../src/main/java/org/learn/dsa/graphs/WordLadder.java) — Level-order BFS with a set of remaining words. Passed six starter tests and 14,336 exhaustive cases.

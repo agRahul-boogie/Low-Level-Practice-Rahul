@@ -28,7 +28,7 @@ import java.util.Arrays;
 public class MaximumSubarray {
 
 
-    public static int maxSubArray(int[] nums) {
+    public static int maxSubArrayTabulation(int[] nums) {
         int [] dp = new int[nums.length + 1];
         Arrays.fill(dp, -1);
         dp[0] = nums[0];
@@ -47,6 +47,20 @@ public class MaximumSubarray {
         }
 
         return max[0];
+    }
+
+    // Kadane's algorithm uses O(n) time and O(1) extra space.
+    public static int maxSubArray(int[] nums) {
+        int max = Integer.MIN_VALUE;
+        int sum =0;
+        for(int i=0; i<nums.length; i++) {
+            sum = sum + nums[i];
+            // Record the sum before dropping a negative prefix so all-negative inputs work.
+            max = Math.max(sum, max);
+            if(sum<0) sum =0;
+
+        }
+        return max;
     }
 
 
@@ -94,7 +108,7 @@ public class MaximumSubarray {
     private static void check(int[] nums, int expected) {
         int actual = maxSubArray(nums);
         if (actual != expected) {
-            String input = java.util.Arrays.deepToString(new Object[]{nums});
+            String input = Arrays.toString(nums);
             throw new AssertionError(input + " expected " + expected + " but got " + actual);
         }
     }
