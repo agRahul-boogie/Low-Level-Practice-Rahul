@@ -6,6 +6,7 @@
 - [Linked List Cycle II](../src/main/java/org/learn/dsa/linkedlists/LinkedListCycleII.java) — Derive Floyd’s cycle-entry proof. Explain why the distance traveled by slow at the meeting is a multiple of the cycle length and why resetting one pointer works. Test a self-loop, an entry at the head and an acyclic list.
 - [Minimum Window Substring](../src/main/java/org/learn/dsa/strings/MinimumWindowSubstring.java) — Derive the missing count for duplicate letters. Explain why we check before adding and after removing. Trace "AAABBC" with "ABC" and explain when to stop shrinking.
 - **Two pointers** — Revisit Container With Most Water and Trapping Rain Water before interviews. Explain which pointer moves, why the opposite wall is tall enough and when to process the meeting point. Trace [3, 0, 5, 0, 6, 0, 4] for 12 units.
+- [Median Of Two Sorted Arrays](../src/main/java/org/learn/dsa/arrays/MedianOfTwoSortedArrays.java) — Derive the partition sizes from scratch. Explain why the shorter array has n1 + 1 cuts, why the left gets the extra element and which comparison moves each bound. Test empty sides and integer overflow.
 
 ## Extra DP practice
 
@@ -13,6 +14,9 @@
 
 ## Completed
 
+- [x] [Time Based Key-Value Store](../src/main/java/org/learn/dsa/design/TimeMap.java)
+- [x] [Snapshot Array](../src/main/java/org/learn/dsa/design/SnapshotArray.java)
+- [x] [Median Of Two Sorted Arrays](../src/main/java/org/learn/dsa/arrays/MedianOfTwoSortedArrays.java)
 - [x] [Find Minimum in Rotated Sorted Array](../src/main/java/org/learn/dsa/arrays/FindMinimumRotatedArray.java)
 - [x] [Search in Rotated Sorted Array II](../src/main/java/org/learn/dsa/arrays/SearchRotatedSortedArrayII.java)
 - [x] [Capacity to Ship Packages Within D Days](../src/main/java/org/learn/dsa/arrays/ShipPackagesWithinDays.java)
