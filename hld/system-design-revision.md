@@ -706,8 +706,12 @@ Kafka](https://www.hellointerview.com/learn/system-design/deep-dives/kafka)
 
 Imagine a live scoreboard. The server sends the new score to your browser as soon as a team scores.
 
-- **Network (L3) – Where should the packet go?** Routers use the destination IP address to
-  forward each packet toward your device. IP alone guarantees neither delivery nor order.
+- **Network (L3) – Where should the packet go?** IP adds a header to a TCP segment or UDP
+  datagram to form an IP packet. Routers use the destination IP address to forward the packet
+  from one network to the next.
+  - **Best-effort delivery** – Packets can be lost, duplicated, or arrive out of order.
+  - **Segmentation vs. encapsulation** – TCP splits a byte stream into segments. IP wraps each
+    segment in a packet.
 - **Transport (L4) – How does data reach the right application?** Ports help the OS deliver
   data to the right socket. TCP delivers an ordered byte stream and retransmits lost data.
   UDP sends individual datagrams without built-in delivery or ordering guarantees.
