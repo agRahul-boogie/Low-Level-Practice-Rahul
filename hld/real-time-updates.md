@@ -2,12 +2,18 @@
 
 [← System Design Revision Sheet](system-design-revision.md)
 
+**Running example – A live football scoreboard**
+
+A scoring service records each goal. The application server makes those updates available to
+fans watching in a browser. We’ll compare how quickly each approach displays a goal and how
+much work it does between goals.
+
 ## Two Hops in a Real-Time Update
 
 Number the hops from the client’s perspective.
 
-1. **Client ↔ Server** – How does the browser get the latest score from the application server?
-2. **Server ↔ Update source** – How does the application server learn that the score changed?
+1. **Client ↔ Server** – How does the client receive updates from the server?
+2. **Server ↔ Update source** – How does the server learn about a change?
 
 When a team scores, the update travels in the reverse order. The scoring service sends the
 new score to the application server (Hop 2), which delivers it to the browser (Hop 1).
@@ -17,8 +23,6 @@ new score to the application server (Hop 2), which delivers it to the browser (H
 The solutions below cover only Hop 1. We assume the server already has the latest update.
 
 ### OSI Model – Three Layers to Remember
-
-Imagine a live scoreboard. The server sends the new score to your browser as soon as a team scores.
 
 - **Network (L3) – Where should the packet go?** IP adds a header to a TCP segment or UDP
   datagram to form an IP packet. Routers use the destination IP address to forward the packet
@@ -95,13 +99,13 @@ a poll, the browser waits almost 5 seconds before it asks again.
 
 - **Simple to implement** – Uses ordinary HTTP requests. The server does not need to hold
   a request open while waiting for an update.
-- **Wasted work** – When scores rarely change, most polls return no new information but
+- **Wasted work** – When updates are infrequent, most polls return no new information but
   still consume bandwidth, server capacity, and client battery.
 - **Freshness vs. load** – With 10,000 active clients polling every 5 seconds, the server
   handles 2,000 requests per second on average. Polling every second cuts the maximum polling
   delay to 1 second but raises the load to 10,000 requests per second.
-- **Intermediate updates can be missed** – If the endpoint returns only the latest score,
-  two goals between polls appear as a single jump. To capture every goal, request all events
+- **Intermediate updates can be missed** – If the endpoint returns only the latest state,
+  the client can miss changes between polls. To capture every change, request all events
   since the last seen event ID.
 
 **Good fit** – Dashboards where a few seconds of delay are acceptable and only the latest
@@ -120,7 +124,7 @@ same ID.
 
 **Trade-offs**
 
-- **Low delay and fewer idle requests** – The server can respond as soon as a goal arrives.
+- **Low delay and fewer idle requests** – The server can respond as soon as an update arrives.
   During a quiet minute, a 30-second wait means about 2 requests per client instead of 12
   with 5-second short polling.
 - **Open requests consume resources** – With 10,000 clients waiting, the server and load
@@ -128,7 +132,7 @@ same ID.
   the load balancer’s idle timeout to avoid premature disconnects.
 - **Frequent updates increase overhead** – Each response triggers another HTTP request, even
   if the TCP connection is reused. For frequent updates, consider SSE or WebSockets.
-- **Events can arrive between requests** – If every goal matters, retain recent events and
-  return any missed goals using the client’s last seen ID.
+- **Events can arrive between requests** – If every event matters, retain recent events and
+  use the client’s last seen ID to replay any it missed.
 
 **Good fit** – Infrequent updates that should appear promptly, such as order status changes.
