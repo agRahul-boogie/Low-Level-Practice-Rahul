@@ -741,6 +741,16 @@ Imagine a live scoreboard. The server sends the new score to your browser as soo
 stack. If the server needs to know the app processed a score update, have the app acknowledge
 the update ID after processing it.
 
+### How an HTTP/1.1 Request Travels over TCP
+
+For a new connection, the client sends `SYN`, the server replies with `SYN-ACK`, and the client
+sends `ACK`. This completes the **TCP three-way handshake**. For HTTPS, the peers also negotiate
+TLS. The browser then sends `GET /score`, and the server replies with `200 OK` and the current
+score. TCP carries the bytes in both directions inside IP packets. **HTTP/1.1 reuses the connection
+by default**, so the next score request can skip the handshake. When the connection closes
+gracefully, each side sends a `FIN` when it finishes sending and acknowledges the other side’s
+`FIN` with an `ACK`.
+
 ---
 
 ## Review items (separate from source notes)
