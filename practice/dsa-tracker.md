@@ -14,6 +14,8 @@
 
 ## Completed
 
+- [x] [Meeting Room Calendar](../src/main/java/org/learn/dsa/scenarios/MeetingRoomCalendar.java) — **Scenario**
+- [x] [Log Sessions](../src/main/java/org/learn/dsa/scenarios/LogSessions.java) — **Scenario**
 - [x] [Binary Tree Maximum Path Sum](../src/main/java/org/learn/dsa/trees/BinaryTreeMaximumPathSum.java)
 - [x] [Serialize and Deserialize Binary Tree](../src/main/java/org/learn/dsa/trees/SerializeDeserializeBinaryTree.java)
 - [x] [Path Sum III](../src/main/java/org/learn/dsa/trees/PathSumIII.java)
