@@ -82,3 +82,27 @@ A browser sends `GET /users` and then `GET /orders` over **one persistent HTTP/1
   Either way, the connection typically stays with one backend until it closes.
 - **Long polling** – After each response or timeout, the client sends a new HTTP request.
   L7 can route each poll independently, even when the client reuses its TCP connection.
+
+### 1. Short Polling
+
+The client sends an HTTP request at a fixed interval. The server responds immediately with
+the latest data or indicates that nothing has changed.
+
+**Example** – A scoreboard calls `GET /score` every 5 seconds. If a team scores just after
+a poll, the browser waits almost 5 seconds before it asks again.
+
+**Trade-offs**
+
+- **Simple to implement** – Uses ordinary HTTP requests. The server does not need to hold
+  a request open while waiting for an update.
+- **Wasted work** – When scores rarely change, most polls return no new information but
+  still consume bandwidth, server capacity, and client battery.
+- **Freshness vs. load** – With 10,000 active clients polling every 5 seconds, the server
+  handles 2,000 requests per second on average. Polling every second cuts the maximum polling
+  delay to 1 second but raises the load to 10,000 requests per second.
+- **Intermediate updates can be missed** – If the endpoint returns only the latest score,
+  two goals between polls appear as a single jump. To capture every goal, request all events
+  since the last seen event ID.
+
+**Good fit** – Dashboards where a few seconds of delay are acceptable and only the latest
+value matters.
