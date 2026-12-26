@@ -106,3 +106,29 @@ a poll, the browser waits almost 5 seconds before it asks again.
 
 **Good fit** – Dashboards where a few seconds of delay are acceptable and only the latest
 value matters.
+
+### 2. Long Polling
+
+The client sends an HTTP request. The server holds it open until an update arrives or the
+wait times out. It then returns the update or a response indicating no change. The client
+immediately sends another request after either response.
+
+**Example** – The scoreboard requests `GET /goals?after=42` with a 30-second wait limit.
+If goal 43 arrives after 2 seconds, the server responds immediately. The browser then requests
+`GET /goals?after=43`. If no goal arrives within 30 seconds, it repeats the request with the
+same ID.
+
+**Trade-offs**
+
+- **Low delay and fewer idle requests** – The server can respond as soon as a goal arrives.
+  During a quiet minute, a 30-second wait means about 2 requests per client instead of 12
+  with 5-second short polling.
+- **Open requests consume resources** – With 10,000 clients waiting, the server and load
+  balancer must handle roughly 10,000 concurrent requests. Set the server’s wait limit below
+  the load balancer’s idle timeout to avoid premature disconnects.
+- **Frequent updates increase overhead** – Each response triggers another HTTP request, even
+  if the TCP connection is reused. For frequent updates, consider SSE or WebSockets.
+- **Events can arrive between requests** – If every goal matters, retain recent events and
+  return any missed goals using the client’s last seen ID.
+
+**Good fit** – Infrequent updates that should appear promptly, such as order status changes.
