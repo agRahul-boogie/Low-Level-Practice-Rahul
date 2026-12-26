@@ -725,9 +725,17 @@ Imagine a live scoreboard. The server sends the new score to your browser as soo
     transport handshake. UDP does not guarantee delivery, ordering, or duplicate suppression.
     - **Live scoreboard** – If each update contains the full score and a sequence number, the
       app can display the latest score immediately and ignore older or duplicate updates.
-- **Application (L7) – What does the update mean?** WebSocket lets either side send messages
-  over an open connection. The server can push a score change without waiting for another
-  browser request. The app reads the match ID and score from the message and updates the screen.
+- **Application (L7) – How do applications communicate?** Application protocols define the
+  messages that clients and servers exchange. The underlying transport depends on the protocol.
+  - **DNS** – Looks up records such as the IP address of the scoreboard server. Traditional DNS
+    usually uses UDP and can retry over TCP if a response is truncated.
+  - **HTTP** – A browser can request the current score. HTTP/1.1 and HTTP/2 typically use TCP.
+    HTTP/3 uses QUIC over UDP.
+  - **WebSocket** – Both sides can send messages over a persistent connection, typically over
+    TCP. The server can push each score change without waiting for a new browser request.
+  - **WebRTC** – A collection of APIs and protocols for real-time audio, video, and data between
+    peers. Media usually travels over UDP. If UDP is blocked, a client can connect to a TURN
+    relay over TCP or TLS over TCP.
 
 **Interview takeaway** – A TCP acknowledgement confirms receipt of bytes at the receiving TCP
 stack. If the server needs to know the app processed a score update, have the app acknowledge
