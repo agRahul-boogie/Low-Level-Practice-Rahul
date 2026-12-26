@@ -8,6 +8,7 @@
 - [Data Modeling](#data-modeling)
 - [API Design](#api-design)
 - [Object Storage (Blob Storage)](#object-storage-blob-storage)
+- [Real-Time Updates](#real-time-updates)
 
 
 ## Message Queue
@@ -698,6 +699,25 @@ Kafka](https://www.hellointerview.com/learn/system-design/deep-dives/kafka)
 - *Interview tip:* Never use blob storage as your primary DB. Say "blob in S3, metadata in the DB",
   explain the presigned URL upload/download flow, add a CDN for downloads and multipart for large
   files. Default to S3; it's widely understood and many providers offer S3-compatible APIs.
+
+## Real-Time Updates
+
+### OSI Model – Three Layers to Remember
+
+Imagine a live scoreboard. The server sends the new score to your browser as soon as a team scores.
+
+- **Network (L3) – Where should the packet go?** Routers use the destination IP address to
+  forward each packet toward your device. IP alone guarantees neither delivery nor order.
+- **Transport (L4) – How does data reach the right application?** Ports help the OS deliver
+  data to the right socket. TCP delivers an ordered byte stream and retransmits lost data.
+  UDP sends individual datagrams without built-in delivery or ordering guarantees.
+- **Application (L7) – What does the update mean?** WebSocket lets either side send messages
+  over an open connection. The server can push a score change without waiting for another
+  browser request. The app reads the match ID and score from the message and updates the screen.
+
+**Interview takeaway** – A TCP acknowledgement confirms receipt of bytes at the receiving TCP
+stack. If the server needs to know the app processed a score update, have the app acknowledge
+the update ID after processing it.
 
 ---
 
