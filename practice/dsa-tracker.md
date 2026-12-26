@@ -14,6 +14,9 @@
 
 ## Completed
 
+- [x] [Binary Tree Maximum Path Sum](../src/main/java/org/learn/dsa/trees/BinaryTreeMaximumPathSum.java)
+- [x] [Serialize and Deserialize Binary Tree](../src/main/java/org/learn/dsa/trees/SerializeDeserializeBinaryTree.java)
+- [x] [Path Sum III](../src/main/java/org/learn/dsa/trees/PathSumIII.java)
 - [x] [Kth Smallest in BST](../src/main/java/org/learn/dsa/trees/KthSmallestInBST.java)
 - [x] [Binary Tree Right Side View](../src/main/java/org/learn/dsa/trees/BinaryTreeRightSideView.java)
 - [x] [Construct Binary Tree from Preorder and Inorder](../src/main/java/org/learn/dsa/trees/BuildTreeFromTraversals.java)
