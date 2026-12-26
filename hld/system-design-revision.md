@@ -761,6 +761,14 @@ A browser sends `GET /users` and then `GET /orders` over **one persistent HTTP/1
   `/orders` to the Order Service over separate backend connections while the browser keeps
   its original connection to the load balancer.
 
+**Interview tip – Choosing a load balancer for real-time updates**
+
+- **WebSockets** – L4 is a simple, low-overhead choice when you only need to route connections.
+  A WebSocket-compatible L7 balancer can route the initial HTTP upgrade by path or headers.
+  Either way, the connection typically stays with one backend until it closes.
+- **Long polling** – After each response or timeout, the client sends a new HTTP request.
+  L7 can route each poll independently, even when the client reuses its TCP connection.
+
 ---
 
 ## Review items (separate from source notes)
