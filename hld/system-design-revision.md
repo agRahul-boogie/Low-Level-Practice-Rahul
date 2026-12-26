@@ -751,6 +751,16 @@ by default**, so the next score request can skip the handshake. When the connect
 gracefully, each side sends a `FIN` when it finishes sending and acknowledges the other side’s
 `FIN` with an `ACK`.
 
+### L4 vs. L7 Load Balancing
+
+A browser sends `GET /users` and then `GET /orders` over **one persistent HTTP/1.1 TCP connection**.
+
+- **L4 (transport)** – Picks a backend for the TCP connection using information such as IP
+  addresses and ports. Both requests reach the same backend because L4 ignores HTTP paths.
+- **L7 (application)** – Reads each HTTP request. It can send `/users` to the User Service and
+  `/orders` to the Order Service over separate backend connections while the browser keeps
+  its original connection to the load balancer.
+
 ---
 
 ## Review items (separate from source notes)
