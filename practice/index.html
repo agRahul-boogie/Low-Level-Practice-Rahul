@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Practice</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #172821; background: #f4f6f3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1050px; padding: 34px 24px; margin: auto; }
+  header { margin-bottom: 22px; }
+  h1, h2 { line-height: 1.15; margin: 0 0 12px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; }
+  p { margin: 0 0 16px; }
+  .layout { display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr); gap: 18px; align-items: start; }
+  nav, section { background: white; border: 1px solid #d5dfd7; border-radius: 12px; padding: 18px; }
+  nav { display: grid; gap: 8px; }
+  button, textarea { font: inherit; color: inherit; }
+  button { background: #fff; border: 1px solid #9bad9e; border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+  nav button { text-align: left; }
+  button[aria-current="true"], #timer-toggle { color: white; background: #24563d; border-color: #24563d; }
+  button:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #347b56; outline-offset: 2px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 20px; }
+  output { min-width: 6ch; font-weight: 700; font-variant-numeric: tabular-nums; }
+  textarea { display: block; width: 100%; min-height: 220px; resize: vertical; padding: 10px; border: 1px solid #9bad9e; border-radius: 7px; }
+  label { display: block; font-weight: 650; margin-bottom: 6px; }
+  details { margin: 12px 0; padding-top: 10px; border-top: 1px solid #d5dfd7; }
+  summary { font-weight: 650; cursor: pointer; }
+  summary + p { margin-top: 8px; }
+  li { margin: 5px 0; }
+  a { color: #24563d; }
+  @media (max-width: 680px) { main { padding: 20px 14px; } .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Interview Practice</h1>
+    <p>Choose a round, work through the prompt, then compare your answer with the rubric.</p>
+  </header>
+  <div class="layout">
+    <nav id="drill-list" aria-label="Practice rounds"></nav>
+    <section aria-labelledby="drill-title">
+      <h2 id="drill-title"></h2>
+      <p id="prompt"></p>
+      <p id="starter" hidden><a href="ConfirmationDrill.java">Open the Java starter</a> · <a href="README.md">Run the checks</a></p>
+      <div class="controls">
+        <output id="timer" role="timer" aria-label="Time remaining"></output>
+        <button type="button" id="timer-toggle">Start</button>
+        <button type="button" id="timer-reset">Reset timer</button>
+        <span id="timer-status" role="status"></span>
+      </div>
+      <label for="answer">Your answer</label>
+      <textarea id="answer" placeholder="Write your answer or take notes as you speak."></textarea>
+      <details id="hint-panel"><summary>Show a hint</summary><p id="hint"></p></details>
+      <details id="rubric-panel"><summary>Review your answer</summary><ul id="rubric"></ul></details>
+    </section>
+  </div>
+</main>
+<noscript>Enable JavaScript to use the timers and drills.</noscript>
+<script>
+  const drills = [
+    {
+      id: 'lld', round: 'Low-level design', minutes: 12,
+      title: 'Design checkout notifications',
+      prompt: 'A checkout service sends booking confirmations by email or SMS based on customer preferences. Each provider has a different API. Sketch the Java interfaces and classes, then trace a successful notification and a provider failure. Explain how you would add a third channel.',
+      hint: 'Trace one notification from checkout to the provider. Identify where channel selection and provider-specific translation belong.',
+      rubric: ['Clearly assign channel selection, message construction, and provider calls.', 'Show how a new channel or provider plugs into the design.', 'Define what checkout sees on provider failure. Explain when retries could send duplicates.', 'Name one test for selection and one for a failed provider call.']
+    },
+    {
+      id: 'hld', round: 'System design', minutes: 15,
+      title: 'Design a deal redemption service',
+      prompt: 'Customers redeem single-use deal codes. Multiple app instances serve requests, and mobile clients retry after timeouts. Design the API and persistence model. Walk through two simultaneous attempts to redeem the same code and a timeout after a successful commit.',
+      hint: 'Write down what must be true about a code after any number of requests for it.',
+      rubric: ['Clarify retry semantics and the source of truth.', 'Enforce single use across instances with an atomic database operation or constraint.', 'Explain how a retried request can recover the original outcome.', 'Name a concurrency test and a production metric.']
+    },
+    {
+      id: 'java', round: 'Java coding', minutes: 10,
+      title: 'Complete a supplier confirmation method',
+      prompt: 'Implement confirmAll in the Java starter. Return one outcome for each input reservation ID, in input order. Make one supplier call per unique ID within the batch. A false response means rejected. An IOException means unknown, and later IDs still need to be processed.',
+      hint: 'Trace the input R1, R2, R1, R2 when the supplier confirms R1 and throws for R2.',
+      rubric: ['Return an empty result for empty input.', 'Preserve order and output positions for duplicates.', 'Reuse the outcome of the first call for every duplicate, including unknown outcomes.', 'Continue processing later IDs after an IOException. Run the included Java checks.']
+    },
+    {
+      id: 'behavioral', round: 'Behavioral', minutes: 8,
+      title: 'Explain a migration you owned',
+      prompt: 'Use your Groupon migration from CoffeeScript to Java. Describe what you personally owned, a trade-off you made, how you controlled rollout risk, and what changed after the migration. Aim for a two-minute spoken answer.',
+      hint: 'Pick one decision you can defend. Explain the options you considered and how you knew the chosen approach worked.',
+      rubric: ['Describe the legacy constraint and your specific role.', 'Explain one technical decision and its trade-off.', 'Give a concrete example of how you validated or rolled out the change.', 'Describe the impact using outcomes you can verify.']
+    }
+  ];
+
+  const byId = (id) => document.getElementById(id);
+  const answer = byId('answer');
+  const draftKey = 'interview-practice-drafts-v1';
+  let drafts = {};
+  try { drafts = JSON.parse(localStorage.getItem(draftKey)) || {}; } catch {}
+
+  let selected;
+  let remainingMs;
+  let deadline = null;
+  let interval = null;
+  const buttons = new Map();
+
+  function renderTimer() {
+    const seconds = Math.ceil(remainingMs / 1000);
+    byId('timer').textContent = [
+      Math.floor(seconds / 60), seconds % 60
+    ].map(value => String(value).padStart(2, '0')).join(':');
+    byId('timer-toggle').textContent = deadline === null ? 'Start' : 'Pause';
+    byId('timer-toggle').disabled = remainingMs === 0;
+  }
+
+  function stopTimer() {
+    clearInterval(interval);
+    interval = null;
+    deadline = null;
+  }
+
+  function tick() {
+    remainingMs = Math.max(0, deadline - Date.now());
+    if (remainingMs === 0) {
+      stopTimer();
+      byId('timer-status').textContent = 'Time is up.';
+    }
+    renderTimer();
+  }
+
+  function resetTimer() {
+    stopTimer();
+    remainingMs = selected.minutes * 60_000;
+    byId('timer-status').textContent = '';
+    renderTimer();
+  }
+
+  function selectDrill(drill) {
+    selected = drill;
+    for (const [id, button] of buttons) {
+      button.setAttribute('aria-current', String(id === drill.id));
+    }
+    byId('drill-title').textContent = drill.title;
+    byId('prompt').textContent = drill.prompt;
+    byId('starter').hidden = drill.id !== 'java';
+    byId('hint').textContent = drill.hint;
+    byId('hint-panel').open = false;
+    byId('rubric-panel').open = false;
+    byId('rubric').replaceChildren(...drill.rubric.map(item => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      return li;
+    }));
+    answer.value = drafts[drill.id] || '';
+    resetTimer();
+  }
+
+  for (const drill of drills) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = drill.round;
+    button.addEventListener('click', () => {
+      if (selected !== drill) selectDrill(drill);
+    });
+    buttons.set(drill.id, button);
+    byId('drill-list').append(button);
+  }
+
+  answer.addEventListener('input', () => {
+    drafts[selected.id] = answer.value;
+    try { localStorage.setItem(draftKey, JSON.stringify(drafts)); } catch {}
+  });
+  byId('timer-toggle').addEventListener('click', () => {
+    if (deadline !== null) {
+      tick();
+      stopTimer();
+      renderTimer();
+    } else if (remainingMs > 0) {
+      deadline = Date.now() + remainingMs;
+      interval = setInterval(tick, 200);
+      renderTimer();
+    }
+  });
+  byId('timer-reset').addEventListener('click', resetTimer);
+  selectDrill(drills[0]);
+</script>
+</body>
+</html>
