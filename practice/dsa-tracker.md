@@ -14,6 +14,14 @@
 
 ## Completed
 
+- [x] [Decode String](../src/main/java/org/learn/dsa/stacks/DecodeString.java)
+- [x] [Asteroid Collision](../src/main/java/org/learn/dsa/stacks/AsteroidCollision.java)
+- [x] [Largest Rectangle in Histogram](../src/main/java/org/learn/dsa/stacks/LargestRectangleHistogram.java)
+- [x] [Clone Graph](../src/main/java/org/learn/dsa/graphs/CloneGraph.java)
+- [x] [01 Matrix](../src/main/java/org/learn/dsa/graphs/ZeroOneMatrix.java)
+- [x] [Is Graph Bipartite](../src/main/java/org/learn/dsa/graphs/IsGraphBipartite.java)
+- [x] [Course Schedule II](../src/main/java/org/learn/dsa/graphs/CourseScheduleII.java)
+- [x] [Pacific Atlantic Water Flow](../src/main/java/org/learn/dsa/graphs/PacificAtlanticWaterFlow.java)
 - [x] [Meeting Room Calendar](../src/main/java/org/learn/dsa/scenarios/MeetingRoomCalendar.java) — **Scenario**
 - [x] [Log Sessions](../src/main/java/org/learn/dsa/scenarios/LogSessions.java) — **Scenario**
 - [x] [Binary Tree Maximum Path Sum](../src/main/java/org/learn/dsa/trees/BinaryTreeMaximumPathSum.java)
