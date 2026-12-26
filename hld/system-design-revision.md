@@ -713,8 +713,18 @@ Imagine a live scoreboard. The server sends the new score to your browser as soo
   - **Segmentation vs. encapsulation** – TCP splits a byte stream into segments. IP wraps each
     segment in a packet.
 - **Transport (L4) – How does data reach the right application?** Ports help the OS deliver
-  data to the right socket. TCP delivers an ordered byte stream and retransmits lost data.
-  UDP sends individual datagrams without built-in delivery or ordering guarantees.
+  data to the right socket. Two common transport protocols are TCP and UDP.
+  - **TCP (connection-oriented)** – A three-way handshake establishes the connection before
+    normal data transfer. TCP retransmits lost data and delivers bytes to the application in
+    order, without duplicates. If the connection fails, some data may never reach the receiver.
+    - **Cost** – The handshake typically adds one round trip. Each connection needs memory for
+      state and buffers. Acknowledgements and retransmissions use additional bandwidth.
+    - **Live scoreboard** – A missing segment can delay newer scores because TCP must deliver
+      earlier bytes first.
+  - **UDP (connectionless)** – Send a datagram to a destination IP address and port without a
+    transport handshake. UDP does not guarantee delivery, ordering, or duplicate suppression.
+    - **Live scoreboard** – If each update contains the full score and a sequence number, the
+      app can display the latest score immediately and ignore older or duplicate updates.
 - **Application (L7) – What does the update mean?** WebSocket lets either side send messages
   over an open connection. The server can push a score change without waiting for another
   browser request. The app reads the match ID and score from the message and updates the screen.
