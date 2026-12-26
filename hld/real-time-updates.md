@@ -2,7 +2,21 @@
 
 [← System Design Revision Sheet](system-design-revision.md)
 
-## OSI Model – Three Layers to Remember
+## Two Hops in a Real-Time Update
+
+Number the hops from the client’s perspective.
+
+1. **Client ↔ Server** – How does the browser get the latest score from the application server?
+2. **Server ↔ Update source** – How does the application server learn that the score changed?
+
+When a team scores, the update travels in the reverse order. The scoring service sends the
+new score to the application server (Hop 2), which delivers it to the browser (Hop 1).
+
+## Hop 1 – Client ↔ Server
+
+The solutions below cover only Hop 1. We assume the server already has the latest update.
+
+### OSI Model – Three Layers to Remember
 
 Imagine a live scoreboard. The server sends the new score to your browser as soon as a team scores.
 
@@ -41,7 +55,7 @@ Imagine a live scoreboard. The server sends the new score to your browser as soo
 stack. If the server needs to know the app processed a score update, have the app acknowledge
 the update ID after processing it.
 
-## How an HTTP/1.1 Request Travels over TCP
+### How an HTTP/1.1 Request Travels over TCP
 
 For a new connection, the client sends `SYN`, the server replies with `SYN-ACK`, and the client
 sends `ACK`. This completes the **TCP three-way handshake**. For HTTPS, the peers also negotiate
@@ -51,7 +65,7 @@ by default**, so the next score request can skip the handshake. When the connect
 gracefully, each side sends a `FIN` when it finishes sending and acknowledges the other side’s
 `FIN` with an `ACK`.
 
-## L4 vs. L7 Load Balancing
+### L4 vs. L7 Load Balancing
 
 A browser sends `GET /users` and then `GET /orders` over **one persistent HTTP/1.1 TCP connection**.
 
