@@ -281,3 +281,31 @@ Choose what to recover based on what the client needs.
 [SSE specification](https://html.spec.whatwg.org/multipage/server-sent-events.html) · [NGINX proxy buffering](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering) ·
 
 [MDN SSE guide](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) · [Spring WebFlux return types](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/return-types.html)
+
+### 4. WebSocket
+
+**Good fit** – Frequent, two-way updates such as chat or collaborative editing. Either side
+can send a message at any time, even while the other side is sending one (full duplex).
+
+**What changes during an HTTP/1.1 upgrade?** TCP (L4) delivers an ordered stream of bytes.
+The application protocol (L7) tells both sides how to interpret those bytes. In the classic
+WebSocket handshake, the client and server use HTTP/1.1 to agree on a switch.
+
+```text
+Client                                      Server
+  |------ TCP connection established ---------|
+  |------ GET /chat, Upgrade: websocket ----->|  HTTP/1.1
+  |<----- 101 Switching Protocols ------------|
+  |                                           |  Same TCP connection
+  |------ WebSocket message: "Hello" -------->|
+  |<----- WebSocket message: "Sam joined" ----|
+  |<----- WebSocket message: "Sam is typing" -|
+```
+
+After the 101 response, both sides read and write **WebSocket frames** on that connection.
+Frames describe the type and length of the data so the receiver can identify each message.
+There is no second TCP handshake or HTTP request per message. The diagram omits other
+handshake headers and the TLS setup used by `wss://`.
+
+**Compare with SSE** – SSE keeps an HTTP response open for server-to-client events.
+WebSocket switches the application protocol so both sides can send messages independently.
