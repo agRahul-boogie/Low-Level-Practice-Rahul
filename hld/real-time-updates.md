@@ -375,3 +375,85 @@ socket.onmessage = event => console.log(event.data);
 
 The console prints `Echo: Hello` and `Echo: Again` over the same connection.
 Run `socket.close()` when finished.
+
+#### Server-initiated updates with WebSocketSession
+
+The echo handler gets a session with each incoming message. To push an update independently,
+keep a reference to each live session in server memory. Register it on connect, send through
+it when an event arrives, and remove it on disconnect.
+
+Add `UpdateHandler.java` alongside `EchoServer.java` and restart the app. The new endpoint
+broadcasts a simulated update every three seconds. In a real scoreboard, replace
+`simulateUpdate()` with a scoring event listener that calls `broadcast(update)`.
+
+```java
+package demo;
+
+import java.io.IOException;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.web.socket.*;
+import org.springframework.web.socket.config.annotation.*;
+import org.springframework.web.socket.handler.TextWebSocketHandler;
+
+@Configuration
+@EnableScheduling
+public class UpdateHandler extends TextWebSocketHandler implements WebSocketConfigurer {
+    private final ConcurrentMap<String, WebSocketSession> sessions = new ConcurrentHashMap<>();
+    private int sequence;
+
+    @Override
+    public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+        registry.addHandler(this, "/updates");
+    }
+
+    @Override
+    public void afterConnectionEstablished(WebSocketSession session) {
+        sessions.put(session.getId(), session);
+    }
+
+    @Override
+    public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
+        sessions.remove(session.getId());
+    }
+
+    @Scheduled(fixedDelay = 3000)
+    public void simulateUpdate() {
+        broadcast("Update " + ++sequence);
+    }
+
+    public void broadcast(String update) {
+        sessions.forEach((id, session) -> {
+            try {
+                synchronized (session) {
+                    if (session.isOpen()) session.sendMessage(new TextMessage(update));
+                }
+            } catch (IOException | IllegalStateException ex) {
+                sessions.remove(id, session);
+                try { session.close(); } catch (IOException ignored) {}
+            }
+        });
+    }
+}
+```
+
+Open two tabs on the same local origin as before. Run this in each console.
+
+```javascript
+const updates = new WebSocket("ws://localhost:8080/updates");
+updates.onmessage = event => console.log(event.data);
+```
+
+Both tabs receive updates without calling `send()`. Run `updates.close()` in one tab.
+The other keeps receiving updates.
+
+- **Targeted delivery** – The demo sends to everyone. For private notifications, map each
+  authenticated user ID to their active sessions, allowing multiple tabs or devices.
+- **Multiple servers** – Each live session belongs to the server that accepted it. Route
+  events to that server through a broker. Redis can store routing metadata, but another
+  server cannot use a serialized session to write to the original socket.
+- **Slow clients** – This demo sends sequentially. At scale, use bounded per-client queues
+  so one slow connection cannot delay the rest.
