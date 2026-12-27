@@ -131,6 +131,10 @@ same ID.
 - **Open requests consume resources** – With 10,000 clients waiting, the server and load
   balancer must handle roughly 10,000 concurrent requests. Set the server’s wait limit below
   the load balancer’s idle timeout to avoid premature disconnects.
+- **Browser connection limits** – With HTTP/1.1, browsers commonly allow about six parallel
+  connections per origin. If six long polls occupy all six, another API request to that origin
+  may queue. HTTP/2 lets requests share one connection using separate streams, subject to a
+  concurrent stream limit.
 - **Frequent updates increase overhead and delay** – Even with TCP reuse, each response ends
   the poll. If another event arrives before the next request reaches the server, it must wait
   for that request. The server can batch pending events in one response. For a steady stream
