@@ -114,8 +114,9 @@ value matters.
 ### 2. Long Polling
 
 The client sends an HTTP request. The server holds it open until an update arrives or the
-wait times out. It then returns the update or a response indicating no change. The client
-immediately sends another request after either response.
+wait times out. It then returns the update or a no-change response such as `204 No Content`.
+The client immediately sends another request after either response. **The timeout limits how
+long the server waits for an update. It adds no fixed delay between polls.**
 
 **Example** – The scoreboard requests `GET /goals?after=42` with a 30-second wait limit.
 If goal 43 arrives after 2 seconds, the server responds immediately. The browser then requests
@@ -130,8 +131,10 @@ same ID.
 - **Open requests consume resources** – With 10,000 clients waiting, the server and load
   balancer must handle roughly 10,000 concurrent requests. Set the server’s wait limit below
   the load balancer’s idle timeout to avoid premature disconnects.
-- **Frequent updates increase overhead** – Each response triggers another HTTP request, even
-  if the TCP connection is reused. For frequent updates, consider SSE or WebSockets.
+- **Frequent updates increase overhead and delay** – Even with TCP reuse, each response ends
+  the poll. If another event arrives before the next request reaches the server, it must wait
+  for that request. The server can batch pending events in one response. For a steady stream
+  of updates, SSE or WebSockets avoid this gap.
 - **Events can arrive between requests** – If every event matters, retain recent events and
   use the client’s last seen ID to replay any it missed.
 
