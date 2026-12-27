@@ -320,6 +320,44 @@ two distinct messages when the sender uses two WebSocket sends.
   attempts. TCP-level controls can also limit connections per IP. To limit chat messages
   after the upgrade, the application or a WebSocket-aware gateway must count messages.
 
+#### WebSocket trade-offs and scaling
+
+- **Advantages** – Modern browsers support full-duplex messaging. After setup, small frames
+  avoid repeated HTTP headers and request cycles. Either side can send immediately, which
+  helps keep latency low for frequent two-way updates.
+- **Infrastructure** – L4 can route TCP connections directly. WebSocket-aware L7 balancers
+  such as [AWS ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#websockets)
+  can route the upgrade by path or headers. Check proxy support and idle timeouts end to end.
+  Use heartbeats to detect broken connections.
+- **Load balancing** – The balancer chooses a backend when the connection opens. Subsequent
+  frames follow the same connection automatically. No sticky-session cookie is needed for
+  that socket. A reconnect can land on another server.
+- **Scaling out** – If A has 10,000 connections and B starts empty, B can take new connections
+  immediately. Existing sockets stay on A. Track active connections, message rate and memory
+  per server. A few busy clients can generate more work than many idle ones.
+
+**Deployments** – Start replacement pods and wait until they are ready. Stop routing new
+connections to retiring pods. Choose how to handle existing sockets.
+
+1. **Graceful draining** – Let sessions finish naturally up to a deadline. Close remaining
+   sockets in batches to spread out reconnects.
+2. **Immediate restart** – Close old sockets once replacements are ready. This is faster but
+   can trigger a surge of reconnects and interrupt more users at once.
+
+**Recovery** – The client initiates reconnection. Browser WebSocket clients need application
+code to retry with exponential backoff and jitter, authenticate again and restore subscriptions.
+Send the last processed event ID for replay, or fetch a fresh snapshot if only current state
+matters.
+
+**Dedicated WebSocket gateway** – Terminate sockets at a service that manages sessions,
+heartbeats and message delivery. Business services can remain stateless with respect to
+connections and deploy independently. Updating the scoring service then leaves browser
+connections intact. The gateway itself still needs draining during its own deployments.
+
+```text
+Browser ↔ Load balancer ↔ WebSocket gateway ↔ Message broker ↔ Business services
+```
+
 #### Java example – Spring Boot WebSocket echo server
 
 Create a Spring Boot 3.5 Maven project with Java 17+ and the **WebSocket** dependency
