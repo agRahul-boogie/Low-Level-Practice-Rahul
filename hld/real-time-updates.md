@@ -143,3 +143,11 @@ same ID.
   use the client’s last seen ID to replay any it missed.
 
 **Good fit** – Infrequent updates that should appear promptly, such as order status changes.
+
+**Example – Payment confirmation**  
+After submitting a payment, the checkout page shows “Processing” and long-polls
+`GET /payments/{id}/status`. The server responds as soon as it learns the outcome. The page
+shows success only on `SUCCEEDED` and an error on `FAILED`. If the poll times out, the page
+keeps showing “Processing” and checks the same payment ID again without resubmitting the payment.
+
+Long polling fits because the client needs one prompt notification after an unpredictable wait.
