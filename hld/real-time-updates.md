@@ -129,8 +129,9 @@ same ID.
   During a quiet minute, a 30-second wait means about 2 requests per client instead of 12
   with 5-second short polling.
 - **Open requests consume resources** – With 10,000 clients waiting, the server and load
-  balancer must handle roughly 10,000 concurrent requests. Set the server’s wait limit below
-  the load balancer’s idle timeout to avoid premature disconnects.
+  balancer must handle roughly 10,000 concurrent requests.
+- **Existing HTTP infrastructure** – Long polling works with ordinary HTTP clients, proxies,
+  gateways and load balancers. Check the request and idle timeouts at every hop.
 - **Browser connection limits** – With HTTP/1.1, browsers commonly allow about six parallel
   connections per origin. If six long polls occupy all six, another API request to that origin
   may queue. HTTP/2 lets requests share one connection using separate streams, subject to a
@@ -141,6 +142,11 @@ same ID.
   of updates, SSE or WebSockets avoid this gap.
 - **Events can arrive between requests** – If every event matters, retain recent events and
   use the client’s last seen ID to replay any it missed.
+
+**Choosing the wait limit** – Start with 15–30 seconds as an example range. Leave enough time
+for the response to reach the client before the shortest applicable timeout expires. If the
+server waits 60 seconds but the load balancer closes idle connections after 30 seconds, a
+quiet poll gets cut off. A 25-second server wait leaves 5 seconds of margin in this example.
 
 **Good fit** – Infrequent updates that should appear promptly, such as order status changes.
 
