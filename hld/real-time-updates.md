@@ -264,6 +264,16 @@ the same stream with `XREAD` starting after the browser’s `Last-Event-ID`. It 
 from the last ID sent, blocking for new events once caught up. Redis Pub/Sub alone cannot
 replay missed events because it keeps no history.
 
+**What if the client returns after 3 days but Redis retains only 24 hours?**
+
+- **Every event matters** – Replay from a database that stores the full event history and
+  the corresponding event IDs. Resume the live stream after the last replayed ID.
+- **Only the latest state matters** – Fetch a current snapshot (such as the score) together
+  with its event ID, then stream newer events.
+- **Sticky sessions** – Routing back to Server A helps only if it is available and still
+  holds the missing events. Affinity cannot restore expired history or survive loss of
+  the server’s in-memory data.
+
 [SSE specification](https://html.spec.whatwg.org/multipage/server-sent-events.html) · [NGINX proxy buffering](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering) ·
 
 [MDN SSE guide](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) · [Spring WebFlux return types](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/return-types.html)
