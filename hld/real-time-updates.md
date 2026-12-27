@@ -157,3 +157,94 @@ shows success only on `SUCCEEDED` and an error on `FAILED`. If the poll times ou
 keeps showing “Processing” and checks the same payment ID again without resubmitting the payment.
 
 Long polling fits because the client needs one prompt notification after an unpredictable wait.
+
+### 3. Server-Sent Events (SSE)
+
+**One HTTP request, one streaming response, many events.** The browser opens a GET request
+using `EventSource`. The server keeps writing events to the same response. Long polling
+ends the response after each batch and requires a new request.
+
+**Example** – The browser requests `/matches/42/events`. The URL selects match 42. The server
+associates the open response with that match and writes each score change to it. A live
+subscription needs no permanent client record. The browser can send separate HTTP requests
+to change preferences.
+
+**What goes over the wire?** The response header is `Content-Type: text/event-stream`.
+A blank line ends each UTF-8 event. Here are two events in the same response.
+
+```text
+id: 17
+event: score
+data: 1-0
+
+id: 18
+event: score
+data: 1-1
+
+```
+
+HTTP/1.1 may use `Transfer-Encoding: chunked` to stream a body of unknown length. A chunk
+can contain part of an event or several events. HTTP/2 uses DATA frames and omits that header.
+
+**Java example – Spring Boot with WebFlux**
+
+With `spring-boot-starter-webflux`, place this controller in the application package.
+The timer simulates a score feed for each subscriber. A real endpoint would subscribe to
+the match’s live feed instead. Spring MVC’s equivalent is `SseEmitter`.
+
+```java
+import java.time.Duration;
+import org.springframework.http.MediaType;
+import org.springframework.http.codec.ServerSentEvent;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
+
+@RestController
+class ScoreController {
+    @GetMapping(value = "/matches/42/events", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<ServerSentEvent<String>> scores() {
+        return Flux.just("1-0", "1-1")
+            .delayElements(Duration.ofSeconds(2))
+            .index()
+            .map(item -> ServerSentEvent.builder(item.getT2())
+                .id(Long.toString(17 + item.getT1()))
+                .event("score")
+                .build());
+    }
+}
+```
+
+Run this in a browser on the same origin. Close the demo after two events so the browser
+doesn’t reconnect and repeat the simulated feed.
+
+```javascript
+const feed = new EventSource("/matches/42/events");
+feed.addEventListener("score", event => {
+  console.log(event.data);
+  if (event.lastEventId === "18") feed.close();
+});
+```
+
+**Trade-offs**
+
+- **Low overhead** – One response avoids repeated HTTP requests and gaps between polls.
+  Long polling can also reuse TCP connections.
+- **Browser support and recovery** – Modern browsers support `EventSource` and automatically
+  reconnect after transient disconnects. The browser can send `Last-Event-ID`. To recover
+  missed updates, the server must retain and replay them. The demo omits replay.
+- **One-way, text only** – Clients need a separate request to send data back.
+- **Streaming infrastructure** – Proxy buffering can delay delivery. Disable buffering for
+  the stream and send periodic comment lines as heartbeats to prevent idle timeouts.
+- **Concurrency** – HTTP/1.1 streams share the browser’s usual limit of roughly six connections
+  per origin across tabs. HTTP/2 multiplexes streams, subject to a concurrent stream limit.
+
+**Why monitoring is different** – A stream can stay open for 30 minutes while each event
+arrives in 50 ms. A completion-based access log may show nothing until disconnect, then report
+a 30-minute request. Track active streams, time to first event, event delivery lag and
+reconnects separately. Heartbeats help distinguish a quiet feed from a stalled connection.
+
+**Good fit** – Live dashboards, notifications and progress updates where data flows mainly
+from server to browser.
+
+[MDN SSE guide](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) · [Spring WebFlux return types](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/return-types.html)
