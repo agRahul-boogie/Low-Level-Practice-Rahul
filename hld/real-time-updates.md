@@ -319,3 +319,59 @@ two distinct messages when the sender uses two WebSocket sends.
 - **Routing and limits** – A gateway can route the upgrade by path and limit connection
   attempts. TCP-level controls can also limit connections per IP. To limit chat messages
   after the upgrade, the application or a WebSocket-aware gateway must count messages.
+
+#### Java example – Spring Boot WebSocket echo server
+
+Create a Spring Boot 3.5 Maven project with Java 17+ and the **WebSocket** dependency
+(`spring-boot-starter-websocket`). Use this as the application class in
+`src/main/java/demo/EchoServer.java`. This example uses Spring MVC.
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.socket.*;
+import org.springframework.web.socket.config.annotation.*;
+import org.springframework.web.socket.handler.TextWebSocketHandler;
+
+@SpringBootApplication
+@EnableWebSocket
+public class EchoServer implements WebSocketConfigurer {
+    public static void main(String[] args) {
+        SpringApplication.run(EchoServer.class, args);
+    }
+
+    @Override
+    public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+        registry.addHandler(new EchoHandler(), "/echo");
+    }
+
+    static class EchoHandler extends TextWebSocketHandler {
+        @Override
+        protected void handleTextMessage(WebSocketSession session, TextMessage message)
+                throws Exception {
+            session.sendMessage(new TextMessage("Echo: " + message.getPayload()));
+        }
+    }
+}
+```
+
+Run `mvn spring-boot:run`. Spring handles the HTTP upgrade at `/echo`. Each incoming text
+message triggers `handleTextMessage`. The `session` identifies the connected client, so
+`sendMessage` replies only to that client.
+
+**Try it** – Open `http://localhost:8080/` and run this in the browser console. A 404 at
+`/` is expected because the application only serves `/echo`.
+
+```javascript
+const socket = new WebSocket("ws://localhost:8080/echo");
+socket.onopen = () => {
+  socket.send("Hello");
+  socket.send("Again");
+};
+socket.onmessage = event => console.log(event.data);
+```
+
+The console prints `Echo: Hello` and `Echo: Again` over the same connection.
+Run `socket.close()` when finished.
