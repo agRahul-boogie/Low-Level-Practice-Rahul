@@ -258,6 +258,12 @@ on automatic reconnect. The server replays events 18 onward and continues with l
 without a gap. If the history has expired, refresh the current state from a snapshot.
 The demo above omits replay.
 
+**What if the browser reconnects to Server B instead of Server A?** – Store events in a shared
+Redis Stream per match. Server A uses each Redis Stream ID as the SSE event ID. Server B reads
+the same stream with `XREAD` starting after the browser’s `Last-Event-ID`. It keeps reading
+from the last ID sent, blocking for new events once caught up. Redis Pub/Sub alone cannot
+replay missed events because it keeps no history.
+
 [SSE specification](https://html.spec.whatwg.org/multipage/server-sent-events.html) · [NGINX proxy buffering](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering) ·
 
 [MDN SSE guide](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) · [Spring WebFlux return types](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/return-types.html)
