@@ -20,7 +20,19 @@ new score to the application server (Hop 2), which delivers it to the browser (H
 
 ## Hop 1 – Client ↔ Server
 
-The solutions below cover only Hop 1. We assume the server already has the latest update.
+### Choosing a real-time delivery method
+
+For application updates, assume the server already has the data. Start with short polling
+if a delay of a few seconds is acceptable. Otherwise, consider how often updates arrive
+and which side needs to send them.
+
+| Requirement | Start with | Why |
+|---|---|---|
+| A delay is acceptable, as on a dashboard | [Short polling](#1-short-polling) | Simple HTTP requests at a fixed interval. |
+| A rare event needs prompt delivery, such as payment confirmation | [Long polling](#2-long-polling) | Hold a request open until the event or timeout. |
+| Frequent updates flow mainly to the client, as with live scores | [SSE](#3-server-sent-events-sse) | Stream many events over one HTTP response. |
+| Both sides send frequent messages, as in a collaborative editor | [WebSocket](#4-websocket) | Either side can send immediately over one open connection. |
+| Interactive audio or video, as in a call | [WebRTC](#5-webrtc) | Handles low-latency media and adapts to network conditions. |
 
 ### OSI Model – Three Layers to Remember
 
@@ -500,3 +512,14 @@ The other keeps receiving updates.
   server cannot use a serialized session to write to the original socket.
 - **Slow clients** – This demo sends sequentially. At scale, use bounded per-client queues
   so one slow connection cannot delay the rest.
+
+### 5. WebRTC
+
+WebRTC supports interactive audio, video and optional data channels for peer collaboration.
+A call can use separate paths for setup and media.
+
+- **Signaling** – The app uses a server, often over WebSocket, to exchange session descriptions
+  and possible network addresses between participants.
+- **Media** – For a one-to-one call, peers can exchange audio and video directly. If a direct
+  path fails, a TURN server can relay traffic. Group calls often use a media server called a
+  selective forwarding unit (SFU) to forward streams to participants.
