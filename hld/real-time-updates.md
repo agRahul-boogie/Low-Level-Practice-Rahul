@@ -334,7 +334,10 @@ two distinct messages when the sender uses two WebSocket sends.
   that socket. A reconnect can land on another server.
 - **Scaling out** – If A has 10,000 connections and B starts empty, B can take new connections
   immediately. Existing sockets stay on A. Track active connections, message rate and memory
-  per server. A few busy clients can generate more work than many idle ones.
+  per server.
+- **Least connections** – Route each new connection to the healthy server with the fewest
+  active connections. This helps spread connections, but a few busy clients can still create
+  a hotspot. Compare message rates and CPU usage across servers to catch uneven load.
 
 **Deployments** – Start replacement pods and wait until they are ready. Stop routing new
 connections to retiring pods. Choose how to handle existing sockets.
@@ -353,6 +356,8 @@ matters.
 heartbeats and message delivery. Business services can remain stateless with respect to
 connections and deploy independently. Updating the scoring service then leaves browser
 connections intact. The gateway itself still needs draining during its own deployments.
+Keep per-message work small. For example, let the scoring service calculate standings and
+send the result to the gateway for delivery. Each service can then scale independently.
 
 ```text
 Browser ↔ Load balancer ↔ WebSocket gateway ↔ Message broker ↔ Business services
