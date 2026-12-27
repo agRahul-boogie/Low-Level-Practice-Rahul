@@ -230,12 +230,15 @@ feed.addEventListener("score", event => {
 
 - **Low overhead** – One response avoids repeated HTTP requests and gaps between polls.
   Long polling can also reuse TCP connections.
-- **Browser support and recovery** – Modern browsers support `EventSource` and automatically
-  reconnect after transient disconnects. The browser can send `Last-Event-ID`. To recover
-  missed updates, the server must retain and replay them. The demo omits replay.
+- **Automatic reconnection** – Modern browsers support `EventSource`, which retries after
+  transient disconnects. Recovering missed events requires server support (see below).
 - **One-way, text only** – Clients need a separate request to send data back.
-- **Streaming infrastructure** – Proxy buffering can delay delivery. Disable buffering for
-  the stream and send periodic comment lines as heartbeats to prevent idle timeouts.
+- **Streaming infrastructure** – The server must flush events and every proxy and load
+  balancer must forward them promptly. Buffering can hold events until a buffer fills or the
+  response ends. Disable buffering for this route and test delivery through the full path.
+- **Stream lifetime** – SSE has no fixed 30–60 second lifetime. Check idle and total request
+  timeouts separately. Comment heartbeats can keep an idle stream open, but a hard duration
+  limit still ends it.
 - **Concurrency** – HTTP/1.1 streams share the browser’s usual limit of roughly six connections
   per origin across tabs. HTTP/2 multiplexes streams, subject to a concurrent stream limit.
 
@@ -244,7 +247,17 @@ arrives in 50 ms. A completion-based access log may show nothing until disconnec
 a 30-minute request. Track active streams, time to first event, event delivery lag and
 reconnects separately. Heartbeats help distinguish a quiet feed from a stalled connection.
 
-**Good fit** – Live dashboards, notifications and progress updates where data flows mainly
-from server to browser.
+**When to choose SSE** – For frequent server-to-browser updates such as live dashboards,
+notifications or progress reports, one HTTP stream avoids a new poll after each batch.
+There’s no polling interval to tune. In chat, the client can send messages via HTTP POST
+and receive messages over SSE. Consider WebSockets for frequent traffic in both directions.
+
+**Recovering missed events** – Give each event an ID and retain an ordered history. If the
+browser received `id: 17` before disconnecting, the same `EventSource` sends `Last-Event-ID: 17`
+on automatic reconnect. The server replays events 18 onward and continues with live events
+without a gap. If the history has expired, refresh the current state from a snapshot.
+The demo above omits replay.
+
+[SSE specification](https://html.spec.whatwg.org/multipage/server-sent-events.html) · [NGINX proxy buffering](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering) ·
 
 [MDN SSE guide](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) · [Spring WebFlux return types](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/return-types.html)
