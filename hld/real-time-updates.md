@@ -309,3 +309,13 @@ handshake headers and the TLS setup used by `wss://`.
 
 **Compare with SSE** – SSE keeps an HTTP response open for server-to-client events.
 WebSocket switches the application protocol so both sides can send messages independently.
+
+**Why can’t a webpage just use TCP?** Ordinary browser JavaScript has no raw TCP socket API.
+TCP also preserves byte order but has no message boundaries. If the sender writes `Hi` and
+`Bye`, the receiver might read `HiBye` at once. WebSocket framing lets the browser deliver
+two distinct messages when the sender uses two WebSocket sends.
+
+- **Security** – For `wss://` over TCP, TLS performs its own handshake before the HTTP upgrade.
+- **Routing and limits** – A gateway can route the upgrade by path and limit connection
+  attempts. TCP-level controls can also limit connections per IP. To limit chat messages
+  after the upgrade, the application or a WebSocket-aware gateway must count messages.
