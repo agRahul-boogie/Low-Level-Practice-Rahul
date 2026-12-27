@@ -266,10 +266,14 @@ replay missed events because it keeps no history.
 
 **What if the client returns after 3 days but Redis retains only 24 hours?**
 
-- **Every event matters** – Replay from a database that stores the full event history and
-  the corresponding event IDs. Resume the live stream after the last replayed ID.
-- **Only the latest state matters** – Fetch a current snapshot (such as the score) together
-  with its event ID, then stream newer events.
+Choose what to recover based on what the client needs.
+
+| Client needs | Example | On reconnect |
+|---|---|---|
+| Every missed event | Chat messages | Fetch all messages after the last received ID from the database, then resume live delivery. |
+| Only the latest state | Current match score or order status | Fetch a snapshot and its event ID, then stream newer updates. |
+| Neither | Typing indicators | Skip stale events and listen for new ones. |
+
 - **Sticky sessions** – Routing back to Server A helps only if it is available and still
   holds the missing events. Affinity cannot restore expired history or survive loss of
   the server’s in-memory data.
